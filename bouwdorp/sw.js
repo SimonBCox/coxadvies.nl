@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lego-bouwdorp-v2';
+const CACHE_NAME = 'lego-bouwdorp-v3';
 const ASSETS = [
   './',
   './index.html',

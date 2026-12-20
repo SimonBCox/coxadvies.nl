@@ -103,6 +103,28 @@
     .drag-tile:active { cursor: grabbing; }
     .clickable { cursor: pointer; }
     .clickable:hover { filter: brightness(1.09); }
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-6px, 3px); }
+      40% { transform: translate(6px, -4px); }
+      60% { transform: translate(-4px, 3px); }
+      80% { transform: translate(4px, -2px); }
+    }
+    .shake-now { animation: screenShake 0.36s ease-in-out; }
+    @keyframes handPoint {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-6px, -10px) scale(1.16); }
+    }
+    .helper-hand {
+      animation: handPoint 0.9s ease-in-out infinite;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.45));
+    }
+    @keyframes windBlow {
+      0% { transform: translateX(-24px); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateX(130px); opacity: 0; }
+    }
+    .wind-streak { animation: windBlow 0.75s linear infinite; }
   </style>
 </head>
 <body>
@@ -111,33 +133,33 @@
   <div id="dragGhost" class="hidden fixed pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2 scale-110 drop-shadow-2xl"></div>
   <!-- Flying 3D LEGO Brick Particles Container -->
   <div id="brickParticles" class="fixed inset-0 pointer-events-none z-[9000] overflow-hidden"></div>
+  <!-- Gentle Animated Helper Hand (shows up after idle to guide young kids!) -->
+  <div id="helperHand" class="hidden fixed pointer-events-none z-[8500] text-5xl helper-hand">👆</div>
 
   <!-- ==================== FULL-SCREEN GAME SHELL ==================== -->
   <div id="gameViewport" class="relative w-full h-full overflow-hidden flex flex-col justify-between">
 
-    <!-- ==================== FLOATING GAME HUD (NO DASHBOARD BAR!) ==================== -->
-    <div id="floatingHud" class="absolute top-2 left-2 right-2 z-50 flex flex-wrap md:flex-nowrap items-start justify-between gap-1.5 pointer-events-none" style="padding-top: env(safe-area-inset-top);">
-      <!-- Top-Left: Town + Switch Kid + Avatar + Stars -->
-      <div class="flex items-center gap-1 sm:gap-2 pointer-events-auto shrink-0">
-        <button onclick="showTown()" class="game-pill w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-emerald-500 text-white text-lg sm:text-2xl flex items-center justify-center" title="Bouwdorp">🏘️</button>
-        <button onclick="showProfiles()" class="game-pill w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-purple-500 text-white text-base sm:text-xl flex items-center justify-center" title="Ander kind kiezen">👥</button>
-        <button onclick="showAvatarStudio()" class="game-pill h-9 sm:h-11 px-2 sm:px-3 rounded-xl sm:rounded-2xl bg-amber-400 text-amber-950 font-extrabold text-xs sm:text-sm flex items-center gap-1" title="Mijn Poppetje & Cadeautjes">
-          <span id="hudBuilderEmoji" class="text-lg sm:text-xl">👷‍♀️</span><span id="hudBuilderName" class="hidden sm:inline max-w-[72px] truncate">Bouwer</span>
+    <!-- ==================== CALM KIDS GAME HUD + PAPA GATE ==================== -->
+    <div id="floatingHud" class="hidden absolute top-2 left-2 right-2 z-50 flex flex-wrap md:flex-nowrap items-start justify-between gap-1.5 pointer-events-none" style="padding-top: env(safe-area-inset-top);">
+      <!-- Top-Left: Town + Avatar + Stars (opens Diploma!) -->
+      <div class="flex items-center gap-1.5 sm:gap-2 pointer-events-auto shrink-0">
+        <button onclick="showTown()" class="game-pill w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-emerald-500 text-white text-xl sm:text-2xl flex items-center justify-center" title="Bouwdorp">🏘️</button>
+        <button onclick="showAvatarStudio()" class="game-pill h-10 sm:h-11 px-2.5 sm:px-3 rounded-xl sm:rounded-2xl bg-amber-400 text-amber-950 font-extrabold text-xs sm:text-sm flex items-center gap-1" title="Mijn Poppetje">
+          <span id="hudBuilderEmoji" class="text-lg sm:text-xl">👷‍♀️</span><span id="hudBuilderName" class="hidden sm:inline max-w-[78px] truncate">Bouwer</span>
         </button>
-        <div class="game-pill h-9 sm:h-11 px-2 sm:px-3 rounded-xl sm:rounded-2xl bg-yellow-300 text-amber-950 font-extrabold text-xs sm:text-sm flex items-center gap-0.5 cursor-default">
-          <span class="text-sm sm:text-lg">⭐</span><span id="hudGoldCount">0</span><span>/6</span>
-        </div>
+        <button onclick="openDiploma()" class="game-pill h-10 sm:h-11 px-2.5 sm:px-3 rounded-xl sm:rounded-2xl bg-yellow-300 text-amber-950 font-extrabold text-xs sm:text-sm flex items-center gap-0.5" title="Diploma & Sterren">
+          <span class="text-sm sm:text-lg">⭐</span><span id="hudGoldCount">0</span><span>/7</span>
+        </button>
       </div>
 
-      <!-- Top-Right: Papa's Klus, Diploma, Voice, Sound, Restart -->
+      <!-- Top-Right: Music, Sound, Restart, 🔒 Papa Gate -->
       <div class="flex items-center gap-1 sm:gap-1.5 pointer-events-auto shrink-0 md:order-3">
-        <button onclick="openPapaKlus()" class="game-pill h-9 sm:h-11 px-2 sm:px-3 rounded-xl sm:rounded-2xl bg-orange-500 text-white font-extrabold text-xs sm:text-sm flex items-center gap-1" title="Papa's Echte Klus">
-          <span class="text-base sm:text-lg">☎️</span><span class="hidden lg:inline">Papa's Klus</span>
+        <button onclick="toggleMusic()" id="btnMusic" class="game-pill w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-fuchsia-500 text-white text-base sm:text-lg flex items-center justify-center" title="Muziek aan/uit">🎵</button>
+        <button onclick="toggleSound()" id="btnSound" class="game-pill w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-white/95 text-slate-800 text-base sm:text-lg flex items-center justify-center" title="Geluid aan/uit">🔊</button>
+        <button onclick="restartCurrentScreen()" class="game-pill w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-rose-500 text-white text-base sm:text-lg flex items-center justify-center" title="Opnieuw">🔄</button>
+        <button onclick="openPapaGate()" class="game-pill h-10 sm:h-11 px-2.5 rounded-xl sm:rounded-2xl bg-slate-700 text-white font-extrabold text-xs sm:text-sm flex items-center gap-1" title="Papa-menu (Ouderslot)">
+          <span>🔒</span><span class="hidden sm:inline">Papa</span>
         </button>
-        <button onclick="openDiploma()" class="game-pill w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-yellow-400 text-amber-950 text-base sm:text-xl flex items-center justify-center" title="Diploma">🏆</button>
-        <button onclick="toggleAutoVoice()" id="btnVoiceHud" class="game-pill w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-sky-500 text-white text-base sm:text-lg flex items-center justify-center" title="Voorlezen aan/uit">🗣️</button>
-        <button onclick="toggleSound()" id="btnSound" class="game-pill w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-white/90 text-slate-800 text-base sm:text-lg flex items-center justify-center" title="Geluid aan/uit">🔊</button>
-        <button onclick="restartCurrentScreen()" class="game-pill w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-rose-500 text-white text-base sm:text-lg flex items-center justify-center" title="Opnieuw">🔄</button>
       </div>
 
       <!-- Top-Center (on mobile: full-width 2nd row so it's BIG & readable!): Floating Character Dialogue Pill -->
@@ -149,6 +171,39 @@
         </div>
         <span class="text-sm shrink-0 opacity-70">🗣️</span>
       </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN -1: ANIMATED KIDS APP TITLE SCREEN!                            -->
+    <!-- ===================================================================== -->
+    <div id="viewTitle" class="hidden absolute inset-0 z-40 flex flex-col items-center justify-between p-5 text-center overflow-hidden" style="background: linear-gradient(180deg, #0284c7 0%, #38bdf8 55%, #bae6fd 74%, #22c55e 74%, #15803d 86%, #334155 86%, #1e293b 100%); padding-top: max(1.5rem, env(safe-area-inset-top)); padding-bottom: max(1.5rem, env(safe-area-inset-bottom));">
+      <!-- Floating Title Clouds & Balloon -->
+      <div class="w-full max-w-lg flex items-center justify-between px-4 pointer-events-none">
+        <span class="text-5xl cloud-anim inline-block">☁️</span>
+        <span class="text-5xl float-bubble inline-block">🎈</span>
+        <span class="text-5xl cloud-anim-slow inline-block">☀️</span>
+      </div>
+
+      <!-- Big Glossy Kids App Logo & Play Button -->
+      <div class="space-y-5 pop-in z-10 max-w-md w-full">
+        <div class="inline-block bg-white/95 border-4 border-amber-400 rounded-[2rem] px-6 py-4 shadow-2xl">
+          <div class="text-4xl sm:text-5xl mb-1">👷‍♀️🧱🚜</div>
+          <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 leading-none">LEGO BOUWDORP</h1>
+          <div class="text-sm font-extrabold text-sky-600 mt-1">Junior Constructeur • Cox Constructieadvies</div>
+        </div>
+
+        <div class="flex justify-center">
+          <svg id="titleHeroSvg" viewBox="0 0 320 120" class="w-64 sm:w-72 h-auto drop-shadow-xl"></svg>
+        </div>
+
+        <button onclick="startFromTitle()" class="game-pill px-10 py-4 rounded-full font-black text-2xl bg-emerald-500 hover:bg-emerald-600 text-white hint-glow inline-flex items-center gap-3">
+          <span>▶️</span><span>SPELEN!</span>
+        </button>
+      </div>
+
+      <div class="text-xs font-extrabold text-white/90 drop-shadow">
+        Draagmuren • Stalen Balken • Funderingen • Storm-Test • Stickerboek
+      </div>
     </div>
 
     <!-- ===================================================================== -->
@@ -207,7 +262,7 @@
     <!-- ===================================================================== -->
     <div id="viewTown" class="hidden absolute inset-0 z-10 flex flex-col justify-end" style="background: linear-gradient(180deg, #0284c7 0%, #38bdf8 60%, #e0f2fe 100%);">
       <div id="townScrollWrap" class="town-scroll w-full h-full flex items-end">
-      <svg id="townSvg" viewBox="0 0 1120 520" preserveAspectRatio="xMidYMax meet" class="block h-full w-auto min-w-full shrink-0">
+      <svg id="townSvg" viewBox="0 0 1260 520" preserveAspectRatio="xMidYMax meet" class="block h-full w-auto min-w-full shrink-0">
         <defs>
           <linearGradient id="tSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="48%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient>
           <pattern id="tGrassStuds" width="24" height="16" patternUnits="userSpaceOnUse">
@@ -217,23 +272,23 @@
         </defs>
 
         <!-- Sky & Sun & Fluffy 3D LEGO Clouds -->
-        <rect x="0" y="0" width="1120" height="385" fill="url(#tSky)" />
-        <g class="clickable" transform="translate(1035, 88)" onclick="playSound('good')">
+        <rect x="0" y="0" width="1260" height="385" fill="url(#tSky)" />
+        <g class="clickable" transform="translate(1175, 88)" onclick="playSound('good')">
           <circle r="38" fill="#fde047" opacity="0.3" /><circle r="26" fill="#facc15" stroke="#eab308" stroke-width="3" />
           <circle cx="-7" cy="-4" r="2.6" fill="#854d0e" /><circle cx="7" cy="-4" r="2.6" fill="#854d0e" />
           <path d="M -7 6 Q 0 13 7 6" fill="none" stroke="#854d0e" stroke-width="2.6" stroke-linecap="round" />
         </g>
         <g class="cloud-anim" transform="translate(95, 76)"><rect x="16" y="0" width="44" height="18" rx="6" fill="#fff"/><rect x="0" y="12" width="78" height="20" rx="7" fill="#fff"/><rect x="0" y="26" width="78" height="6" rx="3" fill="#bae6fd"/></g>
-        <g class="cloud-anim-slow" transform="translate(640, 62)"><rect x="14" y="0" width="40" height="16" rx="5" fill="#fff" opacity="0.95"/><rect x="0" y="10" width="70" height="18" rx="6" fill="#fff" opacity="0.95"/></g>
+        <g class="cloud-anim-slow" transform="translate(680, 62)"><rect x="14" y="0" width="40" height="16" rx="5" fill="#fff" opacity="0.95"/><rect x="0" y="10" width="70" height="18" rx="6" fill="#fff" opacity="0.95"/></g>
 
         <!-- Distant Green LEGO Hills -->
-        <path d="M 0 360 Q 220 290 480 348 Q 780 280 1120 352 L 1120 390 L 0 390 Z" fill="#4ade80" opacity="0.55" />
+        <path d="M 0 360 Q 250 290 540 348 Q 880 280 1260 352 L 1260 390 L 0 390 Z" fill="#4ade80" opacity="0.55" />
 
         <!-- 3D LEGO Grass Baseplate & Perspective Road -->
-        <rect x="0" y="365" width="1120" height="36" fill="url(#tGrassStuds)" />
-        <rect x="0" y="396" width="1120" height="124" fill="#334155" />
-        <rect x="0" y="396" width="1120" height="8" fill="#cbd5e1" />
-        <line x1="20" y1="448" x2="1100" y2="448" stroke="#facc15" stroke-width="6" stroke-dasharray="32 24" />
+        <rect x="0" y="365" width="1260" height="36" fill="url(#tGrassStuds)" />
+        <rect x="0" y="396" width="1260" height="124" fill="#334155" />
+        <rect x="0" y="396" width="1260" height="8" fill="#cbd5e1" />
+        <line x1="20" y1="448" x2="1240" y2="448" stroke="#facc15" stroke-width="6" stroke-dasharray="32 24" />
 
         <!-- 3D LEGO Buildings Layer (with side walls + drop shadows!) -->
         <g id="townBuildingsLayer"></g>
@@ -245,10 +300,13 @@
       </div>
 
       <!-- Floating Bottom Action Pill in Town -->
-      <div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex flex-wrap items-center justify-center gap-2 px-3 w-full max-w-md" style="padding-bottom: env(safe-area-inset-bottom);">
-        <button id="btnTownDrive" onclick="driveToNextStory()" class="game-pill px-6 py-3 rounded-full font-black text-base sm:text-lg bg-emerald-500 hover:bg-emerald-600 text-white hint-glow flex items-center gap-2">
+      <div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center justify-center gap-2 px-3 w-full max-w-lg" style="padding-bottom: env(safe-area-inset-bottom);">
+        <button id="btnTownDrive" onclick="driveToNextStory()" class="game-pill px-5 py-3 rounded-full font-black text-sm sm:text-lg bg-emerald-500 hover:bg-emerald-600 text-white hint-glow flex items-center gap-2">
           <span class="ring-phone inline-block">☎️</span>
           <span id="btnTownDriveText">Rijd naar Poes Pien!</span>
+        </button>
+        <button onclick="openStickers()" class="game-pill px-4 py-3 rounded-full font-black text-sm sm:text-base bg-pink-500 hover:bg-pink-600 text-white flex items-center gap-1.5 shrink-0">
+          <span>📒</span><span>Stickers</span>
         </button>
       </div>
     </div>
@@ -551,6 +609,51 @@
     </div>
 
     <!-- ===================================================================== -->
+    <!-- SCREEN 4C: STORY 6 — VOSJE FIEN (STORM-TEST & WINDVERBAND!)           -->
+    <!-- ===================================================================== -->
+    <div id="viewStorm" class="hidden absolute inset-0 z-20 flex flex-col justify-between items-center p-2 pt-28 md:pt-20 pb-2 overflow-hidden" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
+      <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, #0369a1 0%, #38bdf8 52%, #bae6fd 74%, #16a34a 74%, #15803d 100%);"></div>
+
+      <div class="relative z-20 flex-1 min-h-0 w-full flex items-center justify-center py-1">
+        <div class="rounded-3xl overflow-hidden border-4 border-white/90 shadow-2xl" style="width: min(100%, calc((100dvh - 200px) * 760 / 420)); max-width: 820px; aspect-ratio: 760 / 420;">
+          <svg id="stormSvg" viewBox="0 0 760 420" class="w-full h-full block">
+            <rect x="0" y="0" width="760" height="330" fill="#bae6fd" />
+            <rect x="0" y="330" width="760" height="90" fill="#22c55e" />
+            <g id="stormDynamicScene"></g>
+            <g id="stormFxLayer"></g>
+          </svg>
+        </div>
+      </div>
+
+      <div id="stormControlsBar" class="relative shrink-0 z-40 bg-white/95 backdrop-blur-md border-[3px] border-amber-400 rounded-3xl p-2 shadow-2xl flex flex-wrap items-center justify-center gap-2 max-w-3xl"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 4D: INTERACTIVE STICKERBOOK & FREE LEGO BUILD PLATE!           -->
+    <!-- ===================================================================== -->
+    <div id="viewStickers" class="hidden absolute inset-0 z-20 flex flex-col justify-between items-center p-2 pt-28 md:pt-20 pb-2 overflow-hidden" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
+      <div class="relative z-20 flex-1 min-h-0 w-full flex items-center justify-center py-1">
+        <div class="rounded-3xl overflow-hidden border-4 border-white shadow-2xl bg-sky-100" style="width: min(100%, calc((100dvh - 210px) * 760 / 400)); max-width: 820px; aspect-ratio: 760 / 400;">
+          <svg id="stickerBoardSvg" viewBox="0 0 760 400" onclick="placeStickerOnBoard(event)" class="w-full h-full block cursor-pointer">
+            <defs>
+              <linearGradient id="stSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="70%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#dcfce7"/></linearGradient>
+              <pattern id="stStuds" width="24" height="16" patternUnits="userSpaceOnUse"><rect width="24" height="16" fill="#22c55e"/><ellipse cx="12" cy="5" rx="6.5" ry="2.8" fill="#4ade80" stroke="#15803d" stroke-width="1"/></pattern>
+            </defs>
+            <rect x="0" y="0" width="760" height="295" fill="url(#stSky)" />
+            <circle cx="695" cy="52" r="28" fill="#facc15" />
+            <rect x="0" y="295" width="760" height="105" fill="url(#stStuds)" />
+            <g id="stickerItemsLayer"></g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="relative shrink-0 z-40 bg-white/95 backdrop-blur-md border-[3px] border-amber-400 rounded-3xl p-2 shadow-2xl flex flex-wrap items-center justify-center gap-1.5 max-w-4xl">
+        <div id="stickerPalette" class="flex flex-wrap items-center justify-center gap-1.5"></div>
+        <button onclick="clearStickerBoard()" class="game-pill px-3 py-2 rounded-2xl text-xs font-black bg-rose-500 text-white">🧹 Wis</button>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
     <!-- SCREEN 5: PAPA'S TEKENTAFEL (ECHTE TEKENING OVERTEKENEN!)             -->
     <!-- ===================================================================== -->
     <div id="viewOffice" class="hidden absolute inset-0 z-20 flex flex-col justify-between items-center p-2 pt-16 sm:pt-20 pb-2 overflow-hidden">
@@ -609,12 +712,34 @@
     </div>
   </div>
 
+  <!-- 🔒 PAPA PARENTAL GATE MODAL (keeps kid HUD super clean!) -->
+  <div id="papaGateModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border-4 border-slate-700 rounded-[2rem] max-w-md w-full p-5 shadow-2xl space-y-4 text-center pop-in relative text-slate-900">
+      <button onclick="closePapaGate()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-100 font-black">✕</button>
+      <div id="papaGateLockView" class="space-y-4">
+        <div class="text-4xl">🔒👨‍💻</div>
+        <h2 class="text-xl font-black">Papa-hoekje</h2>
+        <p id="papaGateQuestion" class="text-base font-extrabold text-slate-700">Hoeveel is 4 + 3?</p>
+        <div id="papaGateAnswers" class="flex justify-center gap-3"></div>
+      </div>
+      <div id="papaGateMenuView" class="hidden space-y-2.5">
+        <div class="text-4xl">💼⚙️</div>
+        <h2 class="text-xl font-black">Papa's Instellingen &amp; Tools</h2>
+        <button onclick="closePapaGate(); openPapaKlus();" class="game-pill w-full py-3 rounded-2xl font-black text-sm bg-orange-500 text-white">☎️ Papa's Echte Klus maken</button>
+        <button onclick="closePapaGate(); openOffice();" class="game-pill w-full py-3 rounded-2xl font-black text-sm bg-sky-500 text-white">📂 Papa's Tekentafel (eigen tekening)</button>
+        <button onclick="closePapaGate(); showProfiles();" class="game-pill w-full py-3 rounded-2xl font-black text-sm bg-purple-500 text-white">👥 Ander kind kiezen / Profielen</button>
+        <button onclick="toggleAutoVoice(); updatePapaGateVoiceLabel();" id="btnPapaVoice" class="game-pill w-full py-3 rounded-2xl font-black text-sm bg-indigo-500 text-white">🗣️ Voorlezen: AAN</button>
+        <button onclick="closePapaGate(); openDiploma();" class="game-pill w-full py-3 rounded-2xl font-black text-sm bg-amber-400 text-amber-950">🏆 Diploma &amp; PNG downloaden</button>
+      </div>
+    </div>
+  </div>
+
   <div id="diplomaModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white border-4 border-amber-400 rounded-[2rem] max-w-xl w-full p-5 shadow-2xl space-y-3.5 text-center pop-in relative text-slate-900">
       <button onclick="closeDiploma()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-100 font-black">✕</button>
       <div class="text-5xl">🏆👷‍♀️🧱</div>
       <h2 id="diplomaHeadline" class="text-2xl font-black">Diploma Junior Constructeur!</h2>
-      <div class="grid grid-cols-3 sm:grid-cols-6 gap-2" id="diplomaBadges"></div>
+      <div class="grid grid-cols-4 sm:grid-cols-7 gap-2" id="diplomaBadges"></div>
       <p id="diplomaMsg" class="text-sm font-bold text-slate-600"></p>
       <div class="flex flex-wrap items-center justify-center gap-2">
         <button onclick="downloadDiplomaPng()" class="game-pill px-5 py-2.5 rounded-2xl font-black text-sm bg-amber-400 hover:bg-amber-500 text-amber-950">📸 Bewaar Diploma (PNG)</button>
@@ -681,12 +806,21 @@
         mode: 'foundation'
       },
       {
-        id: 'castle', x: 965, name: 'Koningin Kato', emoji: '👑', buildingName: 'Droomkasteel',
+        id: 'storm', x: 965, name: 'Vosje Fien', emoji: '🦊', buildingName: 'Storm-Huis Fien',
+        wallColor: '#a5f3fc', sideColor: '#22d3ee', roofColor: '#0284c7', roofDark: '#075985', accentColor: '#f97316',
+        callBubble: '🌬️ Het waait om!',
+        introOutside: 'HELP! De storm blaast mijn huis scheef!',
+        giftEmoji: '🌈', giftName: 'Magische Regenboog over het Bouwdorp!',
+        winMsg: 'WOEHOE! Een schuin kruis (windverband) of stijve wand houdt de storm helemaal tegen!',
+        mode: 'storm'
+      },
+      {
+        id: 'castle', x: 1115, name: 'Koningin Kato', emoji: '👑', buildingName: 'Droomkasteel',
         wallColor: '#d8b4fe', sideColor: '#a855f7', roofColor: '#7e22ce', roofDark: '#581c87', accentColor: '#9333ea',
         callBubble: '👑 Teken het kasteel!',
         introOutside: 'Welkom bij het Kasteel!',
         giftEmoji: '🎆', giftName: 'Feest-Vuurwerk in het Bouwdorp!',
-        winMsg: 'KONINKLIJK! Jij kunt bouwen, funderen, tekeningen lezen én balkons ontwerpen net als papa!',
+        winMsg: 'KONINKLIJK! Jij kunt bouwen, funderen, storm-proof maken én balkons ontwerpen net als papa!',
         mode: 'castle'
       }
     ];
@@ -742,7 +876,7 @@
     const state = {
       profiles: [], activeProfileId: null,
       avatarDone: false, kidName: '', species: 'kid', helm: 'yellow', shirt: '#ef4444', vanColor: '#facc15',
-      completedStories: new Set(), soundOn: true, autoVoice: true, lastSpoken: '', currentSpeech: '',
+      completedStories: new Set(), soundOn: true, musicOn: false, autoVoice: true, lastSpoken: '', currentSpeech: '',
       vanX: 52, driving: false,
       activeStory: null, doorOpen: false,
       discKnocked: new Set(), discRemoved: new Set(),
@@ -752,6 +886,9 @@
       castleSub: 'plan', planQuestIdx: 0, planDone: false,
       schemaSupports: new Set([1, 4]), schemaBeamType: 'steel_small', schemaElephantPos: 6, schemaDone: false,
       fndRound: 0, fndProbed: false, fndChoice: 'none', fndPileHits: 0, fndRoundsDone: [false, false],
+      stormBrace: 'none', stormBlowing: false, stormResult: 'idle',
+      stickers: [], selectedSticker: '🧱',
+      papaGateAns: 7,
       drawTool: 'blue'
     };
 
@@ -765,6 +902,7 @@
       p.shirt = state.shirt;
       p.vanColor = state.vanColor;
       p.completed = Array.from(state.completedStories);
+      p.stickers = state.stickers;
     }
     function applyProfileToState(p) {
       state.activeProfileId = p.id;
@@ -775,6 +913,7 @@
       state.shirt = p.shirt || '#ef4444';
       state.vanColor = p.vanColor || '#facc15';
       state.completedStories = new Set(Array.isArray(p.completed) ? p.completed : []);
+      state.stickers = Array.isArray(p.stickers) ? p.stickers : [];
       updateHUD();
     }
     function saveProgress() {
@@ -832,8 +971,62 @@
     function speakCurrent() { speak(state.currentSpeech, true); }
     function toggleAutoVoice() {
       state.autoVoice = !state.autoVoice;
-      document.getElementById('btnVoiceHud').style.opacity = state.autoVoice ? '1' : '0.45';
       if (!state.autoVoice && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    // Haptic Vibration & Screen Shake ("Game Juice"!)
+    function haptic(pat = 18) {
+      try { if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') navigator.vibrate(pat); } catch (e) {}
+    }
+    function screenShake() {
+      const vp = document.getElementById('gameViewport');
+      if (!vp) return;
+      vp.classList.remove('shake-now');
+      void vp.offsetWidth;
+      vp.classList.add('shake-now');
+    }
+
+    // Cheerful Soft Marimba Kids Background Music (Web Audio API)
+    let musicTimer = null, musicStep = 0;
+    const MUSIC_NOTES = [523.25, 659.25, 783.99, 659.25, 587.33, 783.99, 880.00, 783.99, 659.25, 523.25, 587.33, 659.25, 523.25, 0, 783.99, 0];
+    function toggleMusic() {
+      state.musicOn = !state.musicOn;
+      const b = document.getElementById('btnMusic');
+      if (b) b.style.opacity = state.musicOn ? '1' : '0.45';
+      if (state.musicOn) {
+        if (musicTimer) clearInterval(musicTimer);
+        musicTimer = setInterval(() => {
+          if (!state.musicOn || !state.soundOn) return;
+          const freq = MUSIC_NOTES[musicStep % MUSIC_NOTES.length];
+          musicStep++;
+          if (freq > 0) playTone(freq, 0.22, 'sine', 0.032, 0);
+        }, 380);
+      } else if (musicTimer) {
+        clearInterval(musicTimer); musicTimer = null;
+      }
+    }
+
+    // Gentle Animated Helper Hand (guides young kids after 5s of idle!)
+    let idleHandTimer = null;
+    function hideHelperHand() {
+      const h = document.getElementById('helperHand');
+      if (h) h.classList.add('hidden');
+    }
+    function resetIdleHand() {
+      hideHelperHand();
+      if (idleHandTimer) clearTimeout(idleHandTimer);
+      idleHandTimer = setTimeout(showHelperHandOnHint, 5200);
+    }
+    function showHelperHandOnHint() {
+      if (typeof document.querySelector !== 'function') return;
+      const target = document.querySelector('.hint-glow');
+      const hand = document.getElementById('helperHand');
+      if (!target || !hand) return;
+      const r = target.getBoundingClientRect();
+      if (!r || r.width === 0 || r.height === 0) return;
+      hand.style.left = Math.min(window.innerWidth - 52, Math.max(12, r.left + r.width * 0.55)) + 'px';
+      hand.style.top = Math.min(window.innerHeight - 60, Math.max(20, r.top + r.height * 0.55)) + 'px';
+      hand.classList.remove('hidden');
     }
 
     let audioCtx = null;
@@ -861,19 +1054,20 @@
       else if (k === 'whoosh') { playTone(240, 0.16, 'sine', 0.08, 0); playTone(460, 0.18, 'sine', 0.08, 0.08); playTone(680, 0.14, 'sine', 0.07, 0.16); }
       else if (k === 'hollow') { playTone(460, 0.06, 'triangle', 0.15, 0); playTone(520, 0.06, 'triangle', 0.15, 0.11); }
       else if (k === 'solid') { playTone(145, 0.09, 'sine', 0.22, 0); playTone(130, 0.10, 'sine', 0.22, 0.14); }
-      else if (k === 'brick') { playTone(150, 0.10, 'sawtooth', 0.10, 0); playTone(100, 0.13, 'triangle', 0.11, 0.05); }
-      else if (k === 'ratchet') { playTone(320, 0.05, 'square', 0.09, 0); playTone(480, 0.06, 'square', 0.09, 0.05); }
-      else if (k === 'tape') { playTone(720, 0.05, 'triangle', 0.08, 0); playTone(880, 0.05, 'triangle', 0.08, 0.05); playTone(1040, 0.08, 'triangle', 0.09, 0.10); }
-      else if (k === 'bolt') { playTone(560, 0.07, 'square', 0.08, 0); playTone(920, 0.10, 'triangle', 0.12, 0.06); }
-      else if (k === 'splash') { playTone(300, 0.08, 'sine', 0.12, 0); playTone(580, 0.12, 'sine', 0.12, 0.06); playTone(420, 0.10, 'sine', 0.08, 0.14); }
-      else if (k === 'jump') { playTone(260, 0.12, 'sine', 0.14, 0); playTone(520, 0.12, 'sine', 0.12, 0.08); playTone(140, 0.18, 'triangle', 0.18, 0.22); }
-      else if (k === 'oops') { playTone(280, 0.14, 'sawtooth', 0.10, 0); playTone(185, 0.22, 'sawtooth', 0.10, 0.13); }
-      else if (k === 'lego') [700, 520, 760, 420, 610].forEach((f, i) => playTone(f, 0.06, 'square', 0.07, i * 0.05));
-      else if (k === 'good') { playTone(523, 0.11, 'triangle', 0.13, 0); playTone(784, 0.15, 'triangle', 0.13, 0.09); }
-      else if (k === 'thump') { playTone(115, 0.18, 'triangle', 0.28, 0); playTone(72, 0.24, 'sine', 0.26, 0.05); }
-      else if (k === 'boing') { playTone(210, 0.09, 'sine', 0.15, 0); playTone(460, 0.12, 'sine', 0.14, 0.06); playTone(310, 0.14, 'sine', 0.12, 0.14); }
-      else if (k === 'bell') { playTone(880, 0.12, 'sine', 0.12, 0); playTone(1174, 0.18, 'sine', 0.12, 0.11); playTone(1318, 0.22, 'sine', 0.12, 0.22); }
-      else if (k === 'win') [523, 659, 784, 1046, 1318].forEach((f, i) => playTone(f, 0.18, 'triangle', 0.13, i * 0.09));
+      else if (k === 'brick') { haptic(28); screenShake(); playTone(150, 0.10, 'sawtooth', 0.10, 0); playTone(100, 0.13, 'triangle', 0.11, 0.05); }
+      else if (k === 'ratchet') { haptic(16); playTone(320, 0.05, 'square', 0.09, 0); playTone(480, 0.06, 'square', 0.09, 0.05); }
+      else if (k === 'tape') { haptic(15); playTone(720, 0.05, 'triangle', 0.08, 0); playTone(880, 0.05, 'triangle', 0.08, 0.05); playTone(1040, 0.08, 'triangle', 0.09, 0.10); }
+      else if (k === 'bolt') { haptic(22); playTone(560, 0.07, 'square', 0.08, 0); playTone(920, 0.10, 'triangle', 0.12, 0.06); }
+      else if (k === 'splash') { haptic(20); playTone(300, 0.08, 'sine', 0.12, 0); playTone(580, 0.12, 'sine', 0.12, 0.06); playTone(420, 0.10, 'sine', 0.08, 0.14); }
+      else if (k === 'jump') { haptic([20, 40, 35]); playTone(260, 0.12, 'sine', 0.14, 0); playTone(520, 0.12, 'sine', 0.12, 0.08); playTone(140, 0.18, 'triangle', 0.18, 0.22); }
+      else if (k === 'oops') { haptic([45, 30, 45]); screenShake(); playTone(280, 0.14, 'sawtooth', 0.10, 0); playTone(185, 0.22, 'sawtooth', 0.10, 0.13); }
+      else if (k === 'lego') { haptic(35); screenShake(); [700, 520, 760, 420, 610].forEach((f, i) => playTone(f, 0.06, 'square', 0.07, i * 0.05)); }
+      else if (k === 'good') { haptic(20); playTone(523, 0.11, 'triangle', 0.13, 0); playTone(784, 0.15, 'triangle', 0.13, 0.09); }
+      else if (k === 'thump') { haptic([45, 25, 55]); screenShake(); playTone(115, 0.18, 'triangle', 0.28, 0); playTone(72, 0.24, 'sine', 0.26, 0.05); }
+      else if (k === 'boing') { haptic(20); playTone(210, 0.09, 'sine', 0.15, 0); playTone(460, 0.12, 'sine', 0.14, 0.06); playTone(310, 0.14, 'sine', 0.12, 0.14); }
+      else if (k === 'bell') { haptic(16); playTone(880, 0.12, 'sine', 0.12, 0); playTone(1174, 0.18, 'sine', 0.12, 0.11); playTone(1318, 0.22, 'sine', 0.12, 0.22); }
+      else if (k === 'wind') { haptic([30, 20, 45, 20, 45]); screenShake(); playTone(180, 0.25, 'sawtooth', 0.07, 0); playTone(290, 0.30, 'sine', 0.08, 0.12); playTone(160, 0.28, 'sawtooth', 0.07, 0.28); }
+      else if (k === 'win') { haptic([25, 35, 25, 35, 65]); [523, 659, 784, 1046, 1318].forEach((f, i) => playTone(f, 0.18, 'triangle', 0.13, i * 0.09)); }
       else if (k === 'animal') { playTone(380, 0.11, 'sawtooth', 0.08, 0); playTone(580, 0.16, 'sawtooth', 0.08, 0.09); }
     }
     function toggleSound() { state.soundOn = !state.soundOn; document.getElementById('btnSound').textContent = state.soundOn ? '🔊' : '🔇'; }
@@ -1030,7 +1224,53 @@
     // =========================================================================
     // NAVIGATION & SCREENS
     // =========================================================================
-    function hideAllViews() { ['viewProfiles', 'viewAvatar', 'viewTown', 'viewMission', 'viewFoundation', 'viewCastle', 'viewOffice'].forEach(id => document.getElementById(id).classList.add('hidden')); }
+    function hideAllViews() { ['viewTitle', 'viewProfiles', 'viewAvatar', 'viewTown', 'viewMission', 'viewFoundation', 'viewStorm', 'viewStickers', 'viewCastle', 'viewOffice'].forEach(id => document.getElementById(id).classList.add('hidden')); document.getElementById('floatingHud').classList.remove('hidden'); hideHelperHand(); }
+
+    function showTitleScreen() {
+      hideAllViews();
+      document.getElementById('floatingHud').classList.add('hidden');
+      document.getElementById('viewTitle').classList.remove('hidden');
+      const hero = document.getElementById('titleHeroSvg');
+      if (hero) hero.innerHTML = `${buildMinifigSvgMarkup(42, 22, 1.15)}<g transform="translate(138, 44)">${buildVanSvgMarkup(1.25)}</g>`;
+    }
+    function startFromTitle() {
+      haptic(25);
+      playSound('win');
+      if (!state.musicOn) toggleMusic();
+      if (state.profiles.length > 0) showProfiles();
+      else showAvatarStudio();
+    }
+
+    // 🔒 PAPA PARENTAL GATE
+    function openPapaGate() {
+      playSound('click');
+      const a = 2 + Math.floor(Math.random() * 5), b = 2 + Math.floor(Math.random() * 4);
+      state.papaGateAns = a + b;
+      document.getElementById('papaGateLockView').classList.remove('hidden');
+      document.getElementById('papaGateMenuView').classList.add('hidden');
+      document.getElementById('papaGateQuestion').textContent = `Even checken voor papa: hoeveel is ${a} + ${b}?`;
+      const opts = [state.papaGateAns, state.papaGateAns + 2, Math.max(1, state.papaGateAns - 1)].sort((x, y) => x - y);
+      document.getElementById('papaGateAnswers').innerHTML = opts.map(v =>
+        `<button onclick="answerPapaGate(${v})" class="game-pill w-16 h-14 rounded-2xl bg-sky-500 text-white font-black text-xl">${v}</button>`
+      ).join('');
+      document.getElementById('papaGateModal').classList.remove('hidden');
+    }
+    function answerPapaGate(val) {
+      if (val === state.papaGateAns) {
+        playSound('good');
+        document.getElementById('papaGateLockView').classList.add('hidden');
+        document.getElementById('papaGateMenuView').classList.remove('hidden');
+        updatePapaGateVoiceLabel();
+      } else {
+        playSound('oops');
+        closePapaGate();
+      }
+    }
+    function updatePapaGateVoiceLabel() {
+      const b = document.getElementById('btnPapaVoice');
+      if (b) b.textContent = state.autoVoice ? '🗣️ Voorlezen: AAN' : '🔇 Voorlezen: UIT';
+    }
+    function closePapaGate() { document.getElementById('papaGateModal').classList.add('hidden'); }
     function updateHUD() {
       const sp = SPECIES.find(s => s.id === state.species) || SPECIES[0];
       const em = document.getElementById('hudBuilderEmoji');
@@ -1229,8 +1469,17 @@
             <circle cx="46" cy="46" r="6" fill="#1e293b" stroke="#cbd5e1" stroke-width="2" />
           </g>`;
       }
+      if (state.completedStories.has('storm')) {
+        bHtml = `<g opacity="0.55" pointer-events="none">
+          <path d="M 140 365 A 490 310 0 0 1 1120 365" fill="none" stroke="#ef4444" stroke-width="10"/>
+          <path d="M 150 365 A 480 300 0 0 1 1110 365" fill="none" stroke="#facc15" stroke-width="10"/>
+          <path d="M 160 365 A 470 290 0 0 1 1100 365" fill="none" stroke="#22c55e" stroke-width="10"/>
+          <path d="M 170 365 A 460 280 0 0 1 1090 365" fill="none" stroke="#38bdf8" stroke-width="10"/>
+          <path d="M 180 365 A 450 270 0 0 1 1080 365" fill="none" stroke="#a855f7" stroke-width="10"/>
+        </g>` + bHtml;
+      }
       if (state.completedStories.has('castle')) {
-        bHtml += `<g class="clickable party-bounce" onclick="triggerTownFireworks()"><text x="240" y="96" font-size="34">🎆</text><text x="540" y="82" font-size="38">🎇</text><text x="840" y="96" font-size="34">🎆</text></g>`;
+        bHtml += `<g class="clickable party-bounce" onclick="triggerTownFireworks()"><text x="240" y="96" font-size="34">🎆</text><text x="610" y="82" font-size="38">🎇</text><text x="980" y="96" font-size="34">🎆</text></g>`;
       }
       document.getElementById('townBuildingsLayer').innerHTML = bHtml;
 
@@ -1244,9 +1493,9 @@
       const wrap = document.getElementById('townScrollWrap');
       const svg = document.getElementById('townSvg');
       if (!wrap || !svg) return;
-      const svgW = (svg.getBoundingClientRect && svg.getBoundingClientRect().width) || 1120;
+      const svgW = (svg.getBoundingClientRect && svg.getBoundingClientRect().width) || 1260;
       if (svgW <= wrap.clientWidth + 4) return;
-      const target = (svgX / 1120) * svgW - wrap.clientWidth / 2;
+      const target = (svgX / 1260) * svgW - wrap.clientWidth / 2;
       if (typeof wrap.scrollTo === 'function') wrap.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
       else wrap.scrollLeft = Math.max(0, target);
     }
@@ -1302,6 +1551,8 @@
       playSound('click');
       if (!document.getElementById('viewMission').classList.contains('hidden') && state.activeStory) openStoryMission(state.activeStory);
       else if (!document.getElementById('viewFoundation').classList.contains('hidden')) startFoundationRound(state.fndRound);
+      else if (!document.getElementById('viewStorm').classList.contains('hidden')) initStorm();
+      else if (!document.getElementById('viewStickers').classList.contains('hidden')) clearStickerBoard();
       else if (!document.getElementById('viewCastle').classList.contains('hidden')) initCastle();
       else if (!document.getElementById('viewOffice').classList.contains('hidden')) clearCustomCanvas();
       else if (!document.getElementById('viewTown').classList.contains('hidden')) renderTown();
@@ -1315,6 +1566,7 @@
       hideAllViews();
       if (story.mode === 'castle') { document.getElementById('viewCastle').classList.remove('hidden'); initCastle(); return; }
       if (story.mode === 'foundation') { document.getElementById('viewFoundation').classList.remove('hidden'); initFoundation(); return; }
+      if (story.mode === 'storm') { document.getElementById('viewStorm').classList.remove('hidden'); initStorm(); return; }
 
       document.getElementById('viewMission').classList.remove('hidden');
       state.doorOpen = false;
@@ -2091,7 +2343,160 @@
     }
 
     // =========================================================================
-    // STORY 6: DROOMKASTEEL
+    // STORY 6: VOSJE FIEN — STORM-TEST (STABILITEIT & WINDVERBAND!)
+    // =========================================================================
+    function initStorm() {
+      state.stormBrace = 'none';
+      state.stormBlowing = false;
+      state.stormResult = 'idle';
+      state.missionWon = false;
+      document.getElementById('stormFxLayer').innerHTML = '';
+      renderStorm();
+    }
+    function setStormBrace(type) {
+      state.stormBrace = type;
+      state.stormResult = 'idle';
+      state.stormBlowing = false;
+      playSound('snap');
+      renderStorm();
+    }
+    function runStormTest() {
+      state.stormBlowing = true;
+      playSound('wind');
+      const stable = (state.stormBrace === 'cross' || state.stormBrace === 'wall');
+      state.stormResult = stable ? 'win' : 'fail';
+      if (stable) {
+        setTimeout(() => playSound('good'), 350);
+        launchConfettiIn('stormFxLayer');
+        if (!state.missionWon) {
+          state.missionWon = true;
+          completeActiveStory();
+        }
+      } else {
+        setTimeout(() => playSound('oops'), 280);
+      }
+      renderStorm();
+    }
+    function renderStorm() {
+      const skew = state.stormResult === 'fail' ? 'skewX(17deg) translateX(28px)' : 'skewX(0deg)';
+      const isWin = state.stormResult === 'win';
+      let svg = '';
+      // Big LEGO Storm Cloud & Fan on the Left!
+      svg += `<g transform="translate(22, 118)">
+        <ellipse cx="64" cy="54" rx="54" ry="34" fill="#64748b" stroke="#334155" stroke-width="3"/>
+        <ellipse cx="38" cy="64" rx="34" ry="24" fill="#94a3b8"/>
+        <ellipse cx="88" cy="64" rx="34" ry="24" fill="#94a3b8"/>
+        <text x="64" y="66" text-anchor="middle" font-size="38">🌬️</text>
+      </g>`;
+      // Wind Streaks when blowing!
+      if (state.stormBlowing) {
+        svg += `<g class="wind-streak">
+          <path d="M 135 150 Q 190 142 250 150" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          <path d="M 125 190 Q 185 182 255 190" fill="none" stroke="#e0f2fe" stroke-width="6" stroke-linecap="round"/>
+          <path d="M 140 232 Q 195 224 250 232" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          <text x="200" y="175" font-size="22">🍃</text><text x="170" y="220" font-size="20">🍂</text>
+        </g>`;
+      }
+      // Concrete Base Slab
+      svg += `<rect x="260" y="330" width="380" height="22" rx="4" fill="#94a3b8" stroke="#475569" stroke-width="2.5" />`;
+
+      // The 3D LEGO House Frame (skews like a house of cards without bracing!)
+      svg += `<g style="transform-origin: 450px 330px; transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1); transform: ${skew};">`;
+      // Back interior glow
+      svg += `<rect x="296" y="156" width="308" height="174" fill="#fef3c7" opacity="0.65" />`;
+      // Brace / Stability element inside frame!
+      if (state.stormBrace === 'loose') {
+        svg += `<rect x="380" y="232" width="140" height="14" rx="3" fill="#d97706" stroke="#78350f" stroke-width="2" />`;
+      } else if (state.stormBrace === 'cross') {
+        svg += `
+          <line x1="304" y1="164" x2="596" y2="324" stroke="#2563eb" stroke-width="13" stroke-linecap="round" />
+          <line x1="596" y1="164" x2="304" y2="324" stroke="#2563eb" stroke-width="13" stroke-linecap="round" />
+          <circle cx="450" cy="244" r="11" fill="#facc15" stroke="#1e3a8a" stroke-width="2.5" />`;
+      } else if (state.stormBrace === 'wall') {
+        svg += `<rect x="386" y="160" width="128" height="170" fill="url(#mRedWall)" stroke="#7f1d1d" stroke-width="2.5" />`;
+      }
+      // Left & Right Steel Columns + Top Beam + Roof
+      svg += `<rect x="288" y="156" width="18" height="174" fill="#0284c7" stroke="#0c4a6e" stroke-width="2.5" />`;
+      svg += `<rect x="594" y="156" width="18" height="174" fill="#0284c7" stroke="#0c4a6e" stroke-width="2.5" />`;
+      svg += `<rect x="280" y="142" width="340" height="20" rx="3" fill="#0369a1" stroke="#0c4a6e" stroke-width="2.5" />`;
+      svg += `<polygon points="266,144 450,62 634,144" fill="#f97316" stroke="#9a3412" stroke-width="3" />`;
+      // Fox Fien inside!
+      svg += `<text x="342" y="318" font-size="42" class="${isWin ? 'party-bounce' : ''}">🦊</text>`;
+      if (state.stormResult === 'fail') {
+        svg += `<rect x="330" y="88" width="240" height="32" rx="10" fill="#fef08a" stroke="#dc2626" stroke-width="2.5"/><text x="450" y="109" text-anchor="middle" font-size="14" font-weight="900" fill="#b91c1c">😱 KLAPT SCHEEF!</text>`;
+      } else if (isWin) {
+        svg += `<rect x="330" y="88" width="240" height="32" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/><text x="450" y="109" text-anchor="middle" font-size="14" font-weight="900" fill="#15803d">✅ KAARSRECHT &amp; STABIEL!</text>`;
+      }
+      svg += `</g>`;
+      document.getElementById('stormDynamicScene').innerHTML = svg;
+
+      // Controls Bar
+      const needTest = state.stormBrace !== 'none' && state.stormResult !== 'win';
+      document.getElementById('stormControlsBar').innerHTML = `
+        <button onclick="setStormBrace('loose')" class="game-pill px-3.5 py-2.5 rounded-2xl font-black text-xs sm:text-sm bg-amber-500 text-white ${state.stormBrace === 'loose' ? 'ring-4 ring-slate-900' : ''}">🪵 Losse plank</button>
+        <button onclick="setStormBrace('cross')" class="game-pill px-3.5 py-2.5 rounded-2xl font-black text-xs sm:text-sm bg-blue-600 text-white ${state.stormBrace === 'cross' ? 'ring-4 ring-slate-900' : ''}">❌ Wind-kruis</button>
+        <button onclick="setStormBrace('wall')" class="game-pill px-3.5 py-2.5 rounded-2xl font-black text-xs sm:text-sm bg-rose-500 text-white ${state.stormBrace === 'wall' ? 'ring-4 ring-slate-900' : ''}">🧱 Stijve wand</button>
+        <button onclick="runStormTest()" class="game-pill px-5 py-2.5 rounded-2xl font-black text-sm sm:text-base bg-sky-500 text-white ${needTest || state.stormBrace === 'none' ? 'hint-glow' : ''}">💨 TEST DE STORM!</button>`;
+
+      if (state.stormResult === 'fail') setHudSpeech('🦊', 'OEPS! Het klapt scheef als een kaartenhuis!', 'Zet een blauw Wind-kruis (❌) of een Stijve wand (🧱) erin en test opnieuw!');
+      else if (isWin) setHudSpeech('🎉', 'WOEHOE! Storm-proof!', 'Door het kruis of de stijve wand kan de wind het huis niet omduwen!');
+      else if (state.stormBrace === 'none') setHudSpeech('🦊', 'Help Vosje Fien!', 'Druk op TEST DE STORM om te zien wat er gebeurt — of kies eerst een schoor!');
+      else setHudSpeech('🌬️', 'Staat hij nu stevig?', 'Druk op TEST DE STORM om te kijken of hij recht blijft!');
+    }
+
+    // =========================================================================
+    // INTERACTIVE STICKERBOOK & FREE LEGO BUILD PLATE!
+    // =========================================================================
+    const ALL_STICKERS = [
+      { emoji: '🧱', req: null }, { emoji: '🔨', req: null }, { emoji: '⭐', req: null }, { emoji: '🌈', req: null },
+      { emoji: '🐟', req: 'pien' }, { emoji: '🦄', req: 'bas' }, { emoji: '🚒', req: 'bram' },
+      { emoji: '🦖', req: 'ollie' }, { emoji: '🎈', req: 'max' }, { emoji: '🍦', req: 'max' },
+      { emoji: '🦊', req: 'storm' }, { emoji: '👑', req: 'castle' }
+    ];
+    function openStickers() {
+      hideAllViews();
+      document.getElementById('viewStickers').classList.remove('hidden');
+      playSound('good');
+      setHudSpeech('📒', 'Jouw Stickerboek!', 'Kies onderaan een sticker en tik op het bouwveld om hem te plakken!');
+      renderStickerBook();
+    }
+    function selectSticker(em) { state.selectedSticker = em; playSound('click'); renderStickerBook(); }
+    function placeStickerOnBoard(e) {
+      const svg = document.getElementById('stickerBoardSvg');
+      const r = svg.getBoundingClientRect();
+      const x = r.width ? ((e.clientX - r.left) / r.width) * 760 : 380;
+      const y = r.height ? ((e.clientY - r.top) / r.height) * 400 : 200;
+      state.stickers.push({ emoji: state.selectedSticker, x: Math.round(x), y: Math.round(y) });
+      saveProgress();
+      playSound('snap');
+      renderStickerBook();
+    }
+    function removeSticker(idx, e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      state.stickers.splice(idx, 1);
+      saveProgress();
+      playSound('click');
+      renderStickerBook();
+    }
+    function clearStickerBoard() {
+      state.stickers = [];
+      saveProgress();
+      playSound('click');
+      renderStickerBook();
+    }
+    function renderStickerBook() {
+      document.getElementById('stickerPalette').innerHTML = ALL_STICKERS.map(st => {
+        const locked = st.req && !state.completedStories.has(st.req);
+        if (locked) return `<button disabled class="w-10 h-10 rounded-xl bg-slate-200 opacity-50 text-lg flex items-center justify-center" title="Speel eerst dit verhaal vrij!">🔒</button>`;
+        return `<button onclick="selectSticker('${st.emoji}')" class="game-pill w-10 h-10 rounded-xl bg-amber-100 text-2xl flex items-center justify-center ${state.selectedSticker === st.emoji ? 'scale-110 ring-4 ring-slate-900' : ''}">${st.emoji}</button>`;
+      }).join('');
+      document.getElementById('stickerItemsLayer').innerHTML = state.stickers.map((s, i) =>
+        `<text x="${s.x}" y="${s.y}" text-anchor="middle" dominant-baseline="central" font-size="44" class="clickable pop-in" onclick="removeSticker(${i}, event)">${s.emoji}</text>`
+      ).join('');
+    }
+
+    // =========================================================================
+    // STORY 7: DROOMKASTEEL
     // =========================================================================
     function initCastle() {
       state.planQuestIdx = 0; state.planDone = false; state.schemaDone = false;
@@ -2278,12 +2683,12 @@
       ctx.fillText(`Behaalde Sterren: ⭐ ${n} van de ${total}!`, 500, 370);
 
       STORIES.forEach((s, i) => {
-        const cx = 175 + i * 130, done = state.completedStories.has(s.id);
+        const cx = 128 + i * 124, done = state.completedStories.has(s.id);
         ctx.fillStyle = done ? '#fef3c7' : '#f1f5f9';
         ctx.strokeStyle = done ? '#f59e0b' : '#cbd5e1';
         ctx.lineWidth = 4;
-        ctx.fillRect(cx - 50, 405, 100, 105); ctx.strokeRect(cx - 50, 405, 100, 105);
-        ctx.font = '38px sans-serif';
+        ctx.fillRect(cx - 46, 405, 92, 105); ctx.strokeRect(cx - 46, 405, 92, 105);
+        ctx.font = '36px sans-serif';
         ctx.fillText(done ? s.emoji : '🔒', cx, 456);
         ctx.font = '24px sans-serif';
         ctx.fillText(done ? s.giftEmoji : '?', cx, 494);
@@ -2353,8 +2758,9 @@
     initDragAndDrop();
     initCanvasEvents();
     updateHUD();
-    if (state.profiles.length > 0) showProfiles();
-    else showAvatarStudio();
+    window.addEventListener('pointerdown', resetIdleHand);
+    showTitleScreen();
+    resetIdleHand();
   </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body>
