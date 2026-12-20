@@ -1,0 +1,2340 @@
+﻿<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LEGO Bouwdorp" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0284c7" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2338bdf8'/%3E%3Crect y='92' width='128' height='36' fill='%2322c55e'/%3E%3Crect x='42' y='18' width='44' height='16' rx='6' fill='%23eab308'/%3E%3Cpath d='M22 58 Q64 16 106 58 Z' fill='%23facc15' stroke='%23854d0e' stroke-width='5'/%3E%3Crect x='16' y='52' width='96' height='14' rx='6' fill='%23eab308' stroke='%23854d0e' stroke-width='4'/%3E%3Crect x='34' y='66' width='60' height='44' rx='14' fill='%23fde047' stroke='%23ca8a04' stroke-width='4'/%3E%3Ccircle cx='52' cy='84' r='5' fill='%231e293b'/%3E%3Ccircle cx='76' cy='84' r='5' fill='%231e293b'/%3E%3Cpath d='M50 96 Q64 106 78 96' fill='none' stroke='%231e293b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2338bdf8'/%3E%3Crect y='92' width='128' height='36' fill='%2322c55e'/%3E%3Cpath d='M22 58 Q64 16 106 58 Z' fill='%23facc15' stroke='%23854d0e' stroke-width='5'/%3E%3Crect x='16' y='52' width='96' height='14' rx='6' fill='%23eab308' stroke='%23854d0e' stroke-width='4'/%3E%3Crect x='34' y='66' width='60' height='44' rx='14' fill='%23fde047' stroke='%23ca8a04' stroke-width='4'/%3E%3Ccircle cx='52' cy='84' r='5' fill='%231e293b'/%3E%3Ccircle cx='76' cy='84' r='5' fill='%231e293b'/%3E%3Cpath d='M50 96 Q64 106 78 96' fill='none' stroke='%231e293b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>LEGO Bouwdorp — 3D Game App!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; height: 100dvh;
+      overflow: hidden;
+      background: linear-gradient(180deg, #0284c7 0%, #38bdf8 48%, #bae6fd 72%, #22c55e 72%, #15803d 100%);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      user-select: none; -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    @keyframes floatCloud { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(26px); } }
+    @keyframes pulseDown { 0%, 100% { transform: translateY(0px); opacity: 0.85; } 50% { transform: translateY(5px); opacity: 1; } }
+    @keyframes wobbleHouse { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } 75% { transform: rotate(-0.8deg); } }
+    @keyframes bounceParty { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+    @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes starPop { 0% { transform: scale(0) rotate(-30deg); opacity: 0; } 70% { transform: scale(1.25) rotate(8deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+    @keyframes knockRing { 0% { r: 6; opacity: 0.95; stroke-width: 5; } 100% { r: 42; opacity: 0; stroke-width: 1; } }
+    @keyframes confettiFall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(520px) rotate(560deg); opacity: 0; } }
+    @keyframes ringPhone { 0%, 100% { transform: rotate(0deg); } 20% { transform: rotate(-14deg); } 40% { transform: rotate(14deg); } 60% { transform: rotate(-10deg); } 80% { transform: rotate(10deg); } }
+    @keyframes floatBubble { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+    @keyframes hintGlow { 0%, 100% { box-shadow: 0 6px 0 rgba(0,0,0,0.28), 0 0 0 0 rgba(250, 204, 21, 0.95); } 50% { box-shadow: 0 6px 0 rgba(0,0,0,0.28), 0 0 0 11px rgba(250, 204, 21, 0); } }
+    @keyframes planGlow { 0%, 100% { filter: drop-shadow(0 0 0px rgba(250,204,21,0)); } 50% { filter: drop-shadow(0 0 10px rgba(250,204,21,1)); } }
+    @keyframes brickFly {
+      0% { transform: translate(0px, 0px) rotate(0deg) scale(1); opacity: 1; }
+      75% { opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.75); opacity: 0; }
+    }
+
+    .cloud-anim { animation: floatCloud 10s ease-in-out infinite; }
+    .cloud-anim-slow { animation: floatCloud 14s ease-in-out infinite reverse; }
+    .arrow-down { animation: pulseDown 1.15s ease-in-out infinite; }
+    .wobble { animation: wobbleHouse 0.45s ease-in-out 2; transform-origin: 50% 65%; }
+    .party-bounce { animation: bounceParty 0.65s ease-in-out infinite; }
+    .pop-in { animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .star-pop-1 { animation: starPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.05s both; }
+    .star-pop-2 { animation: starPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.18s both; }
+    .star-pop-3 { animation: starPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.31s both; }
+    .knock-ring { animation: knockRing 0.55s ease-out forwards; }
+    .confetti-piece { animation: confettiFall 2.3s linear forwards; }
+    .ring-phone { animation: ringPhone 0.7s ease-in-out infinite; transform-origin: center; }
+    .float-bubble { animation: floatBubble 2s ease-in-out infinite; }
+    .hint-glow { animation: hintGlow 1.25s ease-in-out infinite; }
+    .plan-glow { animation: planGlow 1.05s ease-in-out infinite; }
+    .smooth-move { transition: transform 0.48s cubic-bezier(0.34, 1.4, 0.64, 1); }
+    .van-drive { transition: transform 1.15s cubic-bezier(0.45, 0.05, 0.55, 0.95); }
+    .flying-brick { animation: brickFly 0.75s cubic-bezier(0.2, 0.8, 0.4, 1) forwards; }
+
+    /* Tactile glossy 3D game buttons (mobile game app feel!) */
+    .game-pill {
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.28), inset 0 3px 0 rgba(255, 255, 255, 0.45);
+      border: 2.5px solid rgba(255, 255, 255, 0.85);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      cursor: pointer;
+    }
+    .game-pill:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    /* TRUE 3D HINGED DOLLHOUSE FACADE! */
+    .stage-3d {
+      perspective: 1400px;
+      position: relative;
+    }
+    .facade-3d-door {
+      position: absolute;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 0.95s cubic-bezier(0.34, 1.18, 0.64, 1), opacity 0.45s ease;
+      box-shadow: 12px 18px 28px rgba(15, 23, 42, 0.35);
+      cursor: pointer;
+    }
+    .facade-3d-door.is-open {
+      transform: rotateY(-118deg) translateZ(8px);
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    .drag-tile { touch-action: none; cursor: grab; }
+    .drag-tile:active { cursor: grabbing; }
+    .clickable { cursor: pointer; }
+    .clickable:hover { filter: brightness(1.09); }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Drag Ghost -->
+  <div id="dragGhost" class="hidden fixed pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2 scale-110 drop-shadow-2xl"></div>
+  <!-- Flying 3D LEGO Brick Particles Container -->
+  <div id="brickParticles" class="fixed inset-0 pointer-events-none z-[9000] overflow-hidden"></div>
+
+  <!-- ==================== FULL-SCREEN GAME SHELL ==================== -->
+  <div id="gameViewport" class="relative w-full h-full overflow-hidden flex flex-col justify-between">
+
+    <!-- ==================== FLOATING GAME HUD (NO DASHBOARD BAR!) ==================== -->
+    <div id="floatingHud" class="absolute top-2 left-2 right-2 z-50 flex items-start justify-between gap-1.5 pointer-events-none" style="padding-top: env(safe-area-inset-top);">
+      <!-- Top-Left: Town + Switch Kid + Avatar + Stars -->
+      <div class="flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
+        <button onclick="showTown()" class="game-pill w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-emerald-500 text-white text-2xl flex items-center justify-center" title="Bouwdorp">🏘️</button>
+        <button onclick="showProfiles()" class="game-pill w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-purple-500 text-white text-xl flex items-center justify-center" title="Ander kind kiezen">👥</button>
+        <button onclick="showAvatarStudio()" class="game-pill h-11 sm:h-12 px-2.5 sm:px-3 rounded-2xl bg-amber-400 text-amber-950 font-extrabold text-sm flex items-center gap-1.5" title="Mijn Poppetje & Cadeautjes">
+          <span id="hudBuilderEmoji" class="text-xl">👷‍♀️</span><span id="hudBuilderName" class="hidden sm:inline">Bouwer</span>
+        </button>
+        <div class="game-pill h-11 sm:h-12 px-2.5 sm:px-3 rounded-2xl bg-yellow-300 text-amber-950 font-extrabold text-sm flex items-center gap-1 cursor-default">
+          <span class="text-lg">⭐</span><span id="hudGoldCount">0</span><span>/6</span>
+        </div>
+      </div>
+
+      <!-- Top-Center: Floating Character Dialogue Pill (appears only when playing!) -->
+      <button id="hudSpeechPill" onclick="speakCurrent()" class="hidden pointer-events-auto max-w-md bg-white/95 backdrop-blur-md border-[3px] border-amber-400 rounded-3xl px-3.5 py-2 shadow-xl flex items-center gap-2.5 text-left transition hover:scale-[1.02]">
+        <span id="hudSpeechEmoji" class="text-3xl shrink-0">🐱</span>
+        <div class="min-w-0">
+          <div id="hudSpeechTitle" class="font-extrabold text-xs sm:text-sm text-slate-900 leading-tight truncate"></div>
+          <div id="hudSpeechText" class="font-bold text-xs text-slate-600 leading-snug"></div>
+        </div>
+        <span class="text-sm shrink-0 opacity-70">🗣️</span>
+      </button>
+
+      <!-- Top-Right: Papa's Klus, Diploma, Voice, Sound, Restart -->
+      <div class="flex items-center gap-1.5 pointer-events-auto">
+        <button onclick="openPapaKlus()" class="game-pill h-11 px-2.5 sm:px-3 rounded-2xl bg-orange-500 text-white font-extrabold text-xs sm:text-sm flex items-center gap-1" title="Papa's Echte Klus">
+          <span class="text-lg">☎️</span><span class="hidden md:inline">Papa's Klus</span>
+        </button>
+        <button onclick="openDiploma()" class="game-pill w-11 h-11 rounded-2xl bg-yellow-400 text-amber-950 text-xl flex items-center justify-center" title="Diploma">🏆</button>
+        <button onclick="toggleAutoVoice()" id="btnVoiceHud" class="game-pill w-11 h-11 rounded-2xl bg-sky-500 text-white text-lg flex items-center justify-center" title="Voorlezen aan/uit">🗣️</button>
+        <button onclick="toggleSound()" id="btnSound" class="game-pill w-11 h-11 rounded-2xl bg-white/90 text-slate-800 text-lg flex items-center justify-center" title="Geluid aan/uit">🔊</button>
+        <button onclick="restartCurrentScreen()" class="game-pill w-11 h-11 rounded-2xl bg-rose-500 text-white text-lg flex items-center justify-center" title="Opnieuw">🔄</button>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 0: MULTI-KID PROFILE PICKER ("WIE GAAT ER BOUWEN?")            -->
+    <!-- ===================================================================== -->
+    <div id="viewProfiles" class="hidden absolute inset-0 z-30 flex items-start sm:items-center justify-center p-3 pt-16 pb-6 overflow-y-auto">
+      <div class="bg-white/95 backdrop-blur-md border-4 border-amber-400 rounded-[2rem] max-w-3xl w-full p-6 shadow-2xl text-center space-y-5 pop-in">
+        <div>
+          <div class="text-5xl">👷‍♀️🧱👷‍♂️</div>
+          <h1 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">Wie gaat er bouwen?</h1>
+          <p class="text-sm font-bold text-slate-500">Kies jouw poppetje — of maak een nieuwe bouwer!</p>
+        </div>
+        <div id="profilesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 1: AVATAR & VAN STUDIO (FULL-SCREEN PLAYFUL POP-IN!)           -->
+    <!-- ===================================================================== -->
+    <div id="viewAvatar" class="hidden absolute inset-0 z-30 flex items-start sm:items-center justify-center p-3 pt-16 pb-6 overflow-y-auto">
+      <div class="bg-white/95 backdrop-blur-md border-4 border-amber-400 rounded-[2rem] max-w-4xl w-full p-5 sm:p-6 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-5 items-center pop-in">
+        <div class="lg:col-span-6 space-y-3">
+          <div class="rounded-3xl overflow-hidden border-4 border-sky-300 shadow-inner bg-sky-200">
+            <svg id="avatarPreviewSvg" viewBox="0 0 440 270" class="w-full h-auto block"></svg>
+          </div>
+          <input id="avatarNameInput" type="text" placeholder="Typ jouw naam..." oninput="updateAvatarName(this.value)"
+            class="w-full text-center text-lg font-extrabold px-4 py-2.5 rounded-2xl border-3 border-amber-400 bg-amber-50 text-slate-900 focus:outline-none" />
+        </div>
+        <div class="lg:col-span-6 space-y-3">
+          <h1 class="text-xl sm:text-2xl font-black text-slate-900 leading-tight">✨ Maak jouw LEGO-Bouwer!</h1>
+          <div class="space-y-1">
+            <div class="text-xs font-extrabold uppercase text-slate-500">🎭 Wie ben jij? (Dier of Bouwer)</div>
+            <div class="flex flex-wrap gap-1.5" id="speciesPicker"></div>
+          </div>
+          <div class="space-y-1">
+            <div class="text-xs font-extrabold uppercase text-slate-500">⛑️ Mooie Helmen &amp; Kronen</div>
+            <div class="flex flex-wrap gap-1.5" id="helmPicker"></div>
+          </div>
+          <div class="space-y-1">
+            <div class="text-xs font-extrabold uppercase text-slate-500">👕 Bouw-shirt</div>
+            <div class="flex flex-wrap gap-1.5" id="shirtPicker"></div>
+          </div>
+          <div class="space-y-1">
+            <div class="text-xs font-extrabold uppercase text-slate-500">🚐 Jouw Busje</div>
+            <div class="flex flex-wrap gap-1.5" id="vanPicker"></div>
+          </div>
+          <button onclick="finishAvatarAndGoTown()" class="game-pill w-full py-3 rounded-2xl font-black text-base sm:text-lg bg-emerald-500 hover:bg-emerald-600 text-white hint-glow">
+            🚀 Rijd het Bouwdorp in!
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 2: FULL-BLEED 3D-STYLE LIVING LEGO TOWN STREET                 -->
+    <!-- ===================================================================== -->
+    <div id="viewTown" class="hidden absolute inset-0 z-10 flex flex-col justify-end" style="background: linear-gradient(180deg, #0284c7 0%, #38bdf8 52%, #e0f2fe 74%, #16a34a 74%, #334155 82%, #334155 100%);">
+      <svg id="townSvg" viewBox="0 0 1120 520" preserveAspectRatio="xMidYMax meet" class="w-full h-full block">
+        <defs>
+          <linearGradient id="tSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="48%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient>
+          <pattern id="tGrassStuds" width="24" height="16" patternUnits="userSpaceOnUse">
+            <rect width="24" height="16" fill="#16a34a" />
+            <ellipse cx="12" cy="5" rx="7" ry="3" fill="#22c55e" stroke="#15803d" stroke-width="1" />
+          </pattern>
+        </defs>
+
+        <!-- Sky & Sun & Fluffy 3D LEGO Clouds -->
+        <rect x="0" y="0" width="1120" height="385" fill="url(#tSky)" />
+        <g class="clickable" transform="translate(1035, 88)" onclick="playSound('good')">
+          <circle r="38" fill="#fde047" opacity="0.3" /><circle r="26" fill="#facc15" stroke="#eab308" stroke-width="3" />
+          <circle cx="-7" cy="-4" r="2.6" fill="#854d0e" /><circle cx="7" cy="-4" r="2.6" fill="#854d0e" />
+          <path d="M -7 6 Q 0 13 7 6" fill="none" stroke="#854d0e" stroke-width="2.6" stroke-linecap="round" />
+        </g>
+        <g class="cloud-anim" transform="translate(95, 76)"><rect x="16" y="0" width="44" height="18" rx="6" fill="#fff"/><rect x="0" y="12" width="78" height="20" rx="7" fill="#fff"/><rect x="0" y="26" width="78" height="6" rx="3" fill="#bae6fd"/></g>
+        <g class="cloud-anim-slow" transform="translate(640, 62)"><rect x="14" y="0" width="40" height="16" rx="5" fill="#fff" opacity="0.95"/><rect x="0" y="10" width="70" height="18" rx="6" fill="#fff" opacity="0.95"/></g>
+
+        <!-- Distant Green LEGO Hills -->
+        <path d="M 0 360 Q 220 290 480 348 Q 780 280 1120 352 L 1120 390 L 0 390 Z" fill="#4ade80" opacity="0.55" />
+
+        <!-- 3D LEGO Grass Baseplate & Perspective Road -->
+        <rect x="0" y="365" width="1120" height="36" fill="url(#tGrassStuds)" />
+        <rect x="0" y="396" width="1120" height="124" fill="#334155" />
+        <rect x="0" y="396" width="1120" height="8" fill="#cbd5e1" />
+        <line x1="20" y1="448" x2="1100" y2="448" stroke="#facc15" stroke-width="6" stroke-dasharray="32 24" />
+
+        <!-- 3D LEGO Buildings Layer (with side walls + drop shadows!) -->
+        <g id="townBuildingsLayer"></g>
+
+        <!-- Player's Animated Driving LEGO Van -->
+        <g id="townVanGroup" class="van-drive"></g>
+        <g id="townFxLayer"></g>
+      </svg>
+
+      <!-- Floating Bottom Action Pill in Town -->
+      <div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex flex-wrap items-center justify-center gap-2.5 px-3 w-full max-w-xl">
+        <button id="btnTownDrive" onclick="driveToNextStory()" class="game-pill px-6 py-3 rounded-full font-black text-base sm:text-lg bg-emerald-500 hover:bg-emerald-600 text-white hint-glow flex items-center gap-2">
+          <span class="ring-phone inline-block">☎️</span>
+          <span id="btnTownDriveText">Rijd naar Poes Pien!</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 3: FULL-BLEED 3D DOLLHOUSE MISSION (PIEN, BAS, BRAM, OLLIE!)   -->
+    <!-- ===================================================================== -->
+    <div id="viewMission" class="hidden absolute inset-0 z-10 flex flex-col justify-between pt-16 sm:pt-20 pb-2 px-2 overflow-hidden" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
+
+      <!-- Full-bleed Sky/Grass Backdrop behind the 3D House -->
+      <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, #0284c7 0%, #38bdf8 46%, #e0f2fe 73%, #22c55e 73%, #15803d 88%, #78350f 88%, #5c3309 100%);"></div>
+
+      <!-- 3D HOUSE STAGE (Auto-fits both width & height on any screen!) -->
+      <div class="relative z-20 flex-1 min-h-0 w-full flex items-center justify-center">
+      <div id="houseDropContainer" class="stage-3d relative" style="width: min(100%, calc((100dvh - 175px) * 760 / 440)); max-width: 820px; aspect-ratio: 760 / 440;">
+
+        <!-- 1. THE 2.5D / 3D PERSPECTIVE INTERIOR & EXTRUDED LEGO HOUSE SVG -->
+        <svg id="houseSvg" viewBox="0 0 760 440" class="w-full h-full block drop-shadow-2xl">
+          <defs>
+            <!-- 3D LEGO Red Brick Pattern (with glossy 3D studs!) -->
+            <pattern id="mRedWall" width="32" height="18" patternUnits="userSpaceOnUse">
+              <rect width="32" height="18" fill="#991b1b" />
+              <rect x="1" y="1" width="30" height="16" rx="1.5" fill="#ef4444" stroke="#b91c1c" stroke-width="1.2" />
+              <ellipse cx="9" cy="4.5" rx="4.5" ry="2.2" fill="#f87171" />
+              <ellipse cx="23" cy="4.5" rx="4.5" ry="2.2" fill="#f87171" />
+            </pattern>
+            <pattern id="mSloopWall" width="32" height="18" patternUnits="userSpaceOnUse">
+              <rect width="32" height="18" fill="#881337" />
+              <rect x="1" y="1" width="30" height="16" rx="2" fill="#f43f5e" stroke="#be123c" stroke-width="1.5" />
+              <ellipse cx="9" cy="4.5" rx="4.5" ry="2.2" fill="#fda4af" />
+              <ellipse cx="23" cy="4.5" rx="4.5" ry="2.2" fill="#fda4af" />
+            </pattern>
+            <!-- 3D Steel Beams with metallic flange shading -->
+            <linearGradient id="steelSmallGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="20%" stop-color="#0284c7"/><stop offset="80%" stop-color="#0369a1"/><stop offset="100%" stop-color="#0c4a6e"/></linearGradient>
+            <linearGradient id="steelMedGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#93c5fd"/><stop offset="18%" stop-color="#2563eb"/><stop offset="82%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient>
+            <linearGradient id="steelMegaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a5b4fc"/><stop offset="18%" stop-color="#4f46e5"/><stop offset="82%" stop-color="#3730a3"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient>
+            <linearGradient id="woodGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fde68a"/><stop offset="30%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/></linearGradient>
+          </defs>
+
+          <g id="houseVisualWrapper" style="transition: opacity 0.35s ease;">
+            <!-- Ground drop shadow under 3D LEGO House! -->
+            <polygon points="104,388 620,388 656,368 656,412 104,412" fill="#0f172a" opacity="0.24" />
+            <!-- 3D Concrete Foundation Slab (Front + Right 3D Side!) -->
+            <rect x="92" y="388" width="536" height="24" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="2" />
+            <polygon points="628,388 652,374 652,398 628,412" fill="#64748b" stroke="#475569" stroke-width="2" />
+
+            <!-- Parked Custom LEGO Van outside on the right! -->
+            <g id="missionParkedVan" class="clickable" transform="translate(646, 330)" onclick="playSound('honk')"></g>
+
+            <!-- ==================== 3D EXTRUDED HOUSE GROUP ==================== -->
+            <g id="houseGroup">
+              <!-- 3D RIGHT SIDE EXTERIOR WALL (gives real 3D box depth!) -->
+              <polygon id="house3DSideWall" points="620,144 650,124 650,368 620,388" fill="#d97706" stroke="#1e293b" stroke-width="2" />
+
+              <!-- 2.5D PERSPECTIVE INTERIOR (Back wall + perspective side walls + perspective floor!) -->
+              <g id="houseInterior">
+                <!-- Ground floor 3D room box -->
+                <rect x="128" y="256" width="468" height="132" fill="#fef3c7" />
+                <!-- Left perspective interior side wall (shaded for depth) -->
+                <polygon points="128,256 154,270 154,370 128,388" fill="#fde68a" stroke="#d97706" stroke-width="1" opacity="0.7" />
+                <!-- Right perspective interior side wall -->
+                <polygon points="596,256 570,270 570,370 596,388" fill="#fcd34d" stroke="#d97706" stroke-width="1" opacity="0.7" />
+                <!-- Perspective wooden floor trapezoid -->
+                <polygon points="128,388 154,370 570,370 596,388" fill="#d97706" opacity="0.45" />
+                <!-- Ceiling depth shadow -->
+                <polygon points="128,256 154,270 570,270 596,256" fill="#0f172a" opacity="0.12" />
+
+                <!-- Themed Ground Floor Interior Props -->
+                <g id="themedInteriorBg"></g>
+
+                <!-- Dynamic 3D Walls (Discover or Build!) -->
+                <g id="wallsLayer"></g>
+
+                <!-- Outer LEGO Walls (front face thickness) -->
+                <rect id="outerWallL" x="104" y="144" width="24" height="244" fill="#f59e0b" stroke="#1e293b" stroke-width="2" />
+                <rect id="outerWallR" x="596" y="144" width="24" height="244" fill="#f59e0b" stroke="#1e293b" stroke-width="2" />
+
+                <!-- Steel Column -->
+                <g id="columnLayer"></g>
+
+                <!-- Upper Floor + 3D Stepped LEGO Roof -->
+                <g id="upperStructure" class="smooth-move">
+                  <!-- Upper 3D room box -->
+                  <rect x="128" y="144" width="468" height="94" fill="#ede9fe" />
+                  <polygon points="128,144 152,158 152,226 128,238" fill="#ddd6fe" opacity="0.8" />
+                  <polygon points="596,144 572,158 572,226 596,238" fill="#c4b5fd" opacity="0.7" />
+                  <polygon points="128,238 152,226 572,226 596,238" fill="#a78bfa" opacity="0.35" />
+                  <!-- Bedroom window on back wall -->
+                  <g transform="translate(336, 160)"><rect x="0" y="0" width="52" height="40" rx="4" fill="#bae6fd" stroke="#fff" stroke-width="3.5"/></g>
+                  <!-- Upstairs animals/objects -->
+                  <g id="extraObjectsLayer"></g>
+                  <!-- 3D Stepped LEGO Roof (Front + 3D Right Side Extrusion!) -->
+                  <g id="themedRoofLayer"></g>
+                </g>
+
+                <!-- Floor Slab (with 3D underside edge!) -->
+                <g id="floorSlabLayer"></g>
+                <!-- 3D Beams -->
+                <g id="beamLayer"></g>
+                <!-- 3D Green Props -->
+                <g id="propsLayer"></g>
+                <!-- Force Arrows -->
+                <g id="forcesLayer"></g>
+              </g>
+            </g>
+          </g>
+
+          <!-- Drag-and-Drop Zones -->
+          <g id="dropZonesLayer" class="hidden">
+            <g id="dzBeam" class="hidden"><rect x="176" y="254" width="372" height="32" rx="8" fill="#facc15" fill-opacity="0.45" stroke="#eab308" stroke-width="4" stroke-dasharray="10 6" /><text x="362" y="275" text-anchor="middle" font-size="13" font-weight="900" fill="#713f12">⬇️ LAAT DE BALK HIER LOS! ⬇️</text></g>
+            <g id="dzUpper" class="hidden"><rect x="136" y="150" width="452" height="84" rx="10" fill="#a855f7" fill-opacity="0.28" stroke="#9333ea" stroke-width="4" stroke-dasharray="10 6" /><text x="362" y="196" text-anchor="middle" font-size="14" font-weight="900" fill="#581c87">⬇️ ZET BOVEN OP DE VLOER! ⬇️</text></g>
+            <g id="dzProps" class="hidden"><rect x="216" y="264" width="292" height="114" rx="10" fill="#10b981" fill-opacity="0.28" stroke="#059669" stroke-width="4" stroke-dasharray="10 6" /><text x="362" y="326" text-anchor="middle" font-size="14" font-weight="900" fill="#064e3b">⬇️ ZET DE PALEN HIER! ⬇️</text></g>
+            <g id="dzColumn" class="hidden"><rect x="528" y="264" width="64" height="116" rx="8" fill="#6366f1" fill-opacity="0.35" stroke="#4f46e5" stroke-width="4" stroke-dasharray="8 5" /><text x="560" y="326" text-anchor="middle" font-size="12" font-weight="900" fill="#312e81">KOLOM!</text></g>
+          </g>
+
+          <g id="xrayLayer"></g>
+          <g id="fxLayer"></g>
+        </svg>
+
+        <!-- 2. TRUE 3D HINGED DOLLHOUSE FRONT FACADE OVERLAY (Swings open in 3D rotateY!) -->
+        <div id="facade3DDoor" onclick="open3DFacade()"
+          class="facade-3d-door rounded-md overflow-hidden"
+          style="left: 13.68%; top: 32.72%; width: 67.9%; height: 55.45%;">
+          <svg id="facadeDoorSvg" viewBox="0 0 516 244" class="w-full h-full block"></svg>
+        </div>
+
+        <!-- Floating mini-toggles on side of 3D House (Open/Dicht + Pijlen + Schema + Spring-test!) -->
+        <div class="absolute right-2 top-2 z-30 flex flex-col gap-1.5">
+          <button id="btnToggle3DDoor" onclick="toggle3DFacade()" class="game-pill px-2.5 py-1.5 rounded-xl bg-amber-400 text-amber-950 font-black text-xs">🚪 Dicht</button>
+          <button onclick="toggleForces()" class="game-pill px-2.5 py-1.5 rounded-xl bg-white/90 text-slate-800 font-black text-xs">⬇️ <span id="forcesLabel">Pijlen</span></button>
+          <button onclick="toggleXray()" class="game-pill px-2.5 py-1.5 rounded-xl bg-indigo-500 text-white font-black text-xs">📐 <span id="xrayLabel">Schema</span></button>
+          <button id="btnJumpTest" onclick="runJumpTest()" class="hidden game-pill px-2.5 py-1.5 rounded-xl bg-fuchsia-500 text-white font-black text-xs">🎉 Spring!</button>
+        </div>
+
+        <!-- Floating Safety Smiley Gauge on top-left of house -->
+        <div id="meterBadge" class="absolute left-2 top-2 z-30 bg-white/92 backdrop-blur-sm border-2 border-white rounded-2xl px-2.5 py-1.5 shadow-lg flex items-center gap-2">
+          <span id="meterEmoji" class="text-2xl leading-none">😊</span>
+          <div class="w-20 h-3 rounded-full bg-slate-200 overflow-hidden"><div id="meterBar" class="h-full rounded-full transition-all duration-300 bg-emerald-500" style="width: 30%"></div></div>
+          <span id="meterStatusText" class="text-xs font-black text-emerald-600">Veilig!</span>
+        </div>
+      </div>
+      </div>
+
+      <!-- ==================== FLOATING BOTTOM LEGO TOY DOCK ==================== -->
+      <div class="relative shrink-0 z-40 w-full max-w-4xl mx-auto pt-1">
+        <!-- A. When 3D Door is Closed: Big inviting button! -->
+        <div id="openFacadeBar" class="hidden flex justify-center">
+          <button onclick="open3DFacade()" class="game-pill px-8 py-3.5 rounded-full font-black text-lg bg-emerald-500 hover:bg-emerald-600 text-white hint-glow">
+            🚪 Klap het huis open!
+          </button>
+        </div>
+
+        <!-- B. Poes Pien Discover Dock -->
+        <div id="pienControlsBar" class="hidden bg-white/92 backdrop-blur-md border-[3px] border-amber-400 rounded-3xl p-2 shadow-2xl grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+
+        <!-- C. Full Drag-and-Drop LEGO Toy Box Dock (Single sleek floating dock!) -->
+        <div id="buildToolkitBar" class="hidden bg-white/92 backdrop-blur-md border-[3px] border-amber-400 rounded-3xl p-2 shadow-2xl flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+          <!-- Tools -->
+          <button id="btnKnock" onclick="doKnockTest()" class="game-pill px-3 py-2 rounded-2xl font-black text-xs text-amber-950 bg-amber-400 flex flex-col items-center leading-tight"><span class="text-lg">✊</span><span>Klop</span></button>
+          <button id="btnProps" data-drag-type="props" data-drag-label="🟢 Groene Palen" class="game-pill drag-tile px-3 py-2 rounded-2xl font-black text-xs text-white bg-emerald-500 flex flex-col items-center leading-tight"><span class="text-lg">🟢</span><span id="propsBtnText">Palen</span></button>
+          <button id="btnDemolish" onclick="demolishAllOrRestore()" class="game-pill px-3 py-2 rounded-2xl font-black text-xs text-white bg-rose-500 flex flex-col items-center leading-tight"><span class="text-lg">🔨</span><span id="demolishBtnText">Sloop</span></button>
+          <button id="btnColumn" data-drag-type="column" data-drag-label="🏛️ Stalen Kolom" class="game-pill drag-tile px-3 py-2 rounded-2xl font-black text-xs text-white bg-indigo-500 flex flex-col items-center leading-tight"><span class="text-lg">🏛️</span><span id="columnBtnText">Kolom</span></button>
+
+          <div class="w-0.5 h-10 bg-slate-300 mx-0.5 hidden sm:block"></div>
+
+          <!-- Draggable Beams -->
+          <div data-drag-type="beam" data-drag-val="wood" data-drag-label="🪵 Hout" class="game-pill drag-tile px-2.5 py-2 rounded-2xl bg-amber-600 text-white font-black text-[11px] flex flex-col items-center leading-tight"><span class="text-lg">🪵</span><span>Hout</span></div>
+          <div data-drag-type="beam" data-drag-val="lego" data-drag-label="🧱 Dun LEGO" class="game-pill drag-tile px-2.5 py-2 rounded-2xl bg-pink-500 text-white font-black text-[11px] flex flex-col items-center leading-tight"><span class="text-lg">🧱</span><span>Dun</span></div>
+          <div data-drag-type="beam" data-drag-val="steel_small" data-drag-label="🔹 Klein Staal" class="game-pill drag-tile px-2.5 py-2 rounded-2xl bg-sky-500 text-white font-black text-[11px] flex flex-col items-center leading-tight"><span class="text-lg">🔹</span><span>Klein</span></div>
+          <div data-drag-type="beam" data-drag-val="steel_med" data-drag-label="🏗️ Dik Staal" class="game-pill drag-tile px-2.5 py-2 rounded-2xl bg-blue-600 text-white font-black text-[11px] flex flex-col items-center leading-tight"><span class="text-lg">🏗️</span><span>Dik</span></div>
+          <div data-drag-type="beam" data-drag-val="steel_mega" data-drag-label="⚡ Mega Staal" class="game-pill drag-tile px-2.5 py-2 rounded-2xl bg-indigo-700 text-white font-black text-[11px] flex flex-col items-center leading-tight"><span class="text-lg">⚡</span><span>Mega</span></div>
+
+          <div class="w-0.5 h-10 bg-slate-300 mx-0.5 hidden sm:block"></div>
+
+          <!-- Draggable Animals -->
+          <div id="btnExtra_bath" data-drag-type="extra" data-drag-val="bath" data-drag-label="🛁" class="game-pill drag-tile w-11 h-12 rounded-2xl bg-sky-100 text-2xl flex items-center justify-center">🛁</div>
+          <div id="btnExtra_piano" data-drag-type="extra" data-drag-val="piano" data-drag-label="🎹" class="game-pill drag-tile w-11 h-12 rounded-2xl bg-amber-100 text-2xl flex items-center justify-center">🎹</div>
+          <div id="btnExtra_elephant" data-drag-type="extra" data-drag-val="elephant" data-drag-label="🐘" class="game-pill drag-tile w-11 h-12 rounded-2xl bg-purple-100 text-2xl flex items-center justify-center">🐘</div>
+          <div id="btnExtra_dino" data-drag-type="extra" data-drag-val="dino" data-drag-label="🦖" class="game-pill drag-tile w-11 h-12 rounded-2xl bg-emerald-100 text-2xl flex items-center justify-center">🦖</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 4: STORY 6 — DROOMKASTEEL (TEKENING + BALKON-WIPWAP!)          -->
+    <!-- ===================================================================== -->
+    <div id="viewCastle" class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center p-2 pt-16 sm:pt-20 pb-3 overflow-y-auto">
+      <div class="w-full max-w-4xl space-y-2 flex flex-col items-center">
+        <div class="flex justify-center gap-2 shrink-0">
+          <button id="btnCastlePlan" onclick="switchCastleSub('plan')" class="game-pill px-4 py-2 rounded-2xl text-xs sm:text-sm font-black bg-sky-500 text-white">🗺️ 1. Tekening</button>
+          <button id="btnCastleSchema" onclick="switchCastleSub('schema')" class="game-pill px-4 py-2 rounded-2xl text-xs sm:text-sm font-black bg-indigo-600 text-white">📐 2. Balkon-Wipwap</button>
+        </div>
+
+        <!-- Sub A: Blueprint -->
+        <div id="castleSubPlan" class="rounded-3xl overflow-hidden border-4 border-white shadow-2xl bg-[#0c2340]" style="width: min(100%, calc((100dvh - 155px) * 680 / 390));">
+          <svg viewBox="0 0 680 390" class="w-full h-auto block">
+            <defs>
+              <pattern id="bpGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1e4976" stroke-width="0.8" /></pattern>
+              <pattern id="wallHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#ef4444" /><line x1="0" y1="0" x2="0" y2="8" stroke="#991b1b" stroke-width="3" /></pattern>
+            </defs>
+            <rect x="0" y="0" width="680" height="390" fill="#0c2340" /><rect x="0" y="0" width="680" height="390" fill="url(#bpGrid)" />
+            <rect x="86" y="48" width="354" height="126" fill="#fef9c3" opacity="0.16" /><text x="260" y="116" text-anchor="middle" font-size="16" font-weight="900" fill="#fef08a">FEESTZAAL</text>
+            <rect x="86" y="192" width="354" height="154" fill="#38bdf8" opacity="0.12" /><text x="260" y="270" text-anchor="middle" font-size="16" font-weight="900" fill="#bae6fd">TROONZAAL</text>
+            <rect x="440" y="48" width="154" height="298" fill="#a78bfa" opacity="0.12" /><text x="518" y="258" text-anchor="middle" font-size="14" font-weight="900" fill="#ddd6fe">HAL</text>
+            <rect x="70" y="32" width="130" height="16" fill="#e2e8f0" /><rect x="340" y="32" width="270" height="16" fill="#e2e8f0" />
+            <rect x="70" y="346" width="90" height="16" fill="#e2e8f0" /><rect x="290" y="346" width="190" height="16" fill="#e2e8f0" /><rect x="540" y="346" width="70" height="16" fill="#e2e8f0" />
+            <rect x="70" y="32" width="16" height="330" fill="#e2e8f0" /><rect x="594" y="32" width="16" height="330" fill="#e2e8f0" />
+
+            <g id="planEl_raam" class="clickable" onclick="clickPlanElement('raam')">
+              <rect x="200" y="32" width="140" height="16" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="2" /><line x1="200" y1="40" x2="340" y2="40" stroke="#fff" stroke-width="2.5" />
+              <rect x="160" y="346" width="130" height="16" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="2" /><line x1="160" y1="354" x2="290" y2="354" stroke="#fff" stroke-width="2.5" />
+            </g>
+            <g id="planEl_voordeur" class="clickable" onclick="clickPlanElement('voordeur')">
+              <rect x="476" y="300" width="66" height="68" fill="transparent" />
+              <line x1="480" y1="354" x2="480" y2="300" stroke="#facc15" stroke-width="5" stroke-linecap="round" />
+              <path d="M 480 300 A 54 54 0 0 1 534 354" fill="#facc15" fill-opacity="0.2" stroke="#fde047" stroke-width="2.5" stroke-dasharray="5 4" />
+            </g>
+            <g id="planEl_trap" class="clickable" onclick="clickPlanElement('trap')">
+              <rect x="524" y="120" width="66" height="118" rx="3" fill="#c084fc" fill-opacity="0.22" stroke="#e9d5ff" stroke-width="2" />
+              <line x1="524" y1="142" x2="590" y2="142" stroke="#e9d5ff" stroke-width="1.8" /><line x1="524" y1="164" x2="590" y2="164" stroke="#e9d5ff" stroke-width="1.8" /><line x1="524" y1="186" x2="590" y2="186" stroke="#e9d5ff" stroke-width="1.8" /><line x1="524" y1="208" x2="590" y2="208" stroke="#e9d5ff" stroke-width="1.8" />
+              <path d="M 557 230 L 557 130 M 549 140 L 557 128 L 565 140" fill="none" stroke="#facc15" stroke-width="3" stroke-linecap="round" />
+            </g>
+            <g id="planEl_draagmuur" class="clickable" onclick="clickPlanElement('draagmuur')">
+              <rect x="86" y="172" width="354" height="22" fill="url(#wallHatch)" stroke="#fecaca" stroke-width="2" />
+              <text x="263" y="187" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">DIKKE MUUR</text>
+            </g>
+            <g id="planEl_scheidingswand" class="clickable" onclick="clickPlanElement('scheidingswand')">
+              <rect x="428" y="48" width="28" height="298" fill="transparent" />
+              <rect x="438" y="48" width="7" height="216" fill="#cbd5e1" /><rect x="438" y="308" width="7" height="38" fill="#cbd5e1" />
+            </g>
+            <g id="planFxLayer"></g>
+          </svg>
+        </div>
+
+        <!-- Sub B: Balcony Seesaw -->
+        <div id="castleSubSchema" class="hidden space-y-2 w-full flex flex-col items-center">
+          <div class="rounded-3xl overflow-hidden border-4 border-white shadow-2xl bg-white" style="width: min(100%, calc((100dvh - 215px) * 680 / 330));">
+            <svg viewBox="0 0 680 330" class="w-full h-auto block">
+              <defs>
+                <pattern id="gridSmall" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#dbeafe" stroke-width="1" /></pattern>
+                <pattern id="gridMajor" width="90" height="90" patternUnits="userSpaceOnUse"><rect width="90" height="90" fill="url(#gridSmall)" /><path d="M 90 0 L 0 0 0 90" fill="none" stroke="#93c5fd" stroke-width="1.3" /></pattern>
+              </defs>
+              <rect x="0" y="0" width="680" height="330" fill="#fff" /><rect x="0" y="0" width="680" height="330" fill="url(#gridMajor)" />
+              <g id="schemaDrawLayer"></g>
+              <g id="schemaFxLayer"></g>
+            </svg>
+          </div>
+          <!-- Floating Schema Dock -->
+          <div class="bg-white/95 border-3 border-amber-400 rounded-3xl p-2 shadow-xl flex flex-wrap items-center justify-center gap-2">
+            <button onclick="setSchemaBeamType('wood')" class="game-pill px-3 py-1.5 rounded-xl font-black text-xs bg-amber-500 text-white">🪵 Hout</button>
+            <button onclick="setSchemaBeamType('steel_small')" class="game-pill px-3 py-1.5 rounded-xl font-black text-xs bg-sky-500 text-white">🔹 Klein</button>
+            <button onclick="setSchemaBeamType('steel_med')" class="game-pill px-3 py-1.5 rounded-xl font-black text-xs bg-blue-600 text-white">🏗️ Dik</button>
+            <button onclick="setSchemaBeamType('steel_mega')" class="game-pill px-3 py-1.5 rounded-xl font-black text-xs bg-indigo-700 text-white">⚡ Mega</button>
+            <div class="flex items-center gap-1.5 pl-2">
+              <span class="text-lg">🐘</span>
+              <input id="elephantSlider" type="range" min="0" max="6" step="1" value="6" oninput="moveSchemaElephant(Number(this.value))" class="w-28 accent-indigo-600 cursor-pointer" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 4B: STORY 5 — HONDJE MAX (SONDEREN & FUNDERING!)               -->
+    <!-- ===================================================================== -->
+    <div id="viewFoundation" class="hidden absolute inset-0 z-20 flex flex-col justify-between items-center p-2 pt-16 sm:pt-20 pb-2 overflow-hidden" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
+      <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, #0284c7 0%, #38bdf8 34%, #e0f2fe 46%, #16a34a 46%, #15803d 52%, #78350f 52%, #451a03 100%);"></div>
+
+      <!-- Round indicator pills -->
+      <div class="relative shrink-0 z-30 flex items-center gap-2">
+        <button id="btnFndRound0" onclick="startFoundationRound(0)" class="game-pill px-3.5 py-1.5 rounded-2xl text-xs font-black bg-amber-400 text-amber-950">🏡 Kavel 1: Tuin</button>
+        <button id="btnFndRound1" onclick="startFoundationRound(1)" class="game-pill px-3.5 py-1.5 rounded-2xl text-xs font-black bg-sky-500 text-white">🦆 Kavel 2: Bij de sloot</button>
+      </div>
+
+      <!-- Main Underground & Building Stage -->
+      <div class="relative z-20 flex-1 min-h-0 w-full flex items-center justify-center py-1">
+      <div class="rounded-3xl overflow-hidden border-4 border-white/90 shadow-2xl" style="width: min(100%, calc((100dvh - 205px) * 760 / 430)); max-width: 820px; aspect-ratio: 760 / 430;">
+        <svg id="foundationSvg" viewBox="0 0 760 430" class="w-full h-full block">
+          <defs>
+            <linearGradient id="fndSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="65%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient>
+            <pattern id="fndSandPat" width="18" height="18" patternUnits="userSpaceOnUse">
+              <rect width="18" height="18" fill="#eab308" />
+              <circle cx="4" cy="5" r="1.6" fill="#ca8a04" /><circle cx="13" cy="11" r="1.8" fill="#fde047" /><circle cx="9" cy="15" r="1.3" fill="#a16207" />
+            </pattern>
+            <pattern id="fndMudPat" width="28" height="18" patternUnits="userSpaceOnUse">
+              <rect width="28" height="18" fill="#5c3317" />
+              <path d="M 2 9 Q 9 5 16 9 T 28 9" fill="none" stroke="#3f200d" stroke-width="2" opacity="0.7" />
+              <circle cx="8" cy="14" r="1.5" fill="#78350f" />
+            </pattern>
+          </defs>
+          <rect x="0" y="0" width="760" height="190" fill="url(#fndSky)" />
+          <g id="fndDynamicScene"></g>
+          <g id="fndFxLayer"></g>
+        </svg>
+      </div>
+      </div>
+
+      <!-- Floating Bottom Action Dock for Foundation Mission -->
+      <div id="fndControlsBar" class="relative shrink-0 z-40 bg-white/95 backdrop-blur-md border-[3px] border-amber-400 rounded-3xl p-2 shadow-2xl flex flex-wrap items-center justify-center gap-2 max-w-3xl"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 5: PAPA'S TEKENTAFEL (ECHTE TEKENING OVERTEKENEN!)             -->
+    <!-- ===================================================================== -->
+    <div id="viewOffice" class="hidden absolute inset-0 z-20 flex flex-col justify-between items-center p-2 pt-16 sm:pt-20 pb-2 overflow-hidden">
+      <div class="flex-1 min-h-0 w-full flex items-center justify-center">
+        <div class="rounded-3xl overflow-hidden border-4 border-white shadow-2xl bg-white" style="width: min(100%, calc((100dvh - 185px) * 760 / 390)); max-width: 820px;">
+          <canvas id="papaCanvas" width="760" height="390" class="w-full h-auto block touch-none cursor-crosshair"></canvas>
+        </div>
+      </div>
+      <div class="shrink-0 bg-white/95 border-3 border-amber-400 rounded-3xl p-2 shadow-xl flex flex-wrap items-center justify-center gap-2 mt-1">
+          <label class="game-pill px-3 py-2 rounded-xl text-xs font-black bg-sky-500 text-white">📂 Kies tekening<input type="file" accept="image/*" class="hidden" onchange="loadPapaDrawing(event)" /></label>
+          <button id="toolBtn_red" onclick="setDrawTool('red')" class="game-pill px-3 py-2 rounded-xl text-xs font-black bg-rose-500 text-white">🔴 Muur</button>
+          <button id="toolBtn_blue" onclick="setDrawTool('blue')" class="game-pill px-3 py-2 rounded-xl text-xs font-black bg-blue-600 text-white">🔵 Balk</button>
+          <button id="toolBtn_tri" onclick="setDrawTool('tri')" class="game-pill px-3 py-2 rounded-xl text-xs font-black bg-emerald-500 text-white">🔺 Steun</button>
+          <button onclick="stampApproved()" class="game-pill px-3 py-2 rounded-xl text-xs font-black bg-amber-400 text-amber-950">✅ Stempel!</button>
+          <button onclick="clearCustomCanvas()" class="game-pill px-3 py-2 rounded-xl text-xs font-black bg-slate-500 text-white">🧹 Wis</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== MODALS (WIN + TAP GIFT BOX, PAPA'S KLUS, DIPLOMA) ==================== -->
+  <div id="winModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border-4 border-amber-400 rounded-[2rem] max-w-md w-full p-6 shadow-2xl text-center space-y-4 pop-in">
+      <div class="flex justify-center gap-2 text-5xl"><span class="star-pop-1">⭐</span><span class="star-pop-2">⭐</span><span class="star-pop-3">⭐</span></div>
+      <h2 id="winTitle" class="text-2xl font-black text-slate-900">HOERA! GELUKT!</h2>
+      <p id="winDesc" class="text-sm font-bold text-slate-600"></p>
+      <!-- Interactive Tap-to-Open Gift Box! -->
+      <div id="winGiftClosed" class="py-2">
+        <button onclick="openWinGift()" class="game-pill px-6 py-4 rounded-3xl bg-gradient-to-br from-pink-400 via-amber-300 to-sky-400 text-slate-900 font-black text-base hint-glow flex flex-col items-center mx-auto gap-1">
+          <span class="text-6xl ring-phone inline-block">🎁</span>
+          <span>Tik op het cadeautje!</span>
+        </button>
+      </div>
+      <div id="winGiftBox" class="hidden rounded-2xl p-4 bg-gradient-to-r from-amber-100 via-pink-100 to-sky-100 border-3 border-amber-400 text-base font-black text-slate-900 pop-in"></div>
+      <button id="btnWinBackTown" onclick="closeWinAndReturnTown()" class="hidden game-pill w-full py-3.5 rounded-2xl font-black text-base bg-emerald-500 text-white">🏘️ Kijk op je busje &amp; in het dorp!</button>
+    </div>
+  </div>
+
+  <div id="papaKlusModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border-4 border-amber-400 rounded-[2rem] max-w-md w-full p-5 shadow-2xl space-y-3.5 pop-in relative text-slate-900">
+      <button onclick="closePapaKlus()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-100 font-black">✕</button>
+      <div class="text-center"><div class="text-4xl">☎️💼</div><h2 class="text-xl font-black">Papa's Echte Klus!</h2></div>
+      <div class="space-y-2.5 text-sm">
+        <input id="pkName" type="text" value="Mevrouw uit Utrecht" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 font-bold" />
+        <select id="pkSpan" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 font-bold">
+          <option value="small">2,5 meter (Smal)</option>
+          <option value="med" selected>4,0 meter (Breed)</option>
+          <option value="wide">5,5 meter (Heel breed!)</option>
+        </select>
+        <div class="flex items-center justify-between pt-1 text-xs font-extrabold">
+          <label class="flex items-center gap-2 cursor-pointer"><input id="pkColumn" type="checkbox" class="w-4 h-4 accent-indigo-500" /> Kolom rechts?</label>
+          <label class="flex items-center gap-2 cursor-pointer"><input id="pkHeavy" type="checkbox" checked class="w-4 h-4 accent-amber-500" /> Zwaar boven?</label>
+        </div>
+      </div>
+      <button onclick="startPapaKlus()" class="game-pill w-full py-3 rounded-2xl font-black text-sm bg-emerald-500 text-white">🚐 Rijd naar Papa's Klus!</button>
+    </div>
+  </div>
+
+  <div id="diplomaModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border-4 border-amber-400 rounded-[2rem] max-w-xl w-full p-5 shadow-2xl space-y-3.5 text-center pop-in relative text-slate-900">
+      <button onclick="closeDiploma()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-100 font-black">✕</button>
+      <div class="text-5xl">🏆👷‍♀️🧱</div>
+      <h2 id="diplomaHeadline" class="text-2xl font-black">Diploma Junior Constructeur!</h2>
+      <div class="grid grid-cols-3 sm:grid-cols-6 gap-2" id="diplomaBadges"></div>
+      <p id="diplomaMsg" class="text-sm font-bold text-slate-600"></p>
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button onclick="downloadDiplomaPng()" class="game-pill px-5 py-2.5 rounded-2xl font-black text-sm bg-amber-400 hover:bg-amber-500 text-amber-950">📸 Bewaar Diploma (PNG)</button>
+        <button onclick="closeDiploma()" class="game-pill px-6 py-2.5 rounded-2xl font-black text-sm bg-emerald-500 text-white">Verder spelen! 🧱</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA
+    // =========================================================================
+    const STORIES = [
+      {
+        id: 'pien', x: 215, name: 'Poes Pien', emoji: '🐱', buildingName: 'Huis van Pien',
+        wallColor: '#fbbf24', sideColor: '#d97706', roofColor: '#ef4444', roofDark: '#b91c1c', accentColor: '#0284c7',
+        callBubble: '🐱 Klimtoren past niet!',
+        introOutside: 'Hoi! Ik ben Poes Pien! Klap mijn huis open!',
+        introInside: 'Klop op Muur A en Muur B! Sloop alleen de dunne muur!',
+        giftEmoji: '🐟', giftName: 'De Magische Regenboogvis!',
+        winMsg: 'Jippie! Poes Pien heeft een grote speelkamer — en jij weet nu wat een draagmuur is!',
+        mode: 'pien'
+      },
+      {
+        id: 'bas', x: 365, name: 'Bakker Bas', emoji: '🧁', buildingName: 'Bakkerij Bas',
+        wallColor: '#fbcfe8', sideColor: '#f472b6', roofColor: '#ec4899', roofDark: '#be185d', accentColor: '#db2777',
+        callBubble: '🧁 Oven past niet!',
+        introOutside: 'Hoi! Ik ben Bakker Bas! Klap mijn bakkerij open!',
+        introInside: 'Zet eerst groene palen, sloop de rode muur en sleep een stalen balk erin!',
+        giftEmoji: '🦄', giftName: 'Eenhoorn & Regenboog op je busje!',
+        winMsg: 'Lekker! De taartoven past erin en de stalen balk houdt het dak omhoog!',
+        mode: 'build',
+        cfg: { spanMeters: '2,5 m', openLeft: 256, openRight: 468, brickCols: 4, baseLoad: 25, spanFactor: 1.0, rightPenantWeak: false, defaultExtras: [] }
+      },
+      {
+        id: 'bram', x: 515, name: 'Brandweer Bram', emoji: '🚒', buildingName: 'Brandweer',
+        wallColor: '#fca5a5', sideColor: '#ef4444', roofColor: '#b91c1c', roofDark: '#7f1d1d', accentColor: '#dc2626',
+        callBubble: '🚒 Auto zit klem!',
+        introOutside: 'Hoi! Mijn brandweerauto zit klem! Klap de kazerne open!',
+        introInside: 'Het gat is 4 meter breed en boven staat water! Welke balk is sterk genoeg?',
+        giftEmoji: '🚨', giftName: 'Zwaailicht & Mini-Kraan!',
+        winMsg: 'TATU-TATU! De brandweerauto kan naar buiten dankzij jouw Dikke Stalen Balk!',
+        mode: 'build',
+        cfg: { spanMeters: '4,0 m', openLeft: 202, openRight: 522, brickCols: 5, baseLoad: 38, spanFactor: 1.45, rightPenantWeak: false, defaultExtras: ['bath'] }
+      },
+      {
+        id: 'ollie', x: 665, name: 'Olifant Ollie', emoji: '🐘', buildingName: 'Ollie\'s Huis',
+        wallColor: '#86efac', sideColor: '#22c55e', roofColor: '#16a34a', roofDark: '#14532d', accentColor: '#059669',
+        callBubble: '🐘 Feestje boven!',
+        introOutside: 'TOET! Dino en ik geven een feestje! Klap mijn huis open!',
+        introInside: 'Rechts is het muurtje te smal! Sleep eerst een Kolom rechts en dan Mega Staal!',
+        giftEmoji: '🦖', giftName: 'Mini-Dino Vriendje & Ster-vlag!',
+        winMsg: 'FEEST! Zelfs met Ollie en Dino boven blijft het huis staan door de Kolom + Mega Balk!',
+        mode: 'build',
+        cfg: { spanMeters: '5,5 m', openLeft: 192, openRight: 572, brickCols: 6, baseLoad: 50, spanFactor: 1.85, rightPenantWeak: true, defaultExtras: ['elephant', 'dino', 'bath'] }
+      },
+      {
+        id: 'max', x: 815, name: 'Hondje Max', emoji: '🐶', buildingName: 'Bouwplaats Max',
+        wallColor: '#fed7aa', sideColor: '#fb923c', roofColor: '#ea580c', roofDark: '#9a3412', accentColor: '#0284c7',
+        callBubble: '🐶 Waar is het zand?',
+        introOutside: 'WOEF! Ik ga bouwen! Help je de harde zandlaag zoeken?',
+        giftEmoji: '🎈', giftName: 'Magische Luchtballon & IJscokar!',
+        winMsg: 'WOEF-WOEF! Binnen 1 meter hard zand = Fundering op Staal! Veel dieper = Fundering op Palen!',
+        mode: 'foundation'
+      },
+      {
+        id: 'castle', x: 965, name: 'Koningin Kato', emoji: '👑', buildingName: 'Droomkasteel',
+        wallColor: '#d8b4fe', sideColor: '#a855f7', roofColor: '#7e22ce', roofDark: '#581c87', accentColor: '#9333ea',
+        callBubble: '👑 Teken het kasteel!',
+        introOutside: 'Welkom bij het Kasteel!',
+        giftEmoji: '🎆', giftName: 'Feest-Vuurwerk in het Bouwdorp!',
+        winMsg: 'KONINKLIJK! Jij kunt bouwen, funderen, tekeningen lezen én balkons ontwerpen net als papa!',
+        mode: 'castle'
+      }
+    ];
+
+    const SPECIES = [
+      { id: 'kid',     emoji: '👧', name: 'Bouwer',   headFill: '#fde047', headStroke: '#ca8a04' },
+      { id: 'unicorn', emoji: '🦄', name: 'Eenhoorn', headFill: '#fdf2f8', headStroke: '#ec4899' },
+      { id: 'cat',     emoji: '🐱', name: 'Poesje',   headFill: '#fed7aa', headStroke: '#ea580c' },
+      { id: 'dog',     emoji: '🐶', name: 'Hondje',   headFill: '#fde68a', headStroke: '#b45309' },
+      { id: 'panda',   emoji: '🐼', name: 'Panda',    headFill: '#ffffff', headStroke: '#1e293b' },
+      { id: 'dino',    emoji: '🦖', name: 'Dino',     headFill: '#86efac', headStroke: '#15803d' },
+      { id: 'fox',     emoji: '🦊', name: 'Vosje',    headFill: '#fb923c', headStroke: '#9a3412' }
+    ];
+    const HELM_COLORS = [
+      { id: 'yellow',  fill: '#facc15', stroke: '#854d0e', label: '💛', reqStars: 0 },
+      { id: 'pink',    fill: '#f472b6', stroke: '#9d174d', label: '💖', reqStars: 0 },
+      { id: 'blue',    fill: '#38bdf8', stroke: '#0369a1', label: '⭐', reqStars: 0 },
+      { id: 'purple',  fill: '#c084fc', stroke: '#6b21a8', label: '🌈', reqStars: 0 },
+      { id: 'crown',   fill: '#fbbf24', stroke: '#b45309', label: '👑', reqStars: 0 },
+      { id: 'unihelm', fill: '#f9a8d4', stroke: '#be185d', label: '🦄', reqStars: 1 },
+      { id: 'fire',      fill: '#ef4444', stroke: '#7f1d1d', label: '🚒', reqStars: 2 },
+      { id: 'diamond',   fill: '#67e8f9', stroke: '#0369a1', label: '💎', reqStars: 3 },
+      { id: 'butterfly', fill: '#e879f9', stroke: '#86198f', label: '🦋', reqStars: 4 }
+    ];
+    const SHIRT_COLORS = ['#ef4444', '#ec4899', '#3b82f6', '#22c55e', '#a855f7', '#f97316', 'rainbow'];
+    const VAN_COLORS   = ['#facc15', '#f472b6', '#38bdf8', '#4ade80', '#c084fc', '#fb923c'];
+    const BEAMS = {
+      none:        { name: 'Geen balk',   capacity: 0,   height: 0  },
+      wood:        { name: 'Hout',        capacity: 22,  height: 12 },
+      lego:        { name: 'Dun LEGO',    capacity: 10,  height: 15 },
+      steel_small: { name: 'Klein Staal', capacity: 56,  height: 16 },
+      steel_med:   { name: 'Dik Staal',   capacity: 112, height: 22 },
+      steel_mega:  { name: 'Mega Staal',  capacity: 260, height: 28 }
+    };
+    const EXTRA_ITEMS = {
+      bath:     { emoji: '🛁', weight: 14, x: 230 },
+      piano:    { emoji: '🎹', weight: 16, x: 455 },
+      elephant: { emoji: '🐘', weight: 28, x: 288 },
+      dino:     { emoji: '🦖', weight: 26, x: 390 }
+    };
+    const PLAN_SYMBOLS = { voordeur: 'Deur', raam: 'Raam', trap: 'Trap', draagmuur: 'Dikke muur', scheidingswand: 'Dunne muur' };
+    const PLAN_QUESTS = [
+      { target: 'voordeur',       prompt: '1/5: Tik op de deur met het gele boogje!' },
+      { target: 'raam',           prompt: '2/5: Tik op een blauw raam!' },
+      { target: 'trap',           prompt: '3/5: Tik op de trap met de gele pijl!' },
+      { target: 'draagmuur',      prompt: '4/5: Tik op de dikke rode draagmuur!' },
+      { target: 'scheidingswand', prompt: '5/5: Tik op het dunne grijze muurtje!' }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    const state = {
+      profiles: [], activeProfileId: null,
+      avatarDone: false, kidName: '', species: 'kid', helm: 'yellow', shirt: '#ef4444', vanColor: '#facc15',
+      completedStories: new Set(), soundOn: true, autoVoice: true, lastSpoken: '', currentSpeech: '',
+      vanX: 52, driving: false,
+      activeStory: null, doorOpen: false,
+      discKnocked: new Set(), discRemoved: new Set(),
+      knocked: false, propsPresent: false, propsTighten: 0, measured: false, boltL: false, boltR: false,
+      bricksAlive: [], columnPresent: false,
+      beamType: 'none', extras: new Set(), showForces: true, xrayMode: false, missionWon: false,
+      castleSub: 'plan', planQuestIdx: 0, planDone: false,
+      schemaSupports: new Set([1, 4]), schemaBeamType: 'steel_small', schemaElephantPos: 6, schemaDone: false,
+      fndRound: 0, fndProbed: false, fndChoice: 'none', fndPileHits: 0, fndRoundsDone: [false, false],
+      drawTool: 'blue'
+    };
+
+    function syncActiveProfileToStore() {
+      if (!state.activeProfileId) return;
+      const p = state.profiles.find(x => x.id === state.activeProfileId);
+      if (!p) return;
+      p.name = state.kidName;
+      p.species = state.species;
+      p.helm = state.helm;
+      p.shirt = state.shirt;
+      p.vanColor = state.vanColor;
+      p.completed = Array.from(state.completedStories);
+    }
+    function applyProfileToState(p) {
+      state.activeProfileId = p.id;
+      state.avatarDone = true;
+      state.kidName = p.name || '';
+      state.species = p.species || 'kid';
+      state.helm = p.helm || 'yellow';
+      state.shirt = p.shirt || '#ef4444';
+      state.vanColor = p.vanColor || '#facc15';
+      state.completedStories = new Set(Array.isArray(p.completed) ? p.completed : []);
+      updateHUD();
+    }
+    function saveProgress() {
+      syncActiveProfileToStore();
+      try {
+        localStorage.setItem('lego_bouwdorp_profiles_v1', JSON.stringify({
+          activeId: state.activeProfileId,
+          profiles: state.profiles
+        }));
+      } catch (e) {}
+    }
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem('lego_bouwdorp_profiles_v1');
+        if (raw) {
+          const d = JSON.parse(raw);
+          if (Array.isArray(d.profiles) && d.profiles.length > 0) {
+            state.profiles = d.profiles;
+            const found = state.profiles.find(x => x.id === d.activeId) || state.profiles[0];
+            applyProfileToState(found);
+            return;
+          }
+        }
+        // Migrate old single-profile save if present
+        const old = JSON.parse(localStorage.getItem('lego_bouwdorp_3d') || 'null');
+        if (old && old.avatarDone) {
+          const p = { id: 'p_' + Date.now(), name: old.kidName || 'Bouwer', helm: old.helm || 'yellow', shirt: old.shirt || '#ef4444', vanColor: old.vanColor || '#facc15', completed: old.completed || [] };
+          state.profiles = [p];
+          applyProfileToState(p);
+          saveProgress();
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // SPEECH, SOUND & FLYING 3D BRICK PARTICLES
+    // =========================================================================
+    function setHudSpeech(emoji, title, text, autoSpeak = true) {
+      const pill = document.getElementById('hudSpeechPill');
+      pill.classList.remove('hidden');
+      document.getElementById('hudSpeechEmoji').textContent = emoji;
+      document.getElementById('hudSpeechTitle').textContent = title;
+      document.getElementById('hudSpeechText').textContent = text;
+      state.currentSpeech = `${title} ${text}`;
+      if (autoSpeak) speak(state.currentSpeech, false);
+    }
+    function speak(text, force = false) {
+      if (!force && !state.autoVoice) return;
+      if (!('speechSynthesis' in window)) return;
+      const clean = text.replace(/<[^>]*>/g, '').trim();
+      if (!clean || (!force && clean === state.lastSpoken)) return;
+      state.lastSpoken = clean;
+      try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(clean); u.lang = 'nl-NL'; u.rate = 0.96; u.pitch = 1.1; window.speechSynthesis.speak(u); } catch (e) {}
+    }
+    function speakCurrent() { speak(state.currentSpeech, true); }
+    function toggleAutoVoice() {
+      state.autoVoice = !state.autoVoice;
+      document.getElementById('btnVoiceHud').style.opacity = state.autoVoice ? '1' : '0.45';
+      if (!state.autoVoice && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    let audioCtx = null;
+    function getAudio() {
+      if (!state.soundOn) return null;
+      if (!audioCtx) { const Ctx = window.AudioContext || window.webkitAudioContext; if (Ctx) audioCtx = new Ctx(); }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    function playTone(freq, dur, type = 'sine', vol = 0.12, delay = 0) {
+      const ctx = getAudio(); if (!ctx) return;
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = type; osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+      gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + delay); osc.stop(ctx.currentTime + delay + dur);
+    }
+    function playSound(k) {
+      if (!state.soundOn) return;
+      if (k === 'snap') { playTone(640, 0.06, 'square', 0.08, 0); playTone(880, 0.08, 'triangle', 0.11, 0.04); }
+      else if (k === 'click') playTone(520, 0.06, 'triangle', 0.10);
+      else if (k === 'vroom') { playTone(110, 0.25, 'sawtooth', 0.07, 0); playTone(155, 0.35, 'sawtooth', 0.07, 0.2); playTone(195, 0.3, 'sawtooth', 0.06, 0.48); }
+      else if (k === 'honk') { playTone(370, 0.14, 'sawtooth', 0.10, 0); playTone(370, 0.18, 'sawtooth', 0.10, 0.18); }
+      else if (k === 'whoosh') { playTone(240, 0.16, 'sine', 0.08, 0); playTone(460, 0.18, 'sine', 0.08, 0.08); playTone(680, 0.14, 'sine', 0.07, 0.16); }
+      else if (k === 'hollow') { playTone(460, 0.06, 'triangle', 0.15, 0); playTone(520, 0.06, 'triangle', 0.15, 0.11); }
+      else if (k === 'solid') { playTone(145, 0.09, 'sine', 0.22, 0); playTone(130, 0.10, 'sine', 0.22, 0.14); }
+      else if (k === 'brick') { playTone(150, 0.10, 'sawtooth', 0.10, 0); playTone(100, 0.13, 'triangle', 0.11, 0.05); }
+      else if (k === 'ratchet') { playTone(320, 0.05, 'square', 0.09, 0); playTone(480, 0.06, 'square', 0.09, 0.05); }
+      else if (k === 'tape') { playTone(720, 0.05, 'triangle', 0.08, 0); playTone(880, 0.05, 'triangle', 0.08, 0.05); playTone(1040, 0.08, 'triangle', 0.09, 0.10); }
+      else if (k === 'bolt') { playTone(560, 0.07, 'square', 0.08, 0); playTone(920, 0.10, 'triangle', 0.12, 0.06); }
+      else if (k === 'splash') { playTone(300, 0.08, 'sine', 0.12, 0); playTone(580, 0.12, 'sine', 0.12, 0.06); playTone(420, 0.10, 'sine', 0.08, 0.14); }
+      else if (k === 'jump') { playTone(260, 0.12, 'sine', 0.14, 0); playTone(520, 0.12, 'sine', 0.12, 0.08); playTone(140, 0.18, 'triangle', 0.18, 0.22); }
+      else if (k === 'oops') { playTone(280, 0.14, 'sawtooth', 0.10, 0); playTone(185, 0.22, 'sawtooth', 0.10, 0.13); }
+      else if (k === 'lego') [700, 520, 760, 420, 610].forEach((f, i) => playTone(f, 0.06, 'square', 0.07, i * 0.05));
+      else if (k === 'good') { playTone(523, 0.11, 'triangle', 0.13, 0); playTone(784, 0.15, 'triangle', 0.13, 0.09); }
+      else if (k === 'thump') { playTone(115, 0.18, 'triangle', 0.28, 0); playTone(72, 0.24, 'sine', 0.26, 0.05); }
+      else if (k === 'boing') { playTone(210, 0.09, 'sine', 0.15, 0); playTone(460, 0.12, 'sine', 0.14, 0.06); playTone(310, 0.14, 'sine', 0.12, 0.14); }
+      else if (k === 'bell') { playTone(880, 0.12, 'sine', 0.12, 0); playTone(1174, 0.18, 'sine', 0.12, 0.11); playTone(1318, 0.22, 'sine', 0.12, 0.22); }
+      else if (k === 'win') [523, 659, 784, 1046, 1318].forEach((f, i) => playTone(f, 0.18, 'triangle', 0.13, i * 0.09));
+      else if (k === 'animal') { playTone(380, 0.11, 'sawtooth', 0.08, 0); playTone(580, 0.16, 'sawtooth', 0.08, 0.09); }
+    }
+    function toggleSound() { state.soundOn = !state.soundOn; document.getElementById('btnSound').textContent = state.soundOn ? '🔊' : '🔇'; }
+
+    // Flying 3D LEGO Brick Particles!
+    function spawnFlyingBricks(color = '#ef4444') {
+      const container = document.getElementById('brickParticles');
+      const cx = window.innerWidth / 2, cy = window.innerHeight * 0.56;
+      for (let i = 0; i < 8; i++) {
+        const b = document.createElement('div');
+        const tx = ((Math.random() - 0.5) * 280).toFixed(0) + 'px';
+        const ty = (60 + Math.random() * 140).toFixed(0) + 'px';
+        const rot = ((Math.random() - 0.5) * 420).toFixed(0) + 'deg';
+        b.className = 'flying-brick fixed rounded-sm shadow-md';
+        b.style.cssText = `left:${cx}px;top:${cy}px;width:22px;height:13px;background:${color};border:2px solid rgba(0,0,0,0.25);--tx:${tx};--ty:${ty};--rot:${rot};`;
+        container.appendChild(b);
+        setTimeout(() => b.remove(), 800);
+      }
+    }
+
+    function launchConfettiIn(layerId) {
+      const fx = document.getElementById(layerId); if (!fx) return;
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      const colors = ['#ef4444', '#facc15', '#22c55e', '#3b82f6', '#ec4899', '#a855f7'];
+      let html = '';
+      for (let i = 0; i < 38; i++) html += `<rect x="${(70 + Math.random() * 580).toFixed(1)}" y="${(16 + Math.random() * 40).toFixed(1)}" width="${(7 + Math.random() * 6).toFixed(1)}" height="${(7 + Math.random() * 6).toFixed(1)}" rx="2" fill="${colors[i % colors.length]}" class="confetti-piece" style="animation-delay:${(Math.random() * 0.5).toFixed(2)}s" />`;
+      g.innerHTML = html; fx.appendChild(g); setTimeout(() => g.remove(), 2900);
+    }
+
+    // =========================================================================
+    // CUSTOM 3D-LOOKING LEGO MINIFIG & VAN
+    // =========================================================================
+    function buildVanSvgMarkup(scale = 1) {
+      const hasFish    = state.completedStories.has('pien');
+      const hasUnicorn = state.completedStories.has('bas');
+      const hasSiren   = state.completedStories.has('bram');
+      const hasDino    = state.completedStories.has('ollie');
+      const helmObj = HELM_COLORS.find(h => h.id === state.helm) || HELM_COLORS[0];
+      return `
+        <g transform="scale(${scale})">
+          <ellipse cx="52" cy="50" rx="46" ry="6" fill="#0f172a" opacity="0.28" />
+          <rect x="6" y="-8" width="74" height="6" rx="2" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2" />
+          <line x1="20" y1="-2" x2="20" y2="5" stroke="#475569" stroke-width="2.5" />
+          <line x1="66" y1="-2" x2="66" y2="5" stroke="#475569" stroke-width="2.5" />
+          <!-- Unlock 3: Siren + Mini Crane -->
+          ${hasSiren ? `<rect x="74" y="-6" width="12" height="10" rx="3" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5" /><circle cx="80" cy="-10" r="4.5" fill="#fde047" /><path d="M 14 -8 L -8 -24 L -12 -10" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />` : ''}
+          <!-- Unlock 4: Star Flag + Mini Dino Buddy! -->
+          ${hasDino ? `<line x1="6" y1="-8" x2="6" y2="-30" stroke="#475569" stroke-width="2" /><polygon points="6,-30 28,-23 6,-16" fill="#facc15" /><text x="14" y="-20" font-size="9">⭐</text><text x="-24" y="42" font-size="22" class="party-bounce">🦖</text>` : ''}
+          <!-- Unlock 2: Golden Unicorn Horn on Hood! -->
+          ${hasUnicorn ? `<polygon points="88,16 108,4 92,22" fill="#facc15" stroke="#b45309" stroke-width="1.4" />` : ''}
+          <!-- Van Body -->
+          <rect x="8" y="4" width="80" height="38" rx="6" fill="${state.vanColor}" stroke="#1e293b" stroke-width="2" />
+          <rect x="70" y="13" width="24" height="29" rx="5" fill="${state.vanColor}" stroke="#1e293b" stroke-width="2" />
+          <!-- Unlock 2: Rainbow Stripes -->
+          ${hasUnicorn ? `<rect x="10" y="25" width="58" height="3.5" fill="#ef4444"/><rect x="10" y="28.5" width="58" height="3.5" fill="#facc15"/><rect x="10" y="32" width="58" height="3.5" fill="#22c55e"/><rect x="10" y="35.5" width="58" height="3.5" fill="#38bdf8"/>` : ''}
+          <!-- Unlock 1: Shimmering Rainbow Fish Decal on Van! -->
+          ${hasFish ? `<g transform="translate(12, 7)"><ellipse cx="14" cy="9" rx="11" ry="6.5" fill="#38bdf8" stroke="#1e3a8a" stroke-width="1.2"/><polygon points="2,9 -4,3 -4,15" fill="#f472b6"/><circle cx="10" cy="8" r="2.5" fill="#facc15"/><circle cx="14" cy="11" r="2.5" fill="#4ade80"/><circle cx="17" cy="7" r="2.2" fill="#ec4899"/><circle cx="21" cy="7.5" r="1.4" fill="#1e293b"/></g>` : `<text x="38" y="21" text-anchor="middle" font-size="10" font-weight="900" fill="#1e293b">${(state.kidName || 'BOUW').slice(0, 6).toUpperCase()}</text>`}
+          <rect x="64" y="10" width="20" height="15" rx="3" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5" />
+          <circle cx="74" cy="19" r="5" fill="#fde047" />
+          <path d="M 68 17 Q 74 11 80 17 Z" fill="${helmObj.fill}" />
+          <circle cx="28" cy="43" r="9.5" fill="#1e293b" stroke="#64748b" stroke-width="2.5" /><circle cx="76" cy="43" r="9.5" fill="#1e293b" stroke="#64748b" stroke-width="2.5" />
+          <circle cx="28" cy="43" r="3" fill="#cbd5e1" /><circle cx="76" cy="43" r="3" fill="#cbd5e1" />
+        </g>`;
+    }
+
+    function buildMinifigSvgMarkup(x, y, scale = 1) {
+      const sp = SPECIES.find(s => s.id === state.species) || SPECIES[0];
+      const hObj = HELM_COLORS.find(h => h.id === state.helm) || HELM_COLORS[0];
+      const isRainbowShirt = state.shirt === 'rainbow';
+      const shirtFill = isRainbowShirt ? '#ec4899' : state.shirt;
+
+      // Cute Ears / Species Features!
+      let ears = '';
+      if (sp.id === 'cat' || sp.id === 'fox') {
+        ears = `<polygon points="12,13 15,2 21,11" fill="${sp.headFill}" stroke="${sp.headStroke}" stroke-width="1.6"/><polygon points="36,13 33,2 27,11" fill="${sp.headFill}" stroke="${sp.headStroke}" stroke-width="1.6"/>`;
+      } else if (sp.id === 'dog') {
+        ears = `<ellipse cx="11" cy="20" rx="4" ry="8" fill="#92400e" stroke="#78350f" stroke-width="1.4"/><ellipse cx="37" cy="20" rx="4" ry="8" fill="#92400e" stroke="#78350f" stroke-width="1.4"/>`;
+      } else if (sp.id === 'panda') {
+        ears = `<circle cx="14" cy="10" r="4.5" fill="#1e293b"/><circle cx="34" cy="10" r="4.5" fill="#1e293b"/>`;
+      } else if (sp.id === 'unicorn') {
+        ears = `<polygon points="12,13 15,3 20,11" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.4"/><polygon points="36,13 33,3 28,11" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.4"/><path d="M 34 15 Q 41 20 37 28" fill="none" stroke="#c084fc" stroke-width="4" stroke-linecap="round"/>`;
+      } else if (sp.id === 'dino') {
+        ears = `<polygon points="33,12 40,9 35,17" fill="#22c55e"/><polygon points="34,19 41,17 35,24" fill="#22c55e"/>`;
+      }
+
+      // Cute Face Details!
+      let face = `<circle cx="20" cy="18" r="1.9" fill="#1e293b" /><circle cx="28" cy="18" r="1.9" fill="#1e293b" />
+        <circle cx="16.5" cy="21.5" r="2.2" fill="#f472b6" opacity="0.45" /><circle cx="31.5" cy="21.5" r="2.2" fill="#f472b6" opacity="0.45" />
+        <path d="M 19 23 Q 24 27 29 23" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" />`;
+      if (sp.id === 'panda') {
+        face = `<ellipse cx="20" cy="18" rx="3.4" ry="2.8" fill="#1e293b"/><ellipse cx="28" cy="18" rx="3.4" ry="2.8" fill="#1e293b"/>
+          <circle cx="20" cy="17.5" r="1.1" fill="#fff"/><circle cx="28" cy="17.5" r="1.1" fill="#fff"/>
+          <ellipse cx="24" cy="21.5" rx="2" ry="1.4" fill="#1e293b"/><path d="M 21 24 Q 24 26.5 27 24" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>`;
+      } else if (sp.id === 'cat') {
+        face += `<polygon points="24,20 22,22 26,22" fill="#ec4899"/><line x1="12" y1="21" x2="17" y2="21.5" stroke="#9a3412" stroke-width="1"/><line x1="36" y1="21" x2="31" y2="21.5" stroke="#9a3412" stroke-width="1"/>`;
+      }
+
+      // Pretty Helmets & Crowns!
+      let hat = '';
+      if (state.helm === 'crown') {
+        hat = `<polygon points="12,12 15,1 20,7 24,-1 28,7 33,1 36,12" fill="#facc15" stroke="#b45309" stroke-width="1.8" />
+               <circle cx="24" cy="6" r="2.2" fill="#ec4899"/><circle cx="17" cy="8" r="1.6" fill="#38bdf8"/><circle cx="31" cy="8" r="1.6" fill="#38bdf8"/>`;
+      } else if (state.helm === 'diamond') {
+        hat = `<polygon points="11,12 14,0 20,7 24,-3 28,7 34,0 37,12" fill="#67e8f9" stroke="#0284c7" stroke-width="1.8" />
+               <polygon points="24,1 27,5 24,9 21,5" fill="#f472b6" stroke="#fff" stroke-width="0.9"/>
+               <circle cx="16" cy="8" r="1.6" fill="#facc15"/><circle cx="32" cy="8" r="1.6" fill="#facc15"/>`;
+      } else if (state.helm === 'unihelm') {
+        hat = `<path d="M 11 13 Q 24 -2 37 13 Z" fill="#f9a8d4" stroke="#be185d" stroke-width="1.8" />
+               <rect x="9" y="11" width="30" height="4" rx="1.5" fill="#f472b6" stroke="#be185d" stroke-width="1.4" />
+               <polygon points="21,6 24,-8 27,6" fill="#facc15" stroke="#b45309" stroke-width="1.3" />
+               <circle cx="17" cy="9" r="2.2" fill="#38bdf8"/><circle cx="31" cy="9" r="2.2" fill="#facc15"/>`;
+      } else if (state.helm === 'fire') {
+        hat = `<path d="M 10 13 Q 24 -3 38 13 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.8" />
+               <rect x="7" y="11" width="34" height="4.5" rx="2" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4" />
+               <polygon points="21,4 27,4 26,10 24,12 22,10" fill="#facc15" stroke="#854d0e" stroke-width="1" />`;
+      } else if (state.helm === 'butterfly') {
+        hat = `<path d="M 11 13 Q 24 -1 37 13 Z" fill="#f0abfc" stroke="#86198f" stroke-width="1.6" />
+               <ellipse cx="16" cy="4" rx="7" ry="5" fill="#e879f9" stroke="#a21caf" stroke-width="1.2" transform="rotate(-22 16 4)" />
+               <ellipse cx="32" cy="4" rx="7" ry="5" fill="#e879f9" stroke="#a21caf" stroke-width="1.2" transform="rotate(22 32 4)" />
+               <circle cx="15" cy="4" r="2" fill="#fde047"/><circle cx="33" cy="4" r="2" fill="#fde047"/>
+               <rect x="22.5" y="1" width="3" height="9" rx="1.5" fill="#fde047" stroke="#a16207" stroke-width="0.9" />`;
+      } else {
+        const badge = state.helm === 'pink' ? '<text x="24" y="10" text-anchor="middle" font-size="7">💖</text>'
+          : state.helm === 'blue' ? '<text x="24" y="10" text-anchor="middle" font-size="7">⭐</text>'
+          : state.helm === 'purple' ? '<rect x="17" y="5" width="14" height="2" fill="#ef4444"/><rect x="17" y="7" width="14" height="2" fill="#facc15"/><rect x="17" y="9" width="14" height="2" fill="#38bdf8"/>'
+          : '<rect x="21" y="2" width="6" height="9" rx="1.5" fill="#fef08a" opacity="0.65"/>';
+        hat = `<path d="M 11 13 Q 24 -2 37 13 Z" fill="${hObj.fill}" stroke="${hObj.stroke}" stroke-width="1.8" />
+               ${badge}
+               <rect x="9" y="11" width="30" height="4" rx="1.5" fill="${hObj.fill}" stroke="${hObj.stroke}" stroke-width="1.4" />`;
+      }
+
+      // Unicorn gets an extra horn even with normal helmets!
+      const extraUniHorn = (sp.id === 'unicorn' && state.helm !== 'unihelm')
+        ? `<polygon points="21.5,5 24,-7 26.5,5" fill="#facc15" stroke="#b45309" stroke-width="1.2" />` : '';
+
+      return `
+        <g transform="translate(${x}, ${y}) scale(${scale})">
+          <ellipse cx="24" cy="78" rx="18" ry="4" fill="#0f172a" opacity="0.22" />
+          <rect x="12" y="54" width="10" height="22" rx="2" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.5" />
+          <rect x="26" y="54" width="10" height="22" rx="2" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.5" />
+          <rect x="10" y="28" width="28" height="28" rx="4" fill="${shirtFill}" stroke="#1e293b" stroke-width="1.8" />
+          ${isRainbowShirt ? `<rect x="11" y="34" width="26" height="4" fill="#facc15"/><rect x="11" y="38" width="26" height="4" fill="#4ade80"/><rect x="11" y="42" width="26" height="4" fill="#38bdf8"/><rect x="11" y="46" width="26" height="4" fill="#a855f7"/>` : `<text x="24" y="46" text-anchor="middle" font-size="11">${sp.id === 'unicorn' ? '⭐' : '💛'}</text>`}
+          <rect x="2" y="30" width="8" height="20" rx="3" fill="${shirtFill}" stroke="#1e293b" stroke-width="1.5" />
+          <rect x="38" y="30" width="8" height="20" rx="3" fill="${shirtFill}" stroke="#1e293b" stroke-width="1.5" />
+          <circle cx="6" cy="52" r="4" fill="${sp.headFill}" /><circle cx="42" cy="52" r="4" fill="${sp.headFill}" />
+          ${ears}
+          <rect x="14" y="10" width="20" height="19" rx="6" fill="${sp.headFill}" stroke="${sp.headStroke}" stroke-width="1.8" />
+          ${face}
+          ${hat}
+          ${extraUniHorn}
+        </g>`;
+    }
+
+    // =========================================================================
+    // NAVIGATION & SCREENS
+    // =========================================================================
+    function hideAllViews() { ['viewProfiles', 'viewAvatar', 'viewTown', 'viewMission', 'viewFoundation', 'viewCastle', 'viewOffice'].forEach(id => document.getElementById(id).classList.add('hidden')); }
+    function updateHUD() {
+      const sp = SPECIES.find(s => s.id === state.species) || SPECIES[0];
+      const em = document.getElementById('hudBuilderEmoji');
+      if (em) em.textContent = sp.emoji;
+      document.getElementById('hudBuilderName').textContent = state.kidName || sp.name;
+      document.getElementById('hudGoldCount').textContent = state.completedStories.size;
+    }
+
+    function showProfiles() {
+      hideAllViews();
+      document.getElementById('hudSpeechPill').classList.add('hidden');
+      document.getElementById('viewProfiles').classList.remove('hidden');
+      renderProfiles();
+    }
+    function renderProfiles() {
+      const grid = document.getElementById('profilesGrid');
+      let html = state.profiles.map(p => {
+        const helmObj = HELM_COLORS.find(h => h.id === p.helm) || HELM_COLORS[0];
+        const spObj = SPECIES.find(s => s.id === p.species) || SPECIES[0];
+        const stars = Array.isArray(p.completed) ? p.completed.length : 0;
+        const active = p.id === state.activeProfileId;
+        return `
+          <div class="relative rounded-3xl p-3.5 border-3 ${active ? 'border-emerald-500 bg-emerald-50' : 'border-amber-300 bg-amber-50/70'} flex flex-col items-center gap-2 shadow-sm">
+            ${state.profiles.length > 1 ? `<button onclick="deleteProfile('${p.id}')" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 text-xs hover:bg-rose-100" title="Verwijder">🗑️</button>` : ''}
+            <button onclick="selectProfile('${p.id}')" class="w-full flex flex-col items-center gap-1.5 cursor-pointer">
+              <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl border-2 border-white shadow-md" style="background:${helmObj.fill}">${spObj.emoji}</div>
+              <div class="font-black text-base text-slate-900 truncate max-w-full">${p.name || spObj.name}</div>
+              <div class="text-xs font-extrabold text-amber-700">⭐ ${stars}/${STORIES.length}</div>
+            </button>
+          </div>`;
+      }).join('');
+      html += `
+        <button onclick="createNewProfile()" class="game-pill rounded-3xl p-4 bg-emerald-500 hover:bg-emerald-600 text-white flex flex-col items-center justify-center gap-1.5 min-h-[140px]">
+          <span class="text-4xl">➕</span>
+          <span class="font-black text-sm">Nieuw kind!</span>
+        </button>`;
+      grid.innerHTML = html;
+    }
+    function selectProfile(id) {
+      const p = state.profiles.find(x => x.id === id); if (!p) return;
+      applyProfileToState(p);
+      saveProgress();
+      playSound('good');
+      showTown();
+    }
+    function createNewProfile() {
+      const p = { id: 'p_' + Date.now(), name: '', helm: 'pink', shirt: '#ec4899', vanColor: '#38bdf8', completed: [] };
+      state.profiles.push(p);
+      applyProfileToState(p);
+      saveProgress();
+      playSound('click');
+      showAvatarStudio();
+    }
+    function deleteProfile(id) {
+      state.profiles = state.profiles.filter(x => x.id !== id);
+      if (state.activeProfileId === id && state.profiles.length > 0) applyProfileToState(state.profiles[0]);
+      saveProgress();
+      playSound('click');
+      renderProfiles();
+    }
+
+    function showAvatarStudio() {
+      hideAllViews();
+      document.getElementById('hudSpeechPill').classList.add('hidden');
+      document.getElementById('viewAvatar').classList.remove('hidden');
+      document.getElementById('avatarNameInput').value = state.kidName;
+      renderAvatarStudio();
+    }
+    function updateAvatarName(v) { state.kidName = v.trim(); saveProgress(); updateHUD(); renderAvatarPreview(); }
+    function pickSpecies(id) { state.species = id; playSound(id === 'dino' ? 'animal' : 'snap'); saveProgress(); updateHUD(); renderAvatarStudio(); }
+    function pickHelm(id) {
+      const h = HELM_COLORS.find(x => x.id === id);
+      if (h && h.reqStars > state.completedStories.size) {
+        playSound('oops');
+        speak(`Help eerst ${h.reqStars} klant in het Bouwdorp voor deze speciale helm!`, true);
+        return;
+      }
+      state.helm = id; playSound('snap'); saveProgress(); renderAvatarStudio();
+    }
+    function pickShirt(c) { state.shirt = c; playSound('snap'); saveProgress(); renderAvatarStudio(); }
+    function pickVanColor(c) { state.vanColor = c; playSound('honk'); saveProgress(); renderAvatarStudio(); }
+    function renderAvatarStudio() {
+      const stars = state.completedStories.size;
+      document.getElementById('speciesPicker').innerHTML = SPECIES.map(s => `<button onclick="pickSpecies('${s.id}')" class="game-pill px-2.5 h-10 rounded-2xl text-lg flex items-center gap-1 bg-white ${state.species === s.id ? 'scale-105 ring-4 ring-slate-900' : ''}"><span>${s.emoji}</span><span class="text-xs font-black text-slate-800">${s.name}</span></button>`).join('');
+      document.getElementById('helmPicker').innerHTML = HELM_COLORS.map(h => {
+        const locked = h.reqStars > stars;
+        return `<button onclick="pickHelm('${h.id}')" class="game-pill relative w-11 h-11 rounded-2xl text-xl flex items-center justify-center ${locked ? 'opacity-50 grayscale' : ''} ${state.helm === h.id ? 'scale-110 ring-4 ring-slate-900' : ''}" style="background:${h.fill}" title="${locked ? 'Vrij bij ' + h.reqStars + ' sterren!' : ''}">${locked ? '🔒' : h.label}${locked ? `<span class="absolute -bottom-1 -right-1 text-[9px] font-black bg-amber-400 text-amber-950 px-1 rounded-full">${h.reqStars}⭐</span>` : ''}</button>`;
+      }).join('');
+      document.getElementById('shirtPicker').innerHTML = SHIRT_COLORS.map(c => `<button onclick="pickShirt('${c}')" class="game-pill w-10 h-10 rounded-2xl text-lg flex items-center justify-center ${state.shirt === c ? 'scale-110 ring-4 ring-slate-900' : ''}" style="background:${c === 'rainbow' ? 'linear-gradient(135deg,#ef4444,#facc15,#22c55e,#38bdf8,#a855f7)' : c}">${c === 'rainbow' ? '🌈' : ''}</button>`).join('');
+      document.getElementById('vanPicker').innerHTML = VAN_COLORS.map(c => `<button onclick="pickVanColor('${c}')" class="game-pill w-10 h-10 rounded-2xl ${state.vanColor === c ? 'scale-110 ring-4 ring-slate-900' : ''}" style="background:${c}"></button>`).join('');
+      renderAvatarPreview();
+    }
+    function renderAvatarPreview() {
+      document.getElementById('avatarPreviewSvg').innerHTML = `
+        <rect x="0" y="0" width="440" height="210" fill="#bae6fd" /><circle cx="385" cy="44" r="22" fill="#facc15" />
+        <rect x="0" y="200" width="440" height="70" fill="#22c55e" /><rect x="0" y="218" width="440" height="52" fill="#334155" />
+        <line x1="15" y1="244" x2="425" y2="244" stroke="#facc15" stroke-width="4" stroke-dasharray="22 18" />
+        ${buildMinifigSvgMarkup(76, 114, 1.35)}
+        <g transform="translate(210, 148)">${buildVanSvgMarkup(1.45)}</g>`;
+    }
+    function finishAvatarAndGoTown() {
+      if (!state.activeProfileId) {
+        const p = { id: 'p_' + Date.now(), name: state.kidName || 'Bouwer', helm: state.helm, shirt: state.shirt, vanColor: state.vanColor, completed: Array.from(state.completedStories) };
+        state.profiles.push(p);
+        state.activeProfileId = p.id;
+      }
+      state.avatarDone = true; saveProgress(); playSound('vroom'); showTown();
+    }
+
+    // =========================================================================
+    // LIVING 3D-STYLE TOWN STREET
+    // =========================================================================
+    function showTown() {
+      state.driving = false; hideAllViews();
+      document.getElementById('viewTown').classList.remove('hidden');
+      updateHUD(); renderTown();
+    }
+    function getNextUnfinishedStory() { return STORIES.find(s => !state.completedStories.has(s.id)) || STORIES[0]; }
+
+    function renderTown() {
+      const next = getNextUnfinishedStory(), allDone = state.completedStories.size >= STORIES.length;
+      if (allDone) {
+        setHudSpeech('🎉', `WAAAUW ${state.kidName || 'Super-Bouwer'}!`, 'Het hele Bouwdorp is klaar! Tik op een huis of op Papa\'s Klus!');
+        document.getElementById('btnTownDriveText').textContent = '🏆 Open Diploma!';
+      } else {
+        setHudSpeech('☎️', `RING-RING! ${next.name} belt!`, next.callBubble);
+        document.getElementById('btnTownDriveText').textContent = `Rijd naar ${next.name}!`;
+      }
+
+      // 3D Extruded Buildings along the street!
+      let bHtml = `
+        <g class="clickable" transform="translate(18, 224)" onclick="openOffice()">
+          <polygon points="114,24 134,12 134,136 114,148" fill="#94a3b8" stroke="#334155" stroke-width="2" />
+          <rect x="0" y="24" width="114" height="124" rx="4" fill="#e2e8f0" stroke="#334155" stroke-width="2.5" />
+          <polygon points="-6,12 118,12 136,2 14,2" fill="#1d4ed8" />
+          <rect x="-6" y="12" width="126" height="16" rx="3" fill="#2563eb" stroke="#1e3a8a" stroke-width="2" />
+          <text x="57" y="24" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">PAPA'S KANTOOR</text>
+          <rect x="14" y="42" width="36" height="34" rx="3" fill="#bae6fd" stroke="#fff" stroke-width="3" />
+          <rect x="64" y="42" width="36" height="34" rx="3" fill="#bae6fd" stroke="#fff" stroke-width="3" />
+          <rect x="40" y="92" width="34" height="56" rx="3" fill="#f59e0b" stroke="#fff" stroke-width="2.5" />
+          <text x="57" y="114" text-anchor="middle" font-size="16">📂</text>
+        </g>`;
+
+      STORIES.forEach(s => {
+        const done = state.completedStories.has(s.id), isNext = !allDone && next.id === s.id;
+        bHtml += `
+          <g class="clickable" transform="translate(${s.x - 58}, 224)" onclick="driveToStory('${s.id}')">
+            <!-- 3D Right Side Wall + 3D Roof Side! -->
+            <polygon points="112,28 130,16 130,136 112,148" fill="${s.sideColor}" stroke="#1e293b" stroke-width="2" />
+            <polygon points="56,-16 74,-28 136,18 118,30" fill="${s.roofDark}" stroke="#1e293b" stroke-width="2" />
+            <polygon points="-8,30 56,-16 118,30" fill="${s.roofColor}" stroke="#1e293b" stroke-width="2" />
+            <rect x="0" y="28" width="112" height="120" rx="4" fill="${s.wallColor}" stroke="#1e293b" stroke-width="2" />
+            <rect x="16" y="42" width="32" height="28" rx="3" fill="#bae6fd" stroke="#fff" stroke-width="3" />
+            <rect x="64" y="42" width="32" height="28" rx="3" fill="#bae6fd" stroke="#fff" stroke-width="3" />
+            ${done
+              ? `<rect x="12" y="88" width="88" height="58" rx="4" fill="#fef9c3" stroke="#1e293b" stroke-width="2" />
+                 <rect x="10" y="84" width="92" height="9" rx="2" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5" />
+                 <text x="56" y="132" text-anchor="middle" font-size="30" class="party-bounce">${s.emoji}</text>
+                 <path d="M 0 34 Q 56 48 112 34" fill="none" stroke="#facc15" stroke-width="3" />
+                 <text x="56" y="-24" text-anchor="middle" font-size="18">⭐⭐⭐</text>`
+              : `<rect x="38" y="92" width="36" height="56" rx="4" fill="${s.accentColor}" stroke="#fff" stroke-width="2.5" />
+                 <text x="56" y="130" text-anchor="middle" font-size="22">${s.emoji}</text>
+                 ${isNext ? `<g class="float-bubble"><rect x="-12" y="-58" width="136" height="30" rx="12" fill="#fff" stroke="#f59e0b" stroke-width="3" /><text x="56" y="-38" text-anchor="middle" font-size="11" font-weight="900" fill="#92400e">${s.callBubble}</text></g>` : ''}`}
+            <rect x="6" y="150" width="100" height="18" rx="6" fill="#0f172a" opacity="0.85" />
+            <text x="56" y="163" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">${s.buildingName}</text>
+          </g>`;
+      });
+      // Special Town World Unlocks: Interactive Rainbow Fish Pond, Ice Cream Cart, Hot Air Balloon & Fireworks!
+      if (state.completedStories.has('pien')) {
+        bHtml += `
+          <g id="townFishPond" class="clickable" transform="translate(888, 376)" onclick="jumpRainbowFish()">
+            <ellipse cx="44" cy="10" rx="44" ry="12" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2.5" />
+            <g id="townFishSprite" class="float-bubble" transform="translate(26, -2)">
+              <ellipse cx="16" cy="10" rx="12" ry="7" fill="#38bdf8" stroke="#1e3a8a" stroke-width="1.3"/>
+              <polygon points="3,10 -4,3 -4,17" fill="#f472b6"/>
+              <circle cx="11" cy="9" r="2.6" fill="#facc15"/><circle cx="16" cy="12" r="2.6" fill="#4ade80"/><circle cx="19" cy="8" r="2.2" fill="#ec4899"/>
+              <circle cx="23" cy="8" r="1.5" fill="#1e293b"/>
+            </g>
+          </g>`;
+      }
+      if (state.completedStories.has('max')) {
+        bHtml += `
+          <g id="townHotAirBalloon" class="clickable float-bubble" transform="translate(385, 58)" onclick="popTownBalloon()">
+            <ellipse cx="32" cy="34" rx="28" ry="32" fill="#f472b6" stroke="#9d174d" stroke-width="2.5" />
+            <path d="M 32 2 Q 46 34 32 66 Q 18 34 32 2 Z" fill="#facc15" />
+            <path d="M 10 28 Q 32 40 54 28" fill="none" stroke="#38bdf8" stroke-width="5" />
+            <line x1="22" y1="64" x2="24" y2="78" stroke="#78350f" stroke-width="2" />
+            <line x1="42" y1="64" x2="40" y2="78" stroke="#78350f" stroke-width="2" />
+            <rect x="21" y="78" width="22" height="14" rx="3" fill="#d97706" stroke="#78350f" stroke-width="2" />
+          </g>
+          <g id="townIceCreamCart" class="clickable" transform="translate(1015, 344)" onclick="ringIceCreamCart()">
+            <rect x="4" y="16" width="54" height="28" rx="5" fill="#fdf2f8" stroke="#db2777" stroke-width="2" />
+            <path d="M 0 16 L 62 16 L 56 4 L 6 4 Z" fill="#f472b6" stroke="#be185d" stroke-width="2" />
+            <text x="31" y="36" text-anchor="middle" font-size="18">🍦</text>
+            <circle cx="16" cy="46" r="6" fill="#1e293b" stroke="#cbd5e1" stroke-width="2" />
+            <circle cx="46" cy="46" r="6" fill="#1e293b" stroke="#cbd5e1" stroke-width="2" />
+          </g>`;
+      }
+      if (state.completedStories.has('castle')) {
+        bHtml += `<g class="clickable party-bounce" onclick="triggerTownFireworks()"><text x="240" y="96" font-size="34">🎆</text><text x="540" y="82" font-size="38">🎇</text><text x="840" y="96" font-size="34">🎆</text></g>`;
+      }
+      document.getElementById('townBuildingsLayer').innerHTML = bHtml;
+
+      const vanEl = document.getElementById('townVanGroup');
+      vanEl.innerHTML = `<g class="clickable" onclick="playSound('honk'); spawnFlyingBricks('#facc15')">${buildVanSvgMarkup(1.1)}</g>`;
+      vanEl.style.transform = `translate(${state.vanX}px, 396px)`;
+    }
+
+    function jumpRainbowFish() {
+      playSound('splash');
+      const fx = document.getElementById('townFxLayer');
+      if (fx) {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.innerHTML = `<text x="932" y="352" text-anchor="middle" font-size="22" class="party-bounce">💧🐟💧</text><text x="932" y="330" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff" stroke="#0284c7" stroke-width="0.6">PLONS!</text>`;
+        fx.appendChild(g); setTimeout(() => g.remove(), 950);
+      }
+    }
+    function popTownBalloon() {
+      playSound('good');
+      spawnFlyingBricks('#f472b6');
+      const fx = document.getElementById('townFxLayer');
+      if (fx) {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.innerHTML = `<text x="417" y="54" text-anchor="middle" font-size="16" font-weight="900" fill="#fff" stroke="#db2777" stroke-width="0.7">🎈 HOOG IN DE LUCHT! ✨</text>`;
+        fx.appendChild(g); setTimeout(() => g.remove(), 1000);
+      }
+    }
+    function ringIceCreamCart() {
+      playSound('bell');
+      const fx = document.getElementById('townFxLayer');
+      if (fx) {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.innerHTML = `<text x="1045" y="332" text-anchor="middle" font-size="22" class="party-bounce">🍦🍨🍧</text><text x="1045" y="310" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" stroke="#be185d" stroke-width="0.6">TRING-TRING! IJSJES!</text>`;
+        fx.appendChild(g); setTimeout(() => g.remove(), 1100);
+      }
+    }
+    function triggerTownFireworks() {
+      playSound('win');
+      launchConfettiIn('townFxLayer');
+    }
+
+    function driveToNextStory() {
+      if (state.completedStories.size >= STORIES.length) { openDiploma(); return; }
+      driveToStory(getNextUnfinishedStory().id);
+    }
+    function driveToStory(storyId) {
+      if (state.driving) return;
+      const story = STORIES.find(s => s.id === storyId); if (!story) return;
+      state.driving = true; playSound('vroom');
+      state.vanX = Math.max(40, story.x - 45);
+      document.getElementById('townVanGroup').style.transform = `translate(${state.vanX}px, 396px)`;
+      setTimeout(() => { playSound('honk'); state.driving = false; openStoryMission(story); }, 1150);
+    }
+
+    function restartCurrentScreen() {
+      playSound('click');
+      if (!document.getElementById('viewMission').classList.contains('hidden') && state.activeStory) openStoryMission(state.activeStory);
+      else if (!document.getElementById('viewFoundation').classList.contains('hidden')) startFoundationRound(state.fndRound);
+      else if (!document.getElementById('viewCastle').classList.contains('hidden')) initCastle();
+      else if (!document.getElementById('viewOffice').classList.contains('hidden')) clearCustomCanvas();
+      else if (!document.getElementById('viewTown').classList.contains('hidden')) renderTown();
+    }
+
+    // =========================================================================
+    // SCREEN 3: 3D HINGED DOLLHOUSE MISSION
+    // =========================================================================
+    function openStoryMission(story) {
+      state.activeStory = story;
+      hideAllViews();
+      if (story.mode === 'castle') { document.getElementById('viewCastle').classList.remove('hidden'); initCastle(); return; }
+      if (story.mode === 'foundation') { document.getElementById('viewFoundation').classList.remove('hidden'); initFoundation(); return; }
+
+      document.getElementById('viewMission').classList.remove('hidden');
+      state.doorOpen = false;
+      state.discKnocked = new Set(); state.discRemoved = new Set();
+      state.knocked = false; state.propsPresent = false; state.propsTighten = 0; state.measured = false; state.boltL = false; state.boltR = false;
+      state.columnPresent = false;
+      state.beamType = 'none'; state.xrayMode = false; state.missionWon = false;
+      document.getElementById('fxLayer').innerHTML = '';
+
+      if (story.mode === 'build') { state.bricksAlive = Array(story.cfg.brickCols).fill(true); state.extras = new Set(story.cfg.defaultExtras); }
+      else { state.bricksAlive = []; state.extras = new Set(['bath']); }
+
+      document.getElementById('missionParkedVan').innerHTML = buildVanSvgMarkup(0.95);
+      document.getElementById('facade3DDoor').classList.remove('is-open');
+      renderMissionTheme(story);
+      renderMission();
+    }
+
+    function open3DFacade() {
+      if (state.doorOpen) return;
+      state.doorOpen = true;
+      playSound('whoosh');
+      document.getElementById('facade3DDoor').classList.add('is-open');
+      renderMission();
+    }
+    function toggle3DFacade() {
+      state.doorOpen = !state.doorOpen;
+      playSound('whoosh');
+      document.getElementById('facade3DDoor').classList.toggle('is-open', state.doorOpen);
+      renderMission();
+    }
+
+    function renderMissionTheme(story) {
+      document.getElementById('outerWallL').setAttribute('fill', story.wallColor);
+      document.getElementById('outerWallR').setAttribute('fill', story.wallColor);
+      document.getElementById('house3DSideWall').setAttribute('fill', story.sideColor || '#d97706');
+
+      // 3D Stepped LEGO Roof (Front + 3D Right Side Extrusion!)
+      const layers = [
+        { x: 84,  y: 126, w: 556 },
+        { x: 122, y: 106, w: 480 },
+        { x: 164, y: 86,  w: 396 },
+        { x: 210, y: 66,  w: 304 },
+        { x: 258, y: 46,  w: 208 },
+        { x: 306, y: 28,  w: 112 }
+      ];
+      let rHtml = layers.map(l => `
+        <polygon points="${l.x + l.w},${l.y} ${l.x + l.w + 26},${l.y - 16} ${l.x + l.w + 26},${l.y + 4} ${l.x + l.w},${l.y + 20}" fill="${story.roofDark || '#991b1b'}" stroke="#1e293b" stroke-width="1.5" />
+        <rect x="${l.x}" y="${l.y}" width="${l.w}" height="20" rx="2" fill="${story.roofColor}" stroke="#1e293b" stroke-width="2" />
+      `).join('');
+      rHtml += `<circle cx="362" cy="96" r="16" fill="#fef08a" stroke="#fff" stroke-width="3" />`;
+      document.getElementById('themedRoofLayer').innerHTML = rHtml;
+
+      const bgEmoji = story.id === 'bas' ? '🧁🎂🍰' : (story.id === 'bram' ? '🚒🧯' : (story.id === 'ollie' ? '🎈🎁' : '🧶🧸'));
+      document.getElementById('themedInteriorBg').innerHTML = `
+        <g transform="translate(308, 274)"><rect x="0" y="0" width="108" height="48" rx="4" fill="#7dd3fc" stroke="#fff" stroke-width="4"/></g>
+        <text x="176" y="366" font-size="32">${story.emoji}</text>
+        <text x="476" y="366" font-size="28">${bgEmoji}</text>`;
+
+      // 3D Hinged Front Facade SVG!
+      document.getElementById('facadeDoorSvg').innerHTML = `
+        <rect x="0" y="0" width="516" height="244" fill="${story.wallColor}" stroke="#1e293b" stroke-width="4" />
+        <rect x="0" y="98" width="516" height="12" fill="#fff" opacity="0.85" />
+        <rect x="138" y="10" width="240" height="30" rx="10" fill="${story.accentColor}" stroke="#fff" stroke-width="3" />
+        <text x="258" y="30" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">${story.emoji} ${story.buildingName.toUpperCase()}</text>
+        <rect x="44" y="48" width="84" height="44" rx="5" fill="#bae6fd" stroke="#fff" stroke-width="4" />
+        <rect x="388" y="48" width="84" height="44" rx="5" fill="#bae6fd" stroke="#fff" stroke-width="4" />
+        <rect x="44" y="134" width="128" height="72" rx="5" fill="#bae6fd" stroke="#fff" stroke-width="4.5" />
+        <rect x="350" y="134" width="122" height="72" rx="5" fill="#bae6fd" stroke="#fff" stroke-width="4.5" />
+        <rect x="224" y="134" width="68" height="110" rx="6" fill="${story.accentColor}" stroke="#fff" stroke-width="4" />
+        <rect x="238" y="148" width="40" height="36" rx="4" fill="#fef08a" stroke="#fff" stroke-width="2" />
+        <text x="258" y="176" text-anchor="middle" font-size="26">${story.emoji}</text>
+        <circle cx="279" cy="198" r="5" fill="#facc15" />
+        <!-- Little golden pull handle on right side of 3D facade! -->
+        <rect x="494" y="100" width="12" height="44" rx="6" fill="#facc15" stroke="#854d0e" stroke-width="2" />
+      `;
+    }
+
+    // --- Poes Pien ---
+    function knockPienWall(key, cx) {
+      state.discKnocked.add(key); playSound(key === 'load' ? 'solid' : 'hollow');
+      const fx = document.getElementById('fxLayer'), g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.innerHTML = `<circle cx="${cx}" cy="316" r="8" fill="none" stroke="#facc15" class="knock-ring" /><text x="${cx}" y="286" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" stroke="#1e293b" stroke-width="0.8">${key === 'load' ? 'BOEM-BOEM! (DIK!)' : 'TOK-TOK! (HOL!)'}</text>`;
+      fx.appendChild(g); setTimeout(() => g.remove(), 900);
+      renderMission(key === 'load' ? 'BOEM-BOEM! Die rode muur is dik en tilt het dak!' : 'Tok-tok! Die dunne grijze muur is hol!');
+    }
+    function demolishPienWall(key, cx) {
+      if (state.discRemoved.has(key)) return;
+      state.discRemoved.add(key);
+      spawnFlyingBricks(key === 'load' ? '#ef4444' : '#cbd5e1');
+      if (key === 'load') { playSound('oops'); triggerWobble(); renderMission('OEPS! Het dak zakt door! Dat is een DRAAGMUUR!'); }
+      else {
+        playSound('good'); renderMission('HOERA! Het huis blijft staan!');
+        if (!state.missionWon) { state.missionWon = true; launchConfettiIn('fxLayer'); completeActiveStory(); }
+      }
+    }
+    function restorePienWalls() { state.discRemoved.clear(); playSound('snap'); renderMission('Muur staat weer terug!'); }
+
+    // --- Build ---
+    function evaluateBuild() {
+      const cfg = state.activeStory.cfg, rem = state.bricksAlive.filter(Boolean).length;
+      const wallIntact = rem === cfg.brickCols, wallGone = rem === 0;
+      let exW = 0; state.extras.forEach(k => { exW += EXTRA_ITEMS[k].weight; });
+      const demand = Math.round((cfg.baseLoad + exW) * cfg.spanFactor), beam = BEAMS[state.beamType];
+      const beamOk = beam.capacity >= demand, rightOk = !cfg.rightPenantWeak || state.columnPresent;
+      const isSteelBeam = state.beamType.startsWith('steel_');
+      const boltsOk = !isSteelBeam || (state.boltL && state.boltR);
+      const propsTight = state.propsPresent && state.propsTighten >= 3;
+      let status = 'safe_wall', isFailing = false, failReason = '';
+      if (wallIntact) status = 'safe_wall';
+      else if (propsTight) status = 'safe_props';
+      else if (state.propsPresent && !propsTight) { status = 'fail_props_loose'; isFailing = true; failReason = 'Draai palen aan!'; }
+      else if (state.beamType === 'none') { status = 'fail_no_beam'; isFailing = true; failReason = 'Zakt door!'; }
+      else if (state.beamType === 'lego') { status = 'fail_lego'; isFailing = true; failReason = 'Kletter!'; }
+      else if (state.beamType === 'wood') { status = 'fail_wood'; isFailing = true; failReason = 'Te slap!'; }
+      else if (!boltsOk) { status = 'fail_bolts_loose'; isFailing = true; failReason = 'Bouten los!'; }
+      else if (!rightOk) { status = 'fail_right_support'; isFailing = true; failReason = 'Knikt uit!'; }
+      else if (!beamOk) { status = 'fail_beam_too_weak'; isFailing = true; failReason = 'Te dun!'; }
+      else if (wallGone) status = 'success';
+      else status = 'safe_partial_beam';
+      let loadPct = status === 'safe_wall' ? 28 : (status === 'safe_props' ? 42 : ((status === 'success' || status === 'safe_partial_beam') ? Math.min(82, Math.max(25, Math.round((demand / beam.capacity) * 78))) : 100));
+      return { cfg, rem, wallGone, beam, isSteelBeam, boltsOk, propsTight, status, isFailing, failReason, loadPct };
+    }
+    function doKnockTest() {
+      state.knocked = true; playSound('solid');
+      const cfg = state.activeStory.cfg, cx = (cfg.openLeft + cfg.openRight) / 2;
+      const fx = document.getElementById('fxLayer'), g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.innerHTML = `<circle cx="${cx}" cy="316" r="8" fill="none" stroke="#facc15" class="knock-ring" /><text x="${cx}" y="288" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" stroke="#b91c1c" stroke-width="0.7">✊ BOEM-BOEM!</text>`;
+      fx.appendChild(g); setTimeout(() => g.remove(), 900);
+      renderMission('BOEM-BOEM! Dikke draagmuur! Zet eerst groene palen neer!');
+    }
+    function toggleProps() {
+      if (!state.propsPresent) {
+        state.propsPresent = true;
+        state.propsTighten = 0;
+        playSound('snap');
+        renderMission('Palen staan! Tik 3x op de gele hendels om ze strak omhoog te draaien!');
+        return;
+      }
+      if (state.propsTighten < 3) {
+        tightenProps();
+        return;
+      }
+      // Trying to remove props: gently remind if steel beam bolts aren't fastened yet!
+      const ev = evaluateBuild();
+      if (ev.wallGone && ev.isSteelBeam && !ev.boltsOk) {
+        playSound('click');
+        setHudSpeech('🔩', 'Eerst de bouten vasttikken!', 'Tik eerst op de 2 gouden bouten links en rechts op de stalen balk!');
+        return;
+      }
+      state.propsPresent = false;
+      state.propsTighten = 0;
+      playSound('snap');
+      if (evaluateBuild().isFailing) { playSound(state.beamType === 'lego' ? 'lego' : 'oops'); triggerWobble(); }
+      renderMission();
+    }
+    function tightenProps() {
+      if (!state.propsPresent) return;
+      state.propsTighten = Math.min(3, state.propsTighten + 1);
+      playSound(state.propsTighten === 3 ? 'good' : 'ratchet');
+      renderMission();
+    }
+    function measureOpening() {
+      state.measured = true;
+      playSound('tape');
+      renderMission();
+    }
+    function tightenBolt(side) {
+      if (side === 'L') state.boltL = true;
+      if (side === 'R') state.boltR = true;
+      playSound('bolt');
+      spawnFlyingBricks('#facc15');
+      renderMission();
+    }
+    function runJumpTest() {
+      playSound('jump');
+      const u = document.getElementById('upperStructure');
+      u.style.transform = 'translateY(-14px)';
+      setTimeout(() => {
+        const ev = evaluateBuild();
+        u.style.transform = ev.isFailing ? 'translateY(16px)' : 'translateY(3px)';
+        triggerWobble();
+        setTimeout(() => renderMission(), 320);
+      }, 220);
+    }
+    function demolishBrick(i) {
+      const cfg = state.activeStory.cfg; if (!state.bricksAlive[i]) return;
+      state.bricksAlive[i] = false; spawnFlyingBricks('#f43f5e');
+      if (evaluateBuild().isFailing) { playSound('oops'); triggerWobble(); } else playSound('brick');
+      renderMission();
+    }
+    function demolishAllOrRestore() {
+      const cfg = state.activeStory.cfg;
+      if (state.bricksAlive.some(Boolean)) {
+        state.bricksAlive = Array(cfg.brickCols).fill(false); spawnFlyingBricks('#f43f5e');
+        if (evaluateBuild().isFailing) { playSound('oops'); triggerWobble(); } else playSound('brick');
+      } else { state.bricksAlive = Array(cfg.brickCols).fill(true); state.beamType = 'none'; state.missionWon = false; playSound('snap'); }
+      renderMission();
+    }
+    function toggleColumn() { state.columnPresent = !state.columnPresent; playSound('snap'); if (evaluateBuild().isFailing) { playSound('oops'); triggerWobble(); } renderMission(); }
+    function selectBeam(t) {
+      if (!evaluateBuild().wallGone) { playSound('click'); setHudSpeech(state.activeStory.emoji, 'Eerst slopen!', 'Zet eerst groene palen neer en sloop de rode muur!'); return; }
+      state.beamType = t;
+      state.boltL = false; state.boltR = false;
+      if (evaluateBuild().isFailing) { playSound(t === 'lego' ? 'lego' : 'oops'); triggerWobble(); } else playSound('snap');
+      renderMission();
+    }
+    function addExtra(k) { state.extras.add(k); playSound((k === 'elephant' || k === 'dino') ? 'animal' : 'snap'); if (state.activeStory.mode === 'build' && evaluateBuild().isFailing) { playSound('oops'); triggerWobble(); } renderMission(); }
+    function toggleExtra(k) { if (state.extras.has(k)) { state.extras.delete(k); playSound('click'); } else addExtra(k); renderMission(); }
+    function toggleForces() { state.showForces = !state.showForces; playSound('click'); renderMission(); }
+    function toggleXray() { state.xrayMode = !state.xrayMode; playSound('click'); renderMission(); }
+    function triggerWobble() { const h = document.getElementById('houseGroup'); h.classList.remove('wobble'); void h.offsetWidth; h.classList.add('wobble'); }
+
+    function renderMission(overrideText = null) {
+      const story = state.activeStory; if (!story) return;
+      const isClosed = !state.doorOpen;
+      document.getElementById('btnToggle3DDoor').textContent = isClosed ? '🚪 Open' : '🚪 Dicht';
+      document.getElementById('openFacadeBar').classList.toggle('hidden', !isClosed);
+      document.getElementById('pienControlsBar').classList.toggle('hidden', isClosed || story.mode !== 'pien');
+      document.getElementById('buildToolkitBar').classList.toggle('hidden', isClosed || story.mode !== 'build');
+      document.getElementById('meterBadge').classList.toggle('hidden', isClosed);
+      document.getElementById('btnJumpTest').classList.toggle('hidden', isClosed || story.mode !== 'build');
+
+      document.getElementById('columnLayer').innerHTML = ''; document.getElementById('beamLayer').innerHTML = '';
+      document.getElementById('propsLayer').innerHTML = ''; document.getElementById('xrayLayer').innerHTML = '';
+      document.getElementById('houseVisualWrapper').style.opacity = '1';
+
+      let exHtml = '';
+      state.extras.forEach(k => { exHtml += `<text x="${EXTRA_ITEMS[k].x}" y="232" font-size="40" class="clickable ${state.missionWon ? 'party-bounce' : ''}" onclick="toggleExtra('${k}')">${EXTRA_ITEMS[k].emoji}</text>`; });
+      document.getElementById('extraObjectsLayer').innerHTML = exHtml;
+
+      if (story.mode === 'pien') {
+        const loadRem = state.discRemoved.has('load'), thinRem = state.discRemoved.has('thin');
+        document.getElementById('upperStructure').style.transform = loadRem ? 'translateY(18px)' : 'translateY(0px)';
+        document.getElementById('floorSlabLayer').innerHTML = loadRem
+          ? `<path d="M 104 238 Q 260 276 620 238 L 620 256 Q 260 294 104 256 Z" fill="#cbd5e1" stroke="#dc2626" stroke-width="2.5" />`
+          : `<rect x="104" y="238" width="516" height="18" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="2" />`;
+        let wHtml = '', fHtml = '<g class="arrow-down">';
+        if (!loadRem) {
+          wHtml += `<g class="clickable" onclick="knockPienWall('load', 260)"><polygon points="283,256 293,262 293,376 283,382" fill="#991b1b"/><rect x="237" y="256" width="46" height="126" fill="url(#mRedWall)" stroke="#7f1d1d" stroke-width="2.5" /><rect x="210" y="306" width="100" height="24" rx="7" fill="#fff" stroke="#dc2626" stroke-width="1.5" /><text x="260" y="322" text-anchor="middle" font-size="11" font-weight="900" fill="#b91c1c">MUUR A (DIK)</text></g>`;
+          fHtml += `<path d="M 260 268 L 260 368 M 252 359 L 260 370 L 268 359" fill="none" stroke="#fde047" stroke-width="5" stroke-linecap="round" />`;
+        }
+        if (!thinRem) {
+          wHtml += `<g class="clickable" onclick="knockPienWall('thin', 466)"><rect x="458" y="258" width="16" height="124" fill="#cbd5e1" stroke="#64748b" stroke-width="2" /><rect x="416" y="306" width="100" height="24" rx="7" fill="#fff" stroke="#64748b" stroke-width="1.5" /><text x="466" y="322" text-anchor="middle" font-size="11" font-weight="900" fill="#334155">MUUR B (DUN)</text></g>`;
+        }
+        fHtml += `<path d="M 260 204 L 260 246 M 252 236 L 260 248 L 268 236" fill="none" stroke="${loadRem ? '#ef4444' : '#f97316'}" stroke-width="5.5" stroke-linecap="round" /></g>`;
+        document.getElementById('wallsLayer').innerHTML = wHtml;
+        document.getElementById('forcesLayer').innerHTML = fHtml;
+
+        document.getElementById('pienControlsBar').innerHTML = `
+          <button onclick="knockPienWall('load', 260)" class="game-pill py-2.5 px-3 rounded-2xl font-black text-sm bg-amber-400 text-amber-950">✊ Klop A</button>
+          <button onclick="knockPienWall('thin', 466)" class="game-pill py-2.5 px-3 rounded-2xl font-black text-sm bg-amber-400 text-amber-950">✊ Klop B</button>
+          ${loadRem ? `<button onclick="restorePienWalls()" class="game-pill py-2.5 px-3 rounded-2xl font-black text-sm bg-sky-500 text-white hint-glow">🔄 Zet A terug!</button>` : `<button onclick="demolishPienWall('load', 260)" class="game-pill py-2.5 px-3 rounded-2xl font-black text-sm bg-rose-500 text-white">🔨 Sloop A</button>`}
+          <button onclick="demolishPienWall('thin', 466)" class="game-pill py-2.5 px-3 rounded-2xl font-black text-sm bg-emerald-500 text-white">🔨 Sloop B</button>`;
+
+        const pB = document.getElementById('meterBar'), pT = document.getElementById('meterStatusText'), pE = document.getElementById('meterEmoji');
+        pB.style.width = loadRem ? '100%' : '28%'; pB.className = 'h-full rounded-full ' + (loadRem ? 'bg-rose-500' : 'bg-emerald-500');
+        pT.textContent = loadRem ? 'Zakt door!' : 'Veilig!'; pT.className = 'text-xs font-black ' + (loadRem ? 'text-rose-500' : 'text-emerald-600');
+        pE.textContent = loadRem ? '😱' : (thinRem ? '🤩' : '😊');
+
+        setHudSpeech(story.emoji, isClosed ? `${story.name} wacht!` : `Binnen bij ${story.name}!`, isClosed ? story.introOutside : (overrideText || story.introInside));
+        return;
+      }
+
+      const ev = evaluateBuild(), { cfg, status, isFailing, loadPct } = ev;
+      const upper = document.getElementById('upperStructure');
+      if (status === 'fail_right_support') { upper.style.transform = 'rotate(2.2deg) translateY(8px)'; upper.style.transformOrigin = `${cfg.openLeft}px 245px`; }
+      else if (isFailing) upper.style.transform = `translateY(${status === 'fail_beam_too_weak' ? 10 : 18}px)`;
+      else upper.style.transform = 'translateY(0px)';
+
+      let dHtml = `<rect x="128" y="256" width="${cfg.openLeft - 128}" height="126" fill="url(#mRedWall)" stroke="#7f1d1d" stroke-width="2" />`;
+      if (status === 'fail_right_support') {
+        // BUCKLING / UITKNIKKEN of the slender right pier (penant)!
+        const rx = cfg.openRight, rw = 596 - cfg.openRight;
+        dHtml += `
+          <path d="M ${rx} 256 Q ${rx - 28} 319 ${rx} 382 L ${rx + rw} 382 Q ${rx + rw - 28} 319 ${rx + rw} 256 Z"
+            fill="url(#mRedWall)" stroke="#dc2626" stroke-width="3" />
+          <!-- Crack lines in the middle of the buckled pier -->
+          <path d="M ${rx - 14} 312 L ${rx - 2} 319 L ${rx - 12} 326" fill="none" stroke="#fef08a" stroke-width="3.5" stroke-linecap="round" />
+          <!-- Sideways buckling arrow! -->
+          <path d="M ${rx - 14} 319 L ${rx - 44} 319 M ${rx - 34} 311 L ${rx - 46} 319 L ${rx - 34} 327" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="${rx - 82}" y="280" width="96" height="24" rx="7" fill="#fef08a" stroke="#dc2626" stroke-width="2" />
+          <text x="${rx - 34}" y="296" text-anchor="middle" font-size="11" font-weight="900" fill="#b91c1c">⚠️ KNIKT UIT!</text>
+        `;
+      } else {
+        dHtml += `<rect x="${cfg.openRight}" y="256" width="${596 - cfg.openRight}" height="126" fill="url(#mRedWall)" stroke="#7f1d1d" stroke-width="2" />`;
+        if (cfg.rightPenantWeak && !state.columnPresent) {
+          dHtml += `<rect x="${cfg.openRight - 22}" y="308" width="64" height="22" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.8" /><text x="${cfg.openRight + 10}" y="323" text-anchor="middle" font-size="10" font-weight="900" fill="#854d0e">TE SMAL!</text>`;
+        }
+      }
+      const openW = cfg.openRight - cfg.openLeft, colW = openW / cfg.brickCols;
+      for (let i = 0; i < cfg.brickCols; i++) {
+        if (!state.bricksAlive[i]) continue;
+        dHtml += `<g class="clickable" onclick="demolishBrick(${i})"><rect x="${cfg.openLeft + i * colW}" y="256" width="${colW}" height="126" fill="url(#mSloopWall)" stroke="#881337" stroke-width="1.5" /></g>`;
+      }
+      if (ev.rem > 0) {
+        const midX = (cfg.openLeft + cfg.openRight) / 2;
+        dHtml += `<rect x="${cfg.openLeft + 2}" y="258" width="${openW - 4}" height="122" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="9 6" pointer-events="none" />`;
+        dHtml += `<rect x="${midX - 66}" y="306" width="132" height="28" rx="9" fill="#fff" opacity="0.95" stroke="#dc2626" stroke-width="2" pointer-events="none" /><text x="${midX}" y="324" text-anchor="middle" font-size="12" font-weight="900" fill="#b91c1c" pointer-events="none">🔨 TIK WEG!</text>`;
+      }
+      document.getElementById('wallsLayer').innerHTML = dHtml;
+
+      if (state.columnPresent) {
+        const colX = cfg.openRight - 16, topY = 256 + (state.beamType !== 'none' ? BEAMS[state.beamType].height : 20);
+        document.getElementById('columnLayer').innerHTML = `<g class="pop-in"><rect x="${colX - 8}" y="376" width="32" height="6" rx="2" fill="#312e81" /><rect x="${colX}" y="${topY}" width="16" height="${382 - topY}" fill="#4f46e5" stroke="#1e1b4b" stroke-width="2" /><rect x="${colX + 4}" y="${topY}" width="4" height="${382 - topY}" fill="#818cf8" opacity="0.6" /><rect x="${colX - 6}" y="${topY - 4}" width="28" height="6" rx="1.5" fill="#312e81" /></g>`;
+      }
+
+      const midX = (cfg.openLeft + cfg.openRight) / 2;
+      document.getElementById('floorSlabLayer').innerHTML = !isFailing
+        ? `<rect x="104" y="238" width="516" height="18" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="2" />`
+        : status === 'fail_right_support'
+          ? `<path d="M 104 238 L ${cfg.openLeft} 238 L ${cfg.openRight} 258 L 620 248 L 620 266 L ${cfg.openRight} 276 L ${cfg.openLeft} 256 L 104 256 Z" fill="#cbd5e1" stroke="#dc2626" stroke-width="2.5" />`
+          : `<path d="M 104 238 L ${cfg.openLeft} 238 Q ${midX} ${238 + (status === 'fail_beam_too_weak' ? 22 : 34)} ${cfg.openRight} 238 L 620 238 L 620 256 L ${cfg.openRight} 256 Q ${midX} ${256 + (status === 'fail_beam_too_weak' ? 22 : 34)} ${cfg.openLeft} 256 L 104 256 Z" fill="#cbd5e1" stroke="#dc2626" stroke-width="2.5" />`;
+
+      if (state.beamType !== 'none') {
+        const lB = Math.max(128, cfg.openLeft - 36), rB = state.columnPresent ? (cfg.openRight + 8) : Math.min(596, cfg.openRight + 36), bW = rB - lB, bMid = (lB + rB) / 2;
+        if (state.beamType === 'lego') {
+          const cols = ['#ef4444', '#facc15', '#22c55e', '#3b82f6', '#a855f7', '#ec4899'];
+          document.getElementById('beamLayer').innerHTML = status === 'fail_lego'
+            ? cols.map((c, i) => `<rect x="${cfg.openLeft + 24 + i * ((cfg.openRight - cfg.openLeft - 60) / 5)}" y="${290 + (i % 3) * 24}" width="42" height="14" rx="2" fill="${c}" stroke="#1e293b" stroke-width="1.2" transform="rotate(${(i % 2 ? 1 : -1) * (18 + i * 5)} ${cfg.openLeft + 45 + i * 40} ${297 + (i % 3) * 24})" />`).join('')
+            : cols.map((c, i) => `<rect x="${lB + i * (bW / 6)}" y="256" width="${bW / 6}" height="16" rx="2" fill="${c}" stroke="#1e293b" stroke-width="1.2" />`).join('');
+        } else if (state.beamType === 'wood') {
+          document.getElementById('beamLayer').innerHTML = status === 'fail_wood'
+            ? `<path d="M ${lB} 256 Q ${bMid} 292 ${rB} 256 L ${rB} 269 Q ${bMid} 305 ${lB} 269 Z" fill="url(#woodGrad)" stroke="#78350f" stroke-width="2" />`
+            : `<rect x="${lB}" y="256" width="${bW}" height="13" rx="2" fill="url(#woodGrad)" stroke="#78350f" stroke-width="1.5" />`;
+        } else {
+          const h = BEAMS[state.beamType].height, gId = state.beamType === 'steel_small' ? 'steelSmallGrad' : (state.beamType === 'steel_med' ? 'steelMedGrad' : 'steelMegaGrad');
+          document.getElementById('beamLayer').innerHTML = status === 'fail_beam_too_weak'
+            ? `<path d="M ${lB} 256 Q ${bMid} 278 ${rB} 256 L ${rB} ${256 + h} Q ${bMid} ${278 + h} ${lB} ${256 + h} Z" fill="url(#${gId})" stroke="#dc2626" stroke-width="2.5" />`
+            : status === 'fail_right_support'
+              ? `<polygon points="${lB},256 ${rB},274 ${rB},${274 + h} ${lB},${256 + h}" fill="url(#${gId})" stroke="#dc2626" stroke-width="2.5" />`
+              : `<g class="pop-in"><rect x="${lB}" y="${256 + h}" width="${cfg.openLeft - lB}" height="6" rx="1.5" fill="#1e293b" />${!state.columnPresent ? `<rect x="${cfg.openRight}" y="${256 + h}" width="${rB - cfg.openRight}" height="6" rx="1.5" fill="#1e293b" />` : ''}<rect x="${lB}" y="256" width="${bW}" height="${h}" rx="3" fill="url(#${gId})" stroke="#1e3a8a" stroke-width="2" /><line x1="${lB + 4}" y1="${260}" x2="${rB - 4}" y2="${260}" stroke="#fff" stroke-width="2" opacity="0.45" /><text x="${bMid}" y="${256 + h / 2 + 4}" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">${BEAMS[state.beamType].name.toUpperCase()}</text>
+                <!-- Interactive Golden Bolts on Left & Right Bearings! -->
+                <g class="clickable" onclick="tightenBolt('L')">
+                  <circle cx="${lB + 16}" cy="${256 + h / 2}" r="11" fill="${state.boltL ? '#22c55e' : '#facc15'}" stroke="#1e293b" stroke-width="2" />
+                  <text x="${lB + 16}" y="${256 + h / 2 + 4}" text-anchor="middle" font-size="11" font-weight="900">${state.boltL ? '✅' : '🔩'}</text>
+                </g>
+                <g class="clickable" onclick="tightenBolt('R')">
+                  <circle cx="${rB - 16}" cy="${256 + h / 2}" r="11" fill="${state.boltR ? '#22c55e' : '#facc15'}" stroke="#1e293b" stroke-width="2" />
+                  <text x="${rB - 16}" y="${256 + h / 2 + 4}" text-anchor="middle" font-size="11" font-weight="900">${state.boltR ? '✅' : '🔩'}</text>
+                </g>
+              </g>`;
+        }
+      }
+
+      // Interactive Yellow LEGO Tape Measure when wall is demolished!
+      if (ev.wallGone && state.beamType === 'none') {
+        if (!state.measured) {
+          document.getElementById('beamLayer').innerHTML += `
+            <g class="clickable" onclick="measureOpening()">
+              <rect x="${cfg.openLeft + 6}" y="264" width="108" height="26" rx="8" fill="#facc15" stroke="#854d0e" stroke-width="2.5" />
+              <text x="${cfg.openLeft + 60}" y="281" text-anchor="middle" font-size="11" font-weight="900" fill="#713f12">📏 MEET HET GAT!</text>
+            </g>`;
+        } else {
+          document.getElementById('beamLayer').innerHTML += `
+            <g class="pop-in">
+              <rect x="${cfg.openLeft}" y="268" width="${cfg.openRight - cfg.openLeft}" height="18" rx="3" fill="#facc15" stroke="#854d0e" stroke-width="2" />
+              <text x="${midX}" y="281" text-anchor="middle" font-size="12" font-weight="900" fill="#713f12">📏 BREEDTE: ${cfg.spanMeters.toUpperCase()}!</text>
+            </g>`;
+        }
+      }
+
+      if (state.propsPresent) {
+        const count = cfg.brickCols >= 5 ? 3 : 2;
+        const gapY = (3 - state.propsTighten) * 5; // Visually moves UP tight against the ceiling as you crank 0->3!
+        let poles = '';
+        for (let i = 0; i < count; i++) {
+          const px = cfg.openLeft + 34 + (i * (cfg.openRight - cfg.openLeft - 68)) / (count - 1);
+          poles += `<g class="clickable" onclick="tightenProps()" transform="translate(${px.toFixed(1)}, ${264 + gapY})"><ellipse cx="0" cy="${118 - gapY}" rx="16" ry="3.5" fill="#0f172a" opacity="0.25" /><rect x="-5" y="0" width="10" height="${112 - gapY}" fill="#10b981" stroke="#065f46" stroke-width="1.5" /><rect x="-14" y="50" width="28" height="9" rx="4" fill="#facc15" stroke="#854d0e" stroke-width="1.5" /><rect x="-14" y="${112 - gapY}" width="28" height="6" rx="2" fill="#065f46" /></g>`;
+        }
+        const badge = state.propsTighten < 3
+          ? `<g class="clickable" onclick="tightenProps()"><rect x="${midX - 64}" y="302" width="128" height="28" rx="9" fill="#facc15" stroke="#854d0e" stroke-width="2.5" /><text x="${midX}" y="320" text-anchor="middle" font-size="12" font-weight="900" fill="#713f12">🔧 DRAAI AAN! (${state.propsTighten}/3)</text></g>`
+          : '';
+        document.getElementById('propsLayer').innerHTML = `<g opacity="0.97"><rect x="${cfg.openLeft - 14}" y="${256 + gapY}" width="${cfg.openRight - cfg.openLeft + 28}" height="9" rx="2" fill="#b45309" />${poles}${badge}</g>`;
+      }
+
+      const fl = document.getElementById('forcesLayer');
+      if (!state.showForces || state.xrayMode) fl.innerHTML = '';
+      else {
+        let fHtml = '<g class="arrow-down">' + [185, 275, 362, 450, 540].map(x => `<path d="M ${x} 122 L ${x} 156 M ${x - 7} 148 L ${x} 158 L ${x + 7} 148" fill="none" stroke="#f97316" stroke-width="4.5" stroke-linecap="round" />`).join('') + '</g>';
+        if (status === 'safe_wall') fHtml += '<g class="arrow-down">' + [190, 276, 362, 448, 535].map(x => `<path d="M ${x} 272 L ${x} 368 M ${x - 7} 360 L ${x} 370 L ${x + 7} 360" fill="none" stroke="#fde047" stroke-width="4.5" stroke-linecap="round" />`).join('') + '</g>';
+        else if (status === 'safe_props') {
+          const count = cfg.brickCols >= 5 ? 3 : 2;
+          for (let i = 0; i < count; i++) { const px = cfg.openLeft + 34 + (i * (cfg.openRight - cfg.openLeft - 68)) / (count - 1); fHtml += `<path d="M ${px} 276 L ${px} 366 M ${px - 7} 358 L ${px} 368 L ${px + 7} 358" fill="none" stroke="#fde047" stroke-width="4.5" stroke-linecap="round" />`; }
+        } else if (status === 'success' || status === 'safe_partial_beam') {
+          const bY = 256 + BEAMS[state.beamType].height / 2, lX = Math.max(140, cfg.openLeft - 22), rX = state.columnPresent ? (cfg.openRight - 8) : Math.min(584, cfg.openRight + 22);
+          fHtml += `<path d="M ${midX - 18} ${bY} L ${lX + 6} ${bY} M ${lX + 16} ${bY - 7} L ${lX + 4} ${bY} L ${lX + 16} ${bY + 7}" fill="none" stroke="#fde047" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M ${midX + 18} ${bY} L ${rX - 6} ${bY} M ${rX - 16} ${bY - 7} L ${rX - 4} ${bY} L ${rX - 16} ${bY + 7}" fill="none" stroke="#fde047" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M ${lX} ${bY + 18} L ${lX} 370 M ${lX - 7} 362 L ${lX} 372 L ${lX + 7} 362" fill="none" stroke="#fde047" stroke-width="5" stroke-linecap="round" />
+            <path d="M ${rX} ${bY + 18} L ${rX} 370 M ${rX - 7} 362 L ${rX} 372 L ${rX + 7} 362" fill="none" stroke="#fde047" stroke-width="5" stroke-linecap="round" />`;
+        } else {
+          const ax = status === 'fail_right_support' ? cfg.openRight + 8 : midX;
+          fHtml += `<path d="M ${ax} 210 L ${ax} 268 M ${ax - 10} 256 L ${ax} 270 L ${ax + 10} 256" fill="none" stroke="#ef4444" stroke-width="6.5" stroke-linecap="round" />`;
+        }
+        fl.innerHTML = fHtml;
+      }
+
+      document.getElementById('houseVisualWrapper').style.opacity = state.xrayMode ? '0.32' : '1';
+      if (state.xrayMode) {
+        const lX = Math.max(138, cfg.openLeft - 18), rX = state.columnPresent ? (cfg.openRight - 8) : Math.min(586, cfg.openRight + 18), yB = 262;
+        let xh = `<line x1="${lX}" y1="212" x2="${rX}" y2="212" stroke="#f97316" stroke-width="3" />`;
+        for (let i = 0; i <= 6; i++) { const px = lX + (i * (rX - lX)) / 6; xh += `<path d="M ${px} 212 L ${px} 250 M ${px - 5} 242 L ${px} 252 L ${px + 5} 242" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linecap="round" />`; }
+        xh += isFailing ? `<path d="M ${lX} ${yB} Q ${(lX + rX) / 2} ${yB + 34} ${rX} ${yB}" fill="none" stroke="#ef4444" stroke-width="7" stroke-linecap="round" />` : `<line x1="${lX}" y1="${yB}" x2="${rX}" y2="${yB}" stroke="#2563eb" stroke-width="7" stroke-linecap="round" />`;
+        const tri = (sx) => `<polygon points="${sx},${yB + 4} ${sx - 15},${yB + 28} ${sx + 15},${yB + 28}" fill="#10b981" stroke="#064e3b" stroke-width="2.5" />`;
+        xh += tri(lX) + (status !== 'fail_right_support' ? tri(rX) : '') + (state.propsPresent ? tri((lX + rX) / 2) : '');
+        document.getElementById('xrayLayer').innerHTML = xh;
+      }
+
+      const bar = document.getElementById('meterBar'), mT = document.getElementById('meterStatusText'), mE = document.getElementById('meterEmoji');
+      bar.style.width = loadPct + '%'; bar.className = 'h-full rounded-full ' + (isFailing ? 'bg-rose-500' : 'bg-emerald-500');
+      mT.textContent = isFailing ? ev.failReason : 'Veilig!'; mT.className = 'text-xs font-black ' + (isFailing ? 'text-rose-500' : 'text-emerald-600');
+      mE.textContent = isFailing ? '😱' : (status === 'success' ? '🤩' : '😊');
+
+      ['btnKnock', 'btnProps', 'btnDemolish', 'btnColumn'].forEach(id => document.getElementById(id).classList.remove('hint-glow'));
+      if (!isClosed) {
+        if (status === 'safe_wall' && !state.propsPresent) document.getElementById('btnProps').classList.add('hint-glow');
+        else if (status === 'safe_wall' && state.propsPresent) document.getElementById('btnDemolish').classList.add('hint-glow');
+        else if (status === 'safe_props' && ev.wallGone && cfg.rightPenantWeak && !state.columnPresent) document.getElementById('btnColumn').classList.add('hint-glow');
+        else if (status === 'safe_props' && ev.wallGone && state.beamType !== 'none') document.getElementById('btnProps').classList.add('hint-glow');
+      }
+
+      document.getElementById('propsBtnText').textContent = !state.propsPresent ? 'Palen' : (state.propsTighten < 3 ? `Draai ${state.propsTighten}/3` : 'Weg');
+      document.getElementById('demolishBtnText').textContent = ev.rem > 0 ? 'Sloop' : 'Terug';
+      document.getElementById('columnBtnText').textContent = state.columnPresent ? 'Weg' : 'Kolom';
+      Object.keys(EXTRA_ITEMS).forEach(k => { const el = document.getElementById('btnExtra_' + k); if (el) el.style.outline = state.extras.has(k) ? '3px solid #facc15' : ''; });
+
+      if (isClosed) setHudSpeech(story.emoji, `${story.name} wacht!`, story.introOutside);
+      else if (status === 'safe_wall') {
+        if (!state.propsPresent) setHudSpeech(story.emoji, `Binnen bij ${story.name}!`, overrideText || story.introInside);
+        else if (state.propsTighten < 3) setHudSpeech('🔧', `Draai de palen strak! (${state.propsTighten}/3)`, 'Tik op de gele hendels op de groene palen!');
+        else setHudSpeech('🟢', 'Palen zitten strak!', 'Tik nu de rode stenen weg of druk op Sloop!');
+      } else if (status === 'fail_props_loose') {
+        setHudSpeech('🔧', 'Oeps! De palen zitten nog los!', 'Tik 3x op de gele hendels om de groene palen strak omhoog te draaien!');
+      } else if (status === 'safe_props') {
+        if (!ev.wallGone) setHudSpeech(story.emoji, 'Goed zo!', 'Tik de laatste stenen nog weg!');
+        else if (cfg.rightPenantWeak && !state.columnPresent) setHudSpeech(story.emoji, 'Rechts is smal!', 'Sleep eerst een Kolom naar rechts!');
+        else if (state.beamType === 'none') setHudSpeech('📏', state.measured ? `Het gat is ${cfg.spanMeters}!` : 'Muur is weg!', state.measured ? 'Sleep nu een sterke balk het huis in!' : 'Tik op het gele meetlint of sleep meteen een balk erin!');
+        else if (ev.isSteelBeam && !ev.boltsOk) setHudSpeech('🔩', 'Zet de bouten vast!', 'Tik op de 2 gouden bouten links en rechts op de balk!');
+        else setHudSpeech(story.emoji, 'Balk zit muurvast!', 'Haal nu de groene palen weg om te testen!');
+      } else if (status === 'fail_bolts_loose') setHudSpeech('🔩', 'Oeps! De bouten zitten nog los!', 'Zet de palen terug en tik de 2 gouden bouten vast!'); else if (status === 'fail_no_beam') setHudSpeech('😱', 'Oeps! Het zakt door!', 'Zet snel de groene palen neer!');
+      else if (status === 'fail_lego') setHudSpeech('🧱', 'Kletter!', 'Dun LEGO valt uit elkaar! Kies staal!');
+      else if (status === 'fail_wood') setHudSpeech('🪵', 'Kraak!', 'Hout is te slap! Kies staal!');
+      else if (status === 'fail_right_support') setHudSpeech('🚨', 'Oeps! Het smalle muurtje KNIKT UIT!', 'Net als een dun rietje waar je hard op duwt! Zet er snel een Stalen Kolom bij!');
+      else if (status === 'fail_beam_too_weak') setHudSpeech('😬', 'Oeh, te dun!', 'Sleep een dikkere stalen balk erin!');
+      else if (status === 'success') {
+        setHudSpeech('🎉', 'HOERA! Gelukt!', `${story.name} is superblij!`);
+        if (!state.missionWon) { state.missionWon = true; launchConfettiIn('fxLayer'); completeActiveStory(); }
+      }
+    }
+
+    function completeActiveStory() {
+      const s = state.activeStory; playSound('win');
+      if (s.id !== 'custom') { state.completedStories.add(s.id); saveProgress(); }
+      updateHUD();
+      document.getElementById('winTitle').textContent = s.id === 'custom' ? '✅ PAPA\'S KLUS GOEDGEKEURD!' : `HOERA! ${s.name} is geholpen!`;
+      document.getElementById('winDesc').textContent = s.winMsg;
+      if (s.id === 'custom') {
+        document.getElementById('winGiftClosed').classList.add('hidden');
+        document.getElementById('winGiftBox').classList.remove('hidden');
+        document.getElementById('winGiftBox').innerHTML = '🌟 Super gedaan voor papa\'s bedrijf!';
+        document.getElementById('btnWinBackTown').classList.remove('hidden');
+      } else {
+        document.getElementById('winGiftClosed').classList.remove('hidden');
+        document.getElementById('winGiftBox').classList.add('hidden');
+        document.getElementById('btnWinBackTown').classList.add('hidden');
+      }
+      setTimeout(() => document.getElementById('winModal').classList.remove('hidden'), 650);
+    }
+    function openWinGift() {
+      const s = state.activeStory;
+      playSound('win');
+      spawnFlyingBricks('#facc15');
+      spawnFlyingBricks('#f472b6');
+      document.getElementById('winGiftClosed').classList.add('hidden');
+      const box = document.getElementById('winGiftBox');
+      box.classList.remove('hidden');
+      box.innerHTML = `<div class="text-5xl mb-1">${s.giftEmoji}</div><div>Jij hebt vrijgespeeld:<br><span class="text-lg text-indigo-700">${s.giftName}</span></div>`;
+      document.getElementById('btnWinBackTown').classList.remove('hidden');
+      speak(`Jippie! Jij hebt vrijgespeeld: ${s.giftName}`, true);
+    }
+    function closeWinAndReturnTown() { document.getElementById('winModal').classList.add('hidden'); showTown(); }
+
+    // =========================================================================
+    // STORY 5: HONDJE MAX — SONDEREN & FUNDERING (STAAL vs PALEN!)
+    // =========================================================================
+    const FND_ROUNDS = [
+      {
+        title: 'Kavel 1: Tuin van Max',
+        sandDepth: 0.8,
+        need: 'shallow',
+        probeSound: 'solid',
+        probeMsg: 'KLOK! Keihard zand op 0,8 meter! Dat is BINNEN 1 meter!',
+        hintMsg: 'Prik met de gele grond-prikker in de aarde om het harde zand te zoeken!'
+      },
+      {
+        title: 'Kavel 2: Huisje bij de Sloot',
+        sandDepth: 4.5,
+        need: 'piles',
+        probeSound: 'splash',
+        probeMsg: 'SPLOSH! Zachte modder! Het harde zand zit pas op 4,5 meter diep!',
+        hintMsg: 'Hier is een sloot! Prik eerst in de grond om te zien hoe diep het harde zand zit!'
+      }
+    ];
+
+    function initFoundation() {
+      state.fndRoundsDone = [false, false];
+      state.missionWon = false;
+      startFoundationRound(0);
+    }
+
+    function startFoundationRound(idx) {
+      state.fndRound = idx;
+      state.fndProbed = false;
+      state.fndChoice = 'none';
+      state.fndPileHits = 0;
+      document.getElementById('fndFxLayer').innerHTML = '';
+      renderFoundation();
+    }
+
+    function probeFoundation() {
+      if (state.fndProbed) return;
+      const r = FND_ROUNDS[state.fndRound];
+      state.fndProbed = true;
+      playSound(r.probeSound);
+      spawnFlyingBricks(r.need === 'shallow' ? '#facc15' : '#78350f');
+      renderFoundation();
+    }
+
+    function chooseFoundation(type) {
+      if (!state.fndProbed) {
+        playSound('click');
+        setHudSpeech('🔎', 'Eerst in de grond prikken!', 'We weten nog niet waar het harde zand zit! Tik op Prik in de grond!');
+        return;
+      }
+      const r = FND_ROUNDS[state.fndRound];
+      state.fndChoice = type;
+      state.fndPileHits = 0;
+
+      if (r.need === 'shallow' && type === 'shallow') {
+        playSound('good');
+        state.fndRoundsDone[state.fndRound] = true;
+        launchConfettiIn('fndFxLayer');
+      } else if (r.need === 'shallow' && type === 'piles') {
+        playSound('boing');
+      } else if (r.need === 'piles' && type === 'shallow') {
+        playSound('splash');
+        setTimeout(() => playSound('oops'), 140);
+        spawnFlyingBricks('#78350f');
+      } else if (r.need === 'piles' && type === 'piles') {
+        playSound('snap');
+      }
+      renderFoundation();
+    }
+
+    function driveFoundationPiles() {
+      const r = FND_ROUNDS[state.fndRound];
+      if (r.need !== 'piles' || state.fndChoice !== 'piles' || state.fndPileHits >= 3) return;
+      state.fndPileHits += 1;
+      playSound(state.fndPileHits === 3 ? 'good' : 'thump');
+      spawnFlyingBricks(state.fndPileHits === 3 ? '#facc15' : '#78350f');
+      if (state.fndPileHits >= 3) {
+        state.fndRoundsDone[state.fndRound] = true;
+        launchConfettiIn('fndFxLayer');
+        if (state.fndRoundsDone[0] && state.fndRoundsDone[1] && !state.missionWon) {
+          state.missionWon = true;
+          completeActiveStory();
+        }
+      }
+      renderFoundation();
+    }
+
+    function buildMaxMiniHouseSvg(x, y, tiltDeg = 0) {
+      return `
+        <g transform="translate(${x}, ${y}) rotate(${tiltDeg} 115 118)">
+          <!-- 3D Side Wall & Roof -->
+          <polygon points="214,38 236,24 236,112 214,124" fill="#fb923c" stroke="#1e293b" stroke-width="2" />
+          <polygon points="108,-6 130,-20 242,26 220,40" fill="#9a3412" stroke="#1e293b" stroke-width="2" />
+          <!-- Front LEGO Roof & House -->
+          <polygon points="-8,40 108,-6 220,40" fill="#ea580c" stroke="#1e293b" stroke-width="2.2" />
+          <rect x="0" y="38" width="214" height="86" rx="4" fill="#fed7aa" stroke="#1e293b" stroke-width="2.2" />
+          <rect x="20" y="54" width="48" height="36" rx="4" fill="#bae6fd" stroke="#fff" stroke-width="3.5" />
+          <rect x="146" y="54" width="48" height="36" rx="4" fill="#bae6fd" stroke="#fff" stroke-width="3.5" />
+          <rect x="86" y="64" width="42" height="60" rx="5" fill="#0284c7" stroke="#fff" stroke-width="3" />
+          <text x="107" y="106" text-anchor="middle" font-size="26">🐶</text>
+        </g>`;
+    }
+
+    function renderFoundation() {
+      const r = FND_ROUNDS[state.fndRound];
+      const yOf = (m) => 190 + m * 45;
+      const sandY = yOf(r.sandDepth);
+      const isRoundWon = (r.need === 'shallow' && state.fndChoice === 'shallow') || (r.need === 'piles' && state.fndChoice === 'piles' && state.fndPileHits >= 3);
+
+      // Update top round buttons
+      [0, 1].forEach(i => {
+        const b = document.getElementById('btnFndRound' + i);
+        if (b) {
+          b.style.outline = state.fndRound === i ? '3px solid #facc15' : '';
+          b.textContent = (i === 0 ? '🏡 Kavel 1: Tuin' : '🦆 Kavel 2: Sloot') + (state.fndRoundsDone[i] ? ' ✅' : '');
+        }
+      });
+
+      let svg = '';
+      // Sky clouds & sun
+      svg += `<circle cx="695" cy="48" r="24" fill="#facc15" stroke="#eab308" stroke-width="3" />`;
+      svg += `<g opacity="0.9"><rect x="92" y="28" width="64" height="18" rx="7" fill="#fff"/><rect x="106" y="18" width="36" height="14" rx="6" fill="#fff"/></g>`;
+
+      // Water ditch on Round 2!
+      if (state.fndRound === 1) {
+        svg += `<rect x="575" y="176" width="185" height="24" fill="#0ea5e9" /><text x="646" y="178" font-size="26" class="float-bubble">🦆</text><text x="706" y="186" font-size="16">🌿</text>`;
+      } else {
+        svg += `<text x="635" y="175" font-size="30">🌳</text><text x="688" y="178" font-size="22">🌷</text>`;
+      }
+
+      // Grass Strip at 0m
+      svg += `<rect x="0" y="176" width="${state.fndRound === 1 ? 578 : 760}" height="15" fill="#16a34a" stroke="#15803d" stroke-width="1.5" />`;
+
+      // Underground layers!
+      if (!state.fndProbed) {
+        // Mystery soil cover before probing!
+        svg += `<rect x="0" y="190" width="760" height="240" fill="#78350f" />`;
+        svg += `<rect x="95" y="202" width="645" height="216" rx="14" fill="#451a03" opacity="0.55" stroke="#facc15" stroke-width="3" stroke-dasharray="10 8" />`;
+        svg += `<text x="415" y="294" text-anchor="middle" font-size="34" font-weight="900" fill="#fde047">❓  ❓  ❓</text>`;
+        svg += `<text x="415" y="330" text-anchor="middle" font-size="15" font-weight="900" fill="#fef3c7">Waar zit de harde zandlaag? Prik eerst in de grond!</text>`;
+      } else {
+        // Revealed Soil Layers: Soft topsoil/mud above sandY, hard golden sand below sandY!
+        svg += `<rect x="0" y="190" width="760" height="${sandY - 190}" fill="${r.need === 'piles' ? 'url(#fndMudPat)' : '#92400e'}" />`;
+        svg += `<rect x="0" y="${sandY}" width="760" height="${430 - sandY}" fill="url(#fndSandPat)" stroke="#ca8a04" stroke-width="3" />`;
+        // Layer Labels
+        if (r.need === 'piles') {
+          svg += `<text x="635" y="295" text-anchor="middle" font-size="14" font-weight="900" fill="#fef3c7">💧 ZACHTE MODDER</text>`;
+          svg += `<text x="635" y="${sandY + 25}" text-anchor="middle" font-size="13" font-weight="900" fill="#713f12">⭐ HARD ZAND (4,5 m)</text>`;
+        } else {
+          svg += `<text x="630" y="213" text-anchor="middle" font-size="12" font-weight="900" fill="#fef3c7">🌱 Tuinaarde</text>`;
+          svg += `<text x="625" y="315" text-anchor="middle" font-size="16" font-weight="900" fill="#713f12">⭐ HARD ZAND!</text>`;
+          svg += `<text x="625" y="336" text-anchor="middle" font-size="12" font-weight="900" fill="#854d0e">(Draagkrachtige laag op 0,8 m)</text>`;
+        }
+      }
+
+      // Depth Ruler on the Left (0m..5m) + Golden 1-meter rule line!
+      svg += `<rect x="0" y="190" width="82" height="240" fill="#0f172a" opacity="0.72" />`;
+      for (let m = 0; m <= 5; m++) {
+        const yy = yOf(m);
+        svg += `<line x1="62" y1="${yy}" x2="82" y2="${yy}" stroke="${m === 1 ? '#facc15' : '#94a3b8'}" stroke-width="${m === 1 ? 3 : 2}" />`;
+        svg += `<text x="54" y="${yy + 4}" text-anchor="end" font-size="12" font-weight="900" fill="${m === 1 ? '#fde047' : '#e2e8f0'}">${m} m</text>`;
+      }
+      // 1-meter reference dashed line across the soil!
+      svg += `<line x1="82" y1="${yOf(1)}" x2="760" y2="${yOf(1)}" stroke="#facc15" stroke-width="2.5" stroke-dasharray="8 6" opacity="0.85" />`;
+      svg += `<rect x="88" y="${yOf(1) - 18}" width="118" height="18" rx="6" fill="#facc15" /><text x="147" y="${yOf(1) - 5}" text-anchor="middle" font-size="10" font-weight="900" fill="#713f12">1 METER GRENS!</text>`;
+
+      // LEGO Sondeer-Prikker (Soil Probe) on left-center!
+      if (!state.fndProbed) {
+        svg += `
+          <g class="clickable" onclick="probeFoundation()" transform="translate(330, 82)">
+            <rect x="18" y="32" width="12" height="62" fill="#facc15" stroke="#854d0e" stroke-width="2" />
+            <polygon points="18,94 30,94 24,108" fill="#64748b" stroke="#1e293b" stroke-width="1.5" />
+            <rect x="0" y="12" width="48" height="22" rx="6" fill="#eab308" stroke="#854d0e" stroke-width="2" />
+            <text x="24" y="28" text-anchor="middle" font-size="14">🔎</text>
+            <g class="float-bubble"><rect x="-38" y="-26" width="126" height="28" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="2.5"/><text x="25" y="-8" text-anchor="middle" font-size="12" font-weight="900" fill="#92400e">🔎 PRIK HIER!</text></g>
+          </g>`;
+      } else if (state.fndChoice === 'none') {
+        // Probe pushed down all the way to the hard sand layer!
+        svg += `
+          <g class="pop-in">
+            <rect x="350" y="150" width="10" height="${sandY - 150}" fill="#facc15" stroke="#854d0e" stroke-width="2" />
+            <polygon points="350,${sandY} 360,${sandY} 355,${sandY + 12}" fill="#64748b" stroke="#1e293b" stroke-width="1.5" />
+            <rect x="332" y="132" width="46" height="20" rx="5" fill="#eab308" stroke="#854d0e" stroke-width="2" />
+            <circle cx="355" cy="${sandY}" r="9" fill="#facc15" stroke="#dc2626" stroke-width="3" />
+            <rect x="235" y="${sandY - 34}" width="242" height="26" rx="9" fill="#fff" stroke="#eab308" stroke-width="2.5" />
+            <text x="356" y="${sandY - 17}" text-anchor="middle" font-size="12" font-weight="900" fill="#854d0e">🎯 HARD ZAND OP ${r.sandDepth.toString().replace('.', ',')} METER!</text>
+          </g>`;
+      }
+
+      // Foundation + House Visualization based on choice!
+      if (state.fndChoice === 'shallow') {
+        if (r.need === 'shallow') {
+          // SUCCESS: Concrete strip foundation right on the hard sand at 0.8m!
+          svg += `<g class="pop-in">
+            <rect x="242" y="190" width="234" height="${sandY - 190 + 10}" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="2.5" />
+            <rect x="232" y="${sandY - 4}" width="254" height="16" rx="4" fill="#64748b" stroke="#1e293b" stroke-width="2" />
+            <text x="359" y="${sandY + 8}" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">🧱 FUNDERING OP STAAL</text>
+            ${buildMaxMiniHouseSvg(252, 66, 0)}
+            <text x="359" y="42" text-anchor="middle" font-size="18" font-weight="900" fill="#15803d" stroke="#fff" stroke-width="0.7">✅ STEENHARD &amp; STEVIG!</text>
+          </g>`;
+        } else {
+          // FAIL: Sinks crooked into the soft mud!
+          svg += `<g class="wobble">
+            <g transform="translate(0, 32) rotate(-8 359 190)">
+              <rect x="242" y="188" width="234" height="24" rx="4" fill="#94a3b8" stroke="#dc2626" stroke-width="2.5" />
+              ${buildMaxMiniHouseSvg(252, 64, 0)}
+            </g>
+            <text x="359" y="256" text-anchor="middle" font-size="16" font-weight="900" fill="#fef08a" stroke="#991b1b" stroke-width="0.8">💦 OEPS! ZAKT WEG IN DE MODDER! 💦</text>
+          </g>`;
+        }
+      } else if (state.fndChoice === 'piles') {
+        if (r.need === 'shallow') {
+          // FUNNY FEEDBACK: Pile bounces off the shallow hard sand!
+          svg += `<g class="wobble">
+            <g transform="rotate(14 355 220)">
+              <rect x="345" y="106" width="20" height="122" rx="3" fill="#94a3b8" stroke="#1e293b" stroke-width="2" />
+            </g>
+            <rect x="255" y="88" width="206" height="32" rx="10" fill="#fef08a" stroke="#dc2626" stroke-width="2.5" />
+            <text x="358" y="109" text-anchor="middle" font-size="13" font-weight="900" fill="#991b1b">🤪 BOING! ZAND ZIT AL OP 0,8 m!</text>
+          </g>`;
+        } else {
+          // PILES ON DEEP SAND: 3 hits to drive piles down to 4.5m!
+          const pileTipY = Math.round(250 + (state.fndPileHits / 3) * (sandY + 14 - 250));
+          const pileTopY = pileTipY - 216;
+          const pileXs = [268, 358, 448];
+          pileXs.forEach(px => {
+            svg += `<rect x="${px - 10}" y="${Math.max(190, pileTopY)}" width="20" height="${pileTipY - Math.max(190, pileTopY)}" rx="2" fill="#94a3b8" stroke="#1e293b" stroke-width="2" />`;
+            if (pileTopY < 190) {
+              svg += `<rect x="${px - 10}" y="${pileTopY}" width="20" height="${190 - pileTopY}" rx="2" fill="#cbd5e1" stroke="#334155" stroke-width="2" />`;
+            }
+          });
+          if (state.fndPileHits < 3) {
+            // Interactive Yellow LEGO Pile Driver (Heistelling)!
+            const hammerY = Math.max(40, pileTopY - 46);
+            svg += `
+              <g class="clickable" onclick="driveFoundationPiles()">
+                <rect x="242" y="${hammerY}" width="232" height="36" rx="8" fill="#facc15" stroke="#854d0e" stroke-width="3" />
+                <text x="358" y="${hammerY + 23}" text-anchor="middle" font-size="14" font-weight="900" fill="#713f12">🔨 HEI DE PALEN! (${state.fndPileHits}/3)</text>
+              </g>`;
+          } else {
+            // DONE! Foundation beam on piles + Max's LEGO House rock-solid!
+            svg += `<g class="pop-in">
+              <rect x="242" y="184" width="234" height="16" rx="3" fill="#475569" stroke="#1e293b" stroke-width="2" />
+              ${buildMaxMiniHouseSvg(252, 60, 0)}
+              <text x="359" y="38" text-anchor="middle" font-size="18" font-weight="900" fill="#15803d" stroke="#fff" stroke-width="0.7">🎉 PALEN IN HET HARDE ZAND! ROTSVAST!</text>
+            </g>`;
+          }
+        }
+      }
+
+      document.getElementById('fndDynamicScene').innerHTML = svg;
+
+      // Bottom Floating Controls Dock
+      let ctrlHtml = '';
+      if (!state.fndProbed) {
+        ctrlHtml = `<button onclick="probeFoundation()" class="game-pill px-6 py-3 rounded-2xl font-black text-base bg-amber-400 text-amber-950 hint-glow">🔎 Prik in de grond! (Sonderen)</button>`;
+      } else if (r.need === 'piles' && state.fndChoice === 'piles' && state.fndPileHits < 3) {
+        ctrlHtml = `<button onclick="driveFoundationPiles()" class="game-pill px-7 py-3 rounded-2xl font-black text-base bg-amber-400 text-amber-950 hint-glow">🔨 BOEM! Hei de palen! (${state.fndPileHits}/3)</button>`;
+      } else if (isRoundWon) {
+        if (!state.fndRoundsDone[1]) {
+          ctrlHtml = `<button onclick="startFoundationRound(1)" class="game-pill px-6 py-3 rounded-2xl font-black text-base bg-emerald-500 text-white hint-glow">➡️ Top! Nu Kavel 2 bij de sloot! 🦆</button>`;
+        } else if (!state.fndRoundsDone[0]) {
+          ctrlHtml = `<button onclick="startFoundationRound(0)" class="game-pill px-6 py-3 rounded-2xl font-black text-base bg-emerald-500 text-white hint-glow">➡️ Nu Kavel 1 in de tuin nog! 🏡</button>`;
+        } else {
+          ctrlHtml = `<button onclick="showTown()" class="game-pill px-6 py-3 rounded-2xl font-black text-base bg-emerald-500 text-white">🏘️ Terug naar het Bouwdorp!</button>`;
+        }
+      } else {
+        ctrlHtml = `
+          <button onclick="chooseFoundation('shallow')" class="game-pill px-5 py-3 rounded-2xl font-black text-sm sm:text-base bg-sky-500 text-white">🧱 Fundering op Staal (≤ 1 m)</button>
+          <button onclick="chooseFoundation('piles')" class="game-pill px-5 py-3 rounded-2xl font-black text-sm sm:text-base bg-indigo-600 text-white">🪵 Fundering op Palen (&gt; 1 m)</button>`;
+      }
+      document.getElementById('fndControlsBar').innerHTML = ctrlHtml;
+
+      // Speech Bubble Guidance
+      if (!state.fndProbed) {
+        setHudSpeech('🐶', r.title, r.hintMsg);
+      } else if (state.fndChoice === 'none') {
+        setHudSpeech('🐶', r.probeMsg, 'Kies nu: Fundering op Staal of Fundering op Palen?');
+      } else if (r.need === 'shallow' && state.fndChoice === 'shallow') {
+        setHudSpeech('🎉', 'HOERA! Fundering op Staal!', 'Het harde zand zit binnen 1 meter, dus het huis staat superstevig!');
+      } else if (r.need === 'shallow' && state.fndChoice === 'piles') {
+        setHudSpeech('🤪', 'BOING! De paal stuitert!', 'Het harde zand zit al binnen 1 meter! Kies Fundering op Staal!');
+      } else if (r.need === 'piles' && state.fndChoice === 'shallow') {
+        setHudSpeech('💦', 'OEPS! Het huis zakt de modder in!', 'Het harde zand zit pas op 4,5 meter! Kies Fundering op Palen!');
+      } else if (r.need === 'piles' && state.fndChoice === 'piles' && state.fndPileHits < 3) {
+        setHudSpeech('🔨', `Hei de palen in het zand! (${state.fndPileHits}/3)`, 'Tik 3x op de gele heistelling tot de palen op het harde zand staan!');
+      } else {
+        setHudSpeech('🎉', 'WOEF-WOEF! Rotsvast!', 'De heipalen staan helemaal op de harde zandlaag op 4,5 meter!');
+      }
+    }
+
+    // =========================================================================
+    // STORY 6: DROOMKASTEEL
+    // =========================================================================
+    function initCastle() {
+      state.planQuestIdx = 0; state.planDone = false; state.schemaDone = false;
+      state.schemaSupports = new Set([1, 4]); state.schemaBeamType = 'steel_small'; state.schemaElephantPos = 6;
+      document.getElementById('elephantSlider').value = 6;
+      switchCastleSub('plan');
+    }
+    function switchCastleSub(sub) {
+      state.castleSub = sub;
+      document.getElementById('castleSubPlan').classList.toggle('hidden', sub !== 'plan');
+      document.getElementById('castleSubSchema').classList.toggle('hidden', sub !== 'schema');
+      document.getElementById('btnCastlePlan').style.outline = sub === 'plan' ? '3px solid #facc15' : '';
+      document.getElementById('btnCastleSchema').style.outline = sub === 'schema' ? '3px solid #facc15' : '';
+      if (sub === 'plan') renderCastlePlan(); else renderCastleSchema();
+    }
+    function clickPlanElement(k) {
+      Object.keys(PLAN_SYMBOLS).forEach(id => { const el = document.getElementById('planEl_' + id); if (el) el.classList.toggle('plan-glow', id === k); });
+      if (state.planQuestIdx < PLAN_QUESTS.length) {
+        if (k === PLAN_QUESTS[state.planQuestIdx].target) {
+          state.planQuestIdx += 1; playSound('good');
+          if (state.planQuestIdx >= PLAN_QUESTS.length) { state.planDone = true; launchConfettiIn('planFxLayer'); setTimeout(() => switchCastleSub('schema'), 900); }
+          renderCastlePlan(); return;
+        } else { playSound('oops'); renderCastlePlan(`Dat is: ${PLAN_SYMBOLS[k]}! Zoek nog even verder!`); return; }
+      }
+    }
+    function renderCastlePlan(wrong = null) {
+      const q = PLAN_QUESTS[state.planQuestIdx];
+      setHudSpeech(state.planDone ? '🎉' : '🐦', state.planDone ? 'Tekening klaar!' : 'Kasteel Stap 1: Tekening!', state.planDone ? 'Nu het Balkon-Wipwap!' : (wrong || q.prompt));
+    }
+    function setSchemaBeamType(t) { state.schemaBeamType = t; playSound('snap'); renderCastleSchema(); }
+    function toggleSchemaSupport(m) { if (state.schemaSupports.has(m)) state.schemaSupports.delete(m); else state.schemaSupports.add(m); playSound('snap'); renderCastleSchema(); }
+    function moveSchemaElephant(p) { state.schemaElephantPos = p; playSound('click'); renderCastleSchema(); }
+    function renderCastleSchema() {
+      const supports = Array.from(state.schemaSupports).sort((a, b) => a - b), beam = BEAMS[state.schemaBeamType];
+      let maxSpan = 0; for (let i = 0; i < supports.length - 1; i++) maxSpan = Math.max(maxSpan, supports[i + 1] - supports[i]);
+      const rC = supports.length ? (6 - supports[supports.length - 1]) : 6, elPos = state.schemaElephantPos, onR = supports.length && elPos > supports[supports.length - 1];
+      let ok = false, stress = 1.4;
+      if (supports.length >= 2) {
+        const spanD = (16 * maxSpan * maxSpan) / 8.5 + (onR ? 0 : (28 * maxSpan) / 2.2);
+        const cantD = rC > 0 ? (16 * rC * rC) / 2.5 + 28 * (onR ? (elPos - supports[supports.length - 1]) : 0) * 1.45 : 0;
+        stress = Math.max(spanD, cantD) / Math.max(1, beam.capacity); ok = stress <= 1.0;
+      }
+      const xOf = (m) => 70 + m * 90, yB = 185;
+      let html = `<line x1="${xOf(0)}" y1="295" x2="${xOf(6)}" y2="295" stroke="#64748b" stroke-width="2" />`;
+      for (let m = 0; m <= 6; m++) {
+        const mx = xOf(m), on = state.schemaSupports.has(m);
+        html += `<g class="clickable" onclick="toggleSchemaSupport(${m})"><circle cx="${mx}" cy="295" r="15" fill="${on ? '#10b981' : '#e2e8f0'}" stroke="${on ? '#047857' : '#94a3b8'}" stroke-width="2" /><text x="${mx}" y="299" text-anchor="middle" font-size="11" font-weight="900" fill="${on ? '#fff' : '#334155'}">${m}m</text></g>`;
+      }
+      const defl = (m) => {
+        if (supports.length < 2) return 24;
+        const sc = Math.min(38, Math.max(3, stress * 24)), lS = supports[supports.length - 1];
+        if (m > lS) return (onR ? 1.65 : 0.8) * sc * Math.pow((m - lS) / Math.max(1, 6 - lS), 2);
+        for (let i = 0; i < supports.length - 1; i++) {
+          const a = supports[i], b = supports[i + 1];
+          if (m >= a && m <= b) { const u = (m - a) / (b - a); let s = 4 * u * (1 - u) * sc * Math.pow((b - a) / Math.max(1, maxSpan), 2); if (onR && i === supports.length - 2) s -= 4 * u * (1 - u) * sc * 0.65; return s; }
+        }
+        return 0;
+      };
+      const ex = xOf(elPos), ey = defl(elPos) * 0.4;
+      html += `<text x="${ex}" y="${102 + ey}" text-anchor="middle" font-size="40">🐘</text>`;
+      const pts = []; for (let m = 0; m <= 6.001; m += 0.25) pts.push(`${xOf(m).toFixed(1)},${(yB + defl(m)).toFixed(1)}`);
+      html += `<polyline points="${pts.join(' ')}" fill="none" stroke="${ok ? '#2563eb' : '#ef4444'}" stroke-width="${state.schemaBeamType === 'steel_mega' ? 14 : 10}" stroke-linecap="round" />`;
+      supports.forEach(m => { const sx = xOf(m); html += `<polygon points="${sx},${yB + 6} ${sx - 16},${yB + 34} ${sx + 16},${yB + 34}" fill="#10b981" stroke="#065f46" stroke-width="2.5" />`; });
+      document.getElementById('schemaDrawLayer').innerHTML = html;
+
+      const solved = ok && elPos >= 5;
+      setHudSpeech(solved ? '🎉' : '📐', solved ? 'Kasteel-balkon is klaar!' : 'Kasteel Stap 2: Balkon-Wipwap!', solved ? 'Supersterk!' : 'Kies Dik/Mega Staal of tik op 6m voor een steunpunt!');
+      if (solved && !state.schemaDone) { state.schemaDone = true; launchConfettiIn('schemaFxLayer'); completeActiveStory(); }
+    }
+
+    // =========================================================================
+    // PAPA'S OFFICE, KLUS & DIPLOMA
+    // =========================================================================
+    function openOffice() { hideAllViews(); document.getElementById('viewOffice').classList.remove('hidden'); setHudSpeech('🏢', 'Papa\'s Tekentafel!', 'Kies een echte tekening van papa en teken de balk erop!'); initCustomCanvasBlank(); playSound('click'); }
+    let customImg = null, isDrawing = false, lastDrawPos = null;
+    function setDrawTool(t) { state.drawTool = t; ['red', 'blue', 'tri'].forEach(k => { const b = document.getElementById('toolBtn_' + k); if (b) b.style.outline = k === t ? '3px solid #facc15' : ''; }); playSound('click'); }
+    function initCustomCanvasBlank() {
+      const c = document.getElementById('papaCanvas'), ctx = c.getContext('2d'); if (customImg) return;
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.strokeStyle = '#dbeafe';
+      for (let x = 0; x < c.width; x += 24) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, c.height); ctx.stroke(); }
+      for (let y = 0; y < c.height; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(c.width, y); ctx.stroke(); }
+      ctx.fillStyle = '#64748b'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Kies een plaatje van papa\'s tekening — of teken hier alvast zelf!', c.width / 2, c.height / 2);
+      setDrawTool(state.drawTool);
+    }
+    function loadPapaDrawing(e) { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (ev) => { const img = new Image(); img.onload = () => { customImg = img; clearCustomCanvas(); playSound('good'); }; img.src = ev.target.result; }; r.readAsDataURL(f); e.target.value = ''; }
+    function clearCustomCanvas() {
+      const c = document.getElementById('papaCanvas'), ctx = c.getContext('2d'); ctx.clearRect(0, 0, c.width, c.height);
+      if (customImg) { const s = Math.min(c.width / customImg.width, c.height / customImg.height), w = customImg.width * s, h = customImg.height * s; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(customImg, (c.width - w) / 2, (c.height - h) / 2, w, h); }
+      else { customImg = null; initCustomCanvasBlank(); }
+    }
+    function stampApproved() {
+      const c = document.getElementById('papaCanvas'), ctx = c.getContext('2d'), name = (state.kidName || 'JUNIOR CONSTRUCTEUR').toUpperCase();
+      ctx.save(); ctx.translate(c.width - 145, c.height - 58); ctx.rotate(-0.12);
+      ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 4; ctx.fillStyle = 'rgba(254,226,226,0.92)';
+      ctx.fillRect(-115, -28, 230, 56); ctx.strokeRect(-115, -28, 230, 56);
+      ctx.fillStyle = '#b91c1c'; ctx.font = '900 16px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('✅ GOEDGEKEURD!', 0, -4);
+      ctx.font = '800 12px sans-serif'; ctx.fillText(name, 0, 16); ctx.restore(); playSound('win');
+    }
+    function initCanvasEvents() {
+      const c = document.getElementById('papaCanvas');
+      const pos = (e) => { const r = c.getBoundingClientRect(); return { x: (e.clientX - r.left) * (c.width / r.width), y: (e.clientY - r.top) * (c.height / r.height) }; };
+      c.addEventListener('pointerdown', (e) => {
+        const p = pos(e), ctx = c.getContext('2d');
+        if (state.drawTool === 'tri') { ctx.fillStyle = '#10b981'; ctx.strokeStyle = '#064e3b'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(p.x, p.y - 12); ctx.lineTo(p.x - 14, p.y + 12); ctx.lineTo(p.x + 14, p.y + 12); ctx.closePath(); ctx.fill(); ctx.stroke(); playSound('snap'); return; }
+        isDrawing = true; lastDrawPos = p;
+      });
+      c.addEventListener('pointermove', (e) => { if (!isDrawing || !lastDrawPos) return; const p = pos(e), ctx = c.getContext('2d'); ctx.strokeStyle = state.drawTool === 'red' ? '#ef4444' : '#2563eb'; ctx.lineWidth = state.drawTool === 'red' ? 10 : 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(lastDrawPos.x, lastDrawPos.y); ctx.lineTo(p.x, p.y); ctx.stroke(); lastDrawPos = p; });
+      window.addEventListener('pointerup', () => { isDrawing = false; lastDrawPos = null; });
+    }
+
+    function openPapaKlus() { playSound('click'); document.getElementById('papaKlusModal').classList.remove('hidden'); }
+    function closePapaKlus() { document.getElementById('papaKlusModal').classList.add('hidden'); }
+    function startPapaKlus() {
+      const name = document.getElementById('pkName').value.trim() || 'Papa\'s Klant', span = document.getElementById('pkSpan').value;
+      const needCol = document.getElementById('pkColumn').checked, heavy = document.getElementById('pkHeavy').checked;
+      const cfg = span === 'small' ? { spanMeters: '2,5 m', openLeft: 256, openRight: 468, brickCols: 4, baseLoad: 26, spanFactor: 1.0 }
+        : span === 'med' ? { spanMeters: '4,0 m', openLeft: 202, openRight: 522, brickCols: 5, baseLoad: 38, spanFactor: 1.45 }
+        : { spanMeters: '5,5 m', openLeft: 192, openRight: 572, brickCols: 6, baseLoad: 46, spanFactor: 1.8 };
+      closePapaKlus();
+      openStoryMission({
+        id: 'custom', name, emoji: '💼', buildingName: name,
+        wallColor: '#fde68a', sideColor: '#f59e0b', roofColor: '#ea580c', roofDark: '#9a3412', accentColor: '#2563eb',
+        introOutside: `RING-RING! ${name} belt papa! Klap het huis open!`,
+        introInside: `De muur gaat ${cfg.spanMeters} open! Help je papa om hem veilig te maken?`,
+        winMsg: `Geweldig! De echte klus voor ${name} is helemaal veilig!`,
+        mode: 'build', cfg: { ...cfg, rightPenantWeak: needCol, defaultExtras: heavy ? ['bath', 'piano'] : [] }
+      });
+    }
+
+    function openDiploma() {
+      playSound('click'); document.getElementById('diplomaModal').classList.remove('hidden');
+      document.getElementById('diplomaHeadline').textContent = state.kidName ? `Diploma van ${state.kidName}!` : 'Diploma Junior Constructeur!';
+      document.getElementById('diplomaBadges').innerHTML = STORIES.map(s => {
+        const done = state.completedStories.has(s.id);
+        return `<div class="rounded-2xl p-2 border-2 ${done ? 'border-amber-400 bg-amber-50' : 'border-slate-200 bg-slate-50 opacity-45'} flex flex-col items-center"><span class="text-2xl">${done ? s.emoji : '🔒'}</span><span class="text-[11px] font-black">${done ? s.giftEmoji : '?'}</span></div>`;
+      }).join('');
+      const n = state.completedStories.size, total = STORIES.length;
+      document.getElementById('diplomaMsg').textContent = n === total ? `🎉 ALLE ${total} KLANTEN GEHOLPEN! Het hele Bouwdorp is trots op jou!` : `Je hebt al ${n} van de ${total} klanten geholpen!`;
+    }
+    function closeDiploma() { document.getElementById('diplomaModal').classList.add('hidden'); }
+
+    function downloadDiplomaPng() {
+      playSound('win');
+      const canvas = document.createElement('canvas');
+      canvas.width = 1000; canvas.height = 700;
+      const ctx = canvas.getContext('2d');
+      const name = state.kidName || 'Super-Bouwer';
+      const sp = SPECIES.find(s => s.id === state.species) || SPECIES[0];
+      const n = state.completedStories.size, total = STORIES.length;
+
+      // Sky-blue festive card background
+      const grad = ctx.createLinearGradient(0, 0, 0, 700);
+      grad.addColorStop(0, '#e0f2fe'); grad.addColorStop(1, '#fef9c3');
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 1000, 700);
+
+      // Golden LEGO Border
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 18; ctx.strokeRect(24, 24, 952, 652);
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 4; ctx.strokeRect(42, 42, 916, 616);
+
+      // LEGO Studs along top & bottom border
+      for (let x = 80; x <= 920; x += 60) {
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(x, 24, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(x, 676, 10, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Header
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 52px sans-serif'; ctx.fillStyle = '#0f172a';
+      ctx.fillText('🏆 DIPLOMA JUNIOR CONSTRUCTEUR 🏆', 500, 128);
+
+      ctx.font = 'bold 30px sans-serif'; ctx.fillStyle = '#0284c7';
+      ctx.fillText('LEGO Bouwdorp — Cox Constructieadvies', 500, 178);
+
+      // Child Name Banner
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(180, 215, 640, 96);
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 5; ctx.strokeRect(180, 215, 640, 96);
+      ctx.font = 'bold 48px sans-serif'; ctx.fillStyle = '#1e293b';
+      ctx.fillText(`${sp.emoji}  ${name}  ${sp.emoji}`, 500, 280);
+
+      // Stars & Badges Row
+      ctx.font = 'bold 28px sans-serif'; ctx.fillStyle = '#334155';
+      ctx.fillText(`Behaalde Sterren: ⭐ ${n} van de ${total}!`, 500, 370);
+
+      STORIES.forEach((s, i) => {
+        const cx = 175 + i * 130, done = state.completedStories.has(s.id);
+        ctx.fillStyle = done ? '#fef3c7' : '#f1f5f9';
+        ctx.strokeStyle = done ? '#f59e0b' : '#cbd5e1';
+        ctx.lineWidth = 4;
+        ctx.fillRect(cx - 50, 405, 100, 105); ctx.strokeRect(cx - 50, 405, 100, 105);
+        ctx.font = '38px sans-serif';
+        ctx.fillText(done ? s.emoji : '🔒', cx, 456);
+        ctx.font = '24px sans-serif';
+        ctx.fillText(done ? s.giftEmoji : '?', cx, 494);
+      });
+
+      // Skills learned & Dad's Approval Stamp
+      ctx.font = 'bold 22px sans-serif'; ctx.fillStyle = '#15803d';
+      ctx.fillText('Draagmuren • Stalen Balken • Knik-Kolommen • Sondering & Fundering • Tekeningen', 500, 566);
+      const today = new Date().toLocaleDateString('nl-NL');
+      ctx.font = 'bold 20px sans-serif'; ctx.fillStyle = '#64748b';
+      ctx.fillText(`✅ GOEDGEKEURD DOOR PAPA  •  ${today}`, 500, 622);
+
+      if (typeof canvas.toDataURL === 'function') {
+        const link = document.createElement('a');
+        link.download = `Diploma_Junior_Constructeur_${name.replace(/[^a-z0-9]/gi, '_')}.png`;
+        link.href = canvas.toDataURL('image/png');
+        if (typeof link.click === 'function') link.click();
+      }
+    }
+
+    // =========================================================================
+    // DRAG & DROP
+    // =========================================================================
+    let dragInfo = null;
+    function initDragAndDrop() {
+      document.querySelectorAll('.drag-tile').forEach(el => {
+        el.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          dragInfo = { type: el.dataset.dragType, val: el.dataset.dragVal || '', label: el.dataset.dragLabel || el.textContent.trim(), startX: e.clientX, startY: e.clientY, moved: false };
+        });
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!dragInfo) return;
+        if (!dragInfo.moved && (Math.abs(e.clientX - dragInfo.startX) > 14 || Math.abs(e.clientY - dragInfo.startY) > 14)) {
+          dragInfo.moved = true;
+          document.getElementById('dropZonesLayer').classList.remove('hidden');
+          ['dzBeam', 'dzUpper', 'dzProps', 'dzColumn'].forEach(id => document.getElementById(id).classList.add('hidden'));
+          const map = { beam: 'dzBeam', extra: 'dzUpper', props: 'dzProps', column: 'dzColumn' };
+          if (map[dragInfo.type]) document.getElementById(map[dragInfo.type]).classList.remove('hidden');
+          const g = document.getElementById('dragGhost');
+          g.innerHTML = `<div class="px-4 py-2 rounded-2xl bg-yellow-300 border-3 border-amber-600 text-amber-950 font-black text-sm shadow-2xl">${dragInfo.label}</div>`;
+          g.classList.remove('hidden');
+        }
+        if (dragInfo.moved) { const g = document.getElementById('dragGhost'); g.style.left = e.clientX + 'px'; g.style.top = e.clientY + 'px'; }
+      });
+      window.addEventListener('pointerup', (e) => {
+        if (!dragInfo) return;
+        const info = dragInfo; dragInfo = null;
+        document.getElementById('dragGhost').classList.add('hidden');
+        document.getElementById('dropZonesLayer').classList.add('hidden');
+        if (!info.moved) { applyDraggedItem(info.type, info.val, true); return; }
+        const r = document.getElementById('houseDropContainer').getBoundingClientRect();
+        if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) applyDraggedItem(info.type, info.val, false);
+      });
+    }
+    function applyDraggedItem(type, val, isClick) {
+      if (type === 'beam') selectBeam(val);
+      else if (type === 'props') toggleProps();
+      else if (type === 'column') toggleColumn();
+      else if (type === 'extra') { if (isClick) toggleExtra(val); else addExtra(val); }
+    }
+
+    // =========================================================================
+    // BOOT
+    // =========================================================================
+    loadProgress();
+    initDragAndDrop();
+    initCanvasEvents();
+    updateHUD();
+    if (state.profiles.length > 0) showProfiles();
+    else showAvatarStudio();
+  </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+</body>
+</html>
