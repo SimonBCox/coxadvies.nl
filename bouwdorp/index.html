@@ -422,6 +422,8 @@
                 <g id="beamLayer"></g>
                 <!-- 3D Green Props -->
                 <g id="propsLayer"></g>
+                <!-- Interactive Yellow LEGO Tape Measure (ALWAYS on top of props!) -->
+                <g id="measureLayer"></g>
                 <!-- Force Arrows -->
                 <g id="forcesLayer"></g>
               </g>
@@ -456,7 +458,7 @@
         </div>
 
         <!-- Floating Safety Smiley Gauge on top-left of house -->
-        <div id="meterBadge" class="absolute left-2 top-2 z-30 bg-white/92 backdrop-blur-sm border-2 border-white rounded-2xl px-2.5 py-1.5 shadow-lg flex items-center gap-2">
+        <div id="meterBadge" class="absolute left-2 top-2 z-30 bg-white/95 backdrop-blur-sm border-2 border-amber-300 rounded-2xl px-2.5 py-1.5 shadow-lg flex items-center gap-2">
           <span id="meterEmoji" class="text-2xl leading-none">😊</span>
           <div class="w-20 h-3 rounded-full bg-slate-200 overflow-hidden"><div id="meterBar" class="h-full rounded-full transition-all duration-300 bg-emerald-500" style="width: 30%"></div></div>
           <span id="meterStatusText" class="text-xs font-black text-emerald-600">Veilig!</span>
@@ -474,10 +476,10 @@
         </div>
 
         <!-- B. Poes Pien Discover Dock -->
-        <div id="pienControlsBar" class="hidden bg-white/92 backdrop-blur-md border-[3px] border-amber-400 rounded-3xl p-2 shadow-2xl grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        <div id="pienControlsBar" class="hidden bg-white/95 backdrop-blur-md border-[3px] border-amber-400 rounded-3xl p-2 shadow-2xl grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
 
         <!-- C. Full Drag-and-Drop LEGO Toy Box Dock (Single sleek floating dock!) -->
-        <div id="buildToolkitBar" class="hidden bg-white/92 backdrop-blur-md border-[3px] border-amber-400 rounded-3xl p-2 shadow-2xl flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+        <div id="buildToolkitBar" class="hidden bg-white/95 backdrop-blur-md border-[3px] border-amber-400 rounded-3xl p-2 shadow-2xl flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
           <!-- Tools -->
           <button id="btnKnock" onclick="doKnockTest()" class="game-pill px-3 py-2 rounded-2xl font-black text-xs text-amber-950 bg-amber-400 flex flex-col items-center leading-tight"><span class="text-lg">✊</span><span>Klop</span></button>
           <button id="btnProps" data-drag-type="props" data-drag-label="🟢 Groene Palen" class="game-pill drag-tile px-3 py-2 rounded-2xl font-black text-xs text-white bg-emerald-500 flex flex-col items-center leading-tight"><span class="text-lg">🟢</span><span id="propsBtnText">Palen</span></button>
@@ -487,11 +489,11 @@
           <div class="w-0.5 h-10 bg-slate-300 mx-0.5 hidden sm:block"></div>
 
           <!-- Draggable Beams -->
-          <div data-drag-type="beam" data-drag-val="wood" data-drag-label="🪵 Hout" class="game-pill drag-tile px-2.5 py-2 rounded-2xl bg-amber-600 text-white font-black text-[11px] flex flex-col items-center leading-tight"><span class="text-lg">🪵</span><span>Hout</span></div>
-          <div data-drag-type="beam" data-drag-val="lego" data-drag-label="🧱 Dun LEGO" class="game-pill drag-tile px-2.5 py-2 rounded-2xl bg-pink-500 text-white font-black text-[11px] flex flex-col items-center leading-tight"><span class="text-lg">🧱</span><span>Dun</span></div>
-          <div data-drag-type="beam" data-drag-val="steel_small" data-drag-label="🔹 Klein Staal" class="game-pill drag-tile px-2.5 py-2 rounded-2xl bg-sky-500 text-white font-black text-[11px] flex flex-col items-center leading-tight"><span class="text-lg">🔹</span><span>Klein</span></div>
-          <div data-drag-type="beam" data-drag-val="steel_med" data-drag-label="🏗️ Dik Staal" class="game-pill drag-tile px-2.5 py-2 rounded-2xl bg-blue-600 text-white font-black text-[11px] flex flex-col items-center leading-tight"><span class="text-lg">🏗️</span><span>Dik</span></div>
-          <div data-drag-type="beam" data-drag-val="steel_mega" data-drag-label="⚡ Mega Staal" class="game-pill drag-tile px-2.5 py-2 rounded-2xl bg-indigo-700 text-white font-black text-[11px] flex flex-col items-center leading-tight"><span class="text-lg">⚡</span><span>Mega</span></div>
+          <div data-drag-type="beam" data-drag-val="wood" data-drag-label="🪵 Hout" class="game-pill drag-tile px-3 py-2 rounded-2xl bg-amber-600 text-white font-black text-xs flex flex-col items-center leading-tight"><span class="text-lg">🪵</span><span>Hout</span></div>
+          <div data-drag-type="beam" data-drag-val="lego" data-drag-label="🧱 Dun LEGO" class="game-pill drag-tile px-3 py-2 rounded-2xl bg-pink-500 text-white font-black text-xs flex flex-col items-center leading-tight"><span class="text-lg">🧱</span><span>Dun</span></div>
+          <div data-drag-type="beam" data-drag-val="steel_small" data-drag-label="🟦 Klein Staal" class="game-pill drag-tile px-3 py-2 rounded-2xl bg-sky-500 text-white font-black text-xs flex flex-col items-center leading-tight"><span class="text-lg">🟦</span><span>Klein</span></div>
+          <div data-drag-type="beam" data-drag-val="steel_med" data-drag-label="🏗️ Dik Staal" class="game-pill drag-tile px-3 py-2 rounded-2xl bg-blue-600 text-white font-black text-xs flex flex-col items-center leading-tight"><span class="text-lg">🏗️</span><span>Dik</span></div>
+          <div data-drag-type="beam" data-drag-val="steel_mega" data-drag-label="⚡ Mega Staal" class="game-pill drag-tile px-3 py-2 rounded-2xl bg-indigo-700 text-white font-black text-xs flex flex-col items-center leading-tight"><span class="text-lg">⚡</span><span>Mega</span></div>
 
           <div class="w-0.5 h-10 bg-slate-300 mx-0.5 hidden sm:block"></div>
 
@@ -1371,7 +1373,7 @@
       document.getElementById('speciesPicker').innerHTML = SPECIES.map(s => `<button onclick="pickSpecies('${s.id}')" class="game-pill px-2.5 h-10 rounded-2xl text-lg flex items-center gap-1 bg-white ${state.species === s.id ? 'scale-105 ring-4 ring-slate-900' : ''}"><span>${s.emoji}</span><span class="text-xs font-black text-slate-800">${s.name}</span></button>`).join('');
       document.getElementById('helmPicker').innerHTML = HELM_COLORS.map(h => {
         const locked = h.reqStars > stars;
-        return `<button onclick="pickHelm('${h.id}')" class="game-pill relative w-11 h-11 rounded-2xl text-xl flex items-center justify-center ${locked ? 'opacity-50 grayscale' : ''} ${state.helm === h.id ? 'scale-110 ring-4 ring-slate-900' : ''}" style="background:${h.fill}" title="${locked ? 'Vrij bij ' + h.reqStars + ' sterren!' : ''}">${locked ? '🔒' : h.label}${locked ? `<span class="absolute -bottom-1 -right-1 text-[9px] font-black bg-amber-400 text-amber-950 px-1 rounded-full">${h.reqStars}⭐</span>` : ''}</button>`;
+        return `<button onclick="pickHelm('${h.id}')" class="game-pill relative w-11 h-11 rounded-2xl text-xl flex items-center justify-center ${locked ? 'opacity-50 grayscale' : ''} ${state.helm === h.id ? 'scale-110 ring-4 ring-slate-900' : ''}" style="background:${h.fill}" title="${locked ? 'Vrij bij ' + h.reqStars + ' sterren!' : ''}">${locked ? '🔒' : h.label}${locked ? `<span class="absolute -bottom-1 -right-1 text-[0.6rem] font-black bg-amber-400 text-amber-950 px-1 rounded-full">${h.reqStars}⭐</span>` : ''}</button>`;
       }).join('');
       document.getElementById('shirtPicker').innerHTML = SHIRT_COLORS.map(c => `<button onclick="pickShirt('${c}')" class="game-pill w-10 h-10 rounded-2xl text-lg flex items-center justify-center ${state.shirt === c ? 'scale-110 ring-4 ring-slate-900' : ''}" style="background:${c === 'rainbow' ? 'linear-gradient(135deg,#ef4444,#facc15,#22c55e,#38bdf8,#a855f7)' : c}">${c === 'rainbow' ? '🌈' : ''}</button>`).join('');
       document.getElementById('vanPicker').innerHTML = VAN_COLORS.map(c => `<button onclick="pickVanColor('${c}')" class="game-pill w-10 h-10 rounded-2xl ${state.vanColor === c ? 'scale-110 ring-4 ring-slate-900' : ''}" style="background:${c}"></button>`).join('');
@@ -1805,7 +1807,7 @@
       document.getElementById('btnJumpTest').classList.toggle('hidden', isClosed || story.mode !== 'build');
 
       document.getElementById('columnLayer').innerHTML = ''; document.getElementById('beamLayer').innerHTML = '';
-      document.getElementById('propsLayer').innerHTML = ''; document.getElementById('xrayLayer').innerHTML = '';
+      document.getElementById('propsLayer').innerHTML = ''; document.getElementById('measureLayer').innerHTML = ''; document.getElementById('xrayLayer').innerHTML = '';
       document.getElementById('houseVisualWrapper').style.opacity = '1';
 
       let exHtml = '';
@@ -1926,19 +1928,19 @@
         }
       }
 
-      // Interactive Yellow LEGO Tape Measure when wall is demolished!
+      // Interactive Yellow LEGO Tape Measure (centered & ALWAYS on top of green props!)
       if (ev.wallGone && state.beamType === 'none') {
         if (!state.measured) {
-          document.getElementById('beamLayer').innerHTML += `
+          document.getElementById('measureLayer').innerHTML = `
             <g class="clickable" onclick="measureOpening()">
-              <rect x="${cfg.openLeft + 6}" y="264" width="108" height="26" rx="8" fill="#facc15" stroke="#854d0e" stroke-width="2.5" />
-              <text x="${cfg.openLeft + 60}" y="281" text-anchor="middle" font-size="11" font-weight="900" fill="#713f12">📏 MEET HET GAT!</text>
+              <rect x="${midX - 78}" y="302" width="156" height="34" rx="10" fill="#facc15" stroke="#854d0e" stroke-width="3" />
+              <text x="${midX}" y="324" text-anchor="middle" font-size="13" font-weight="900" fill="#713f12">📏 MEET HET GAT!</text>
             </g>`;
         } else {
-          document.getElementById('beamLayer').innerHTML += `
+          document.getElementById('measureLayer').innerHTML = `
             <g class="pop-in">
-              <rect x="${cfg.openLeft}" y="268" width="${cfg.openRight - cfg.openLeft}" height="18" rx="3" fill="#facc15" stroke="#854d0e" stroke-width="2" />
-              <text x="${midX}" y="281" text-anchor="middle" font-size="12" font-weight="900" fill="#713f12">📏 BREEDTE: ${cfg.spanMeters.toUpperCase()}!</text>
+              <rect x="${cfg.openLeft}" y="272" width="${cfg.openRight - cfg.openLeft}" height="22" rx="4" fill="#facc15" stroke="#854d0e" stroke-width="2.5" />
+              <text x="${midX}" y="287" text-anchor="middle" font-size="13" font-weight="900" fill="#713f12">📏 BREEDTE: ${cfg.spanMeters.toUpperCase()}!</text>
             </g>`;
         }
       }
@@ -2647,7 +2649,7 @@
       document.getElementById('diplomaHeadline').textContent = state.kidName ? `Diploma van ${state.kidName}!` : 'Diploma Junior Constructeur!';
       document.getElementById('diplomaBadges').innerHTML = STORIES.map(s => {
         const done = state.completedStories.has(s.id);
-        return `<div class="rounded-2xl p-2 border-2 ${done ? 'border-amber-400 bg-amber-50' : 'border-slate-200 bg-slate-50 opacity-45'} flex flex-col items-center"><span class="text-2xl">${done ? s.emoji : '🔒'}</span><span class="text-[11px] font-black">${done ? s.giftEmoji : '?'}</span></div>`;
+        return `<div class="rounded-2xl p-2 border-2 ${done ? 'border-amber-400 bg-amber-50' : 'border-slate-200 bg-slate-50 opacity-45'} flex flex-col items-center"><span class="text-2xl">${done ? s.emoji : '🔒'}</span><span class="text-xs font-black">${done ? s.giftEmoji : '?'}</span></div>`;
       }).join('');
       const n = state.completedStories.size, total = STORIES.length;
       document.getElementById('diplomaMsg').textContent = n === total ? `🎉 ALLE ${total} KLANTEN GEHOLPEN! Het hele Bouwdorp is trots op jou!` : `Je hebt al ${n} van de ${total} klanten geholpen!`;
