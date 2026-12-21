@@ -149,6 +149,13 @@
   <div id="brickParticles" class="fixed inset-0 pointer-events-none z-[9000] overflow-hidden"></div>
   <!-- Gentle Animated Helper Hand (shows up after idle to guide young kids!) -->
   <div id="helperHand" class="hidden fixed pointer-events-none z-[8500] text-5xl helper-hand">👆</div>
+  <!-- Celebratory 'Klaar met kijken? Pak je cadeautje!' Button (lets Papa explain the force arrows first!) -->
+  <div id="claimRewardBar" class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-[60] px-3 w-full max-w-md flex justify-center pointer-events-none" style="padding-bottom: env(safe-area-inset-bottom);">
+    <button id="btnClaimReward" onclick="openWinModalNow()" class="pointer-events-auto game-pill px-6 py-3.5 rounded-full font-black text-base sm:text-lg bg-gradient-to-r from-amber-400 via-yellow-300 to-emerald-400 text-slate-900 hint-glow flex items-center gap-2 shadow-2xl">
+      <span class="text-2xl ring-phone inline-block">🎁</span>
+      <span id="btnClaimRewardText">Klaar met kijken? Pak je cadeautje!</span>
+    </button>
+  </div>
 
   <!-- ==================== FULL-SCREEN GAME SHELL ==================== -->
   <div id="gameViewport" class="relative w-full h-full overflow-hidden flex flex-col justify-between">
@@ -1240,7 +1247,7 @@
     // =========================================================================
     // NAVIGATION & SCREENS
     // =========================================================================
-    function hideAllViews() { ['viewTitle', 'viewProfiles', 'viewAvatar', 'viewTown', 'viewMission', 'viewFoundation', 'viewStorm', 'viewStickers', 'viewCastle', 'viewOffice'].forEach(id => document.getElementById(id).classList.add('hidden')); document.getElementById('floatingHud').classList.remove('hidden'); hideHelperHand(); }
+    function hideAllViews() { ['viewTitle', 'viewProfiles', 'viewAvatar', 'viewTown', 'viewMission', 'viewFoundation', 'viewStorm', 'viewStickers', 'viewCastle', 'viewOffice'].forEach(id => document.getElementById(id).classList.add('hidden')); document.getElementById('floatingHud').classList.remove('hidden'); document.getElementById('claimRewardBar').classList.add('hidden'); hideHelperHand(); }
 
     function showTitleScreen() {
       hideAllViews();
@@ -2028,7 +2035,8 @@
       else if (status === 'fail_right_support') setHudSpeech('🚨', 'Oeps! Het smalle muurtje KNIKT UIT!', 'Net als een dun rietje waar je hard op duwt! Zet er snel een Stalen Kolom bij!');
       else if (status === 'fail_beam_too_weak') setHudSpeech('😬', 'Oeh, te dun!', 'Sleep een dikkere stalen balk erin!');
       else if (status === 'success') {
-        setHudSpeech('🎉', 'HOERA! Gelukt!', `${story.name} is superblij!`);
+        state.showForces = true;
+        setHudSpeech('🎉', 'HOERA! Kijk naar de gele pijlen!', 'De krachten gaan via de balk naar links en rechts! Tik onderaan op 🎁 voor je cadeautje!');
         if (!state.missionWon) { state.missionWon = true; launchConfettiIn('fxLayer'); completeActiveStory(); }
       }
     }
@@ -2037,6 +2045,15 @@
       const s = state.activeStory; playSound('win');
       if (s.id !== 'custom') { state.completedStories.add(s.id); saveProgress(); }
       updateHUD();
+      // Don't cover the house/forces immediately — show a joyful button so Papa & kid can inspect the force arrows first!
+      const txt = document.getElementById('btnClaimRewardText');
+      if (txt) txt.textContent = s.id === 'custom' ? '✅ Goedkeuren & Afronden!' : 'Klaar met kijken? Pak je cadeautje!';
+      document.getElementById('claimRewardBar').classList.remove('hidden');
+    }
+    function openWinModalNow() {
+      const s = state.activeStory; if (!s) return;
+      playSound('good');
+      document.getElementById('claimRewardBar').classList.add('hidden');
       document.getElementById('winTitle').textContent = s.id === 'custom' ? '✅ PAPA\'S KLUS GOEDGEKEURD!' : `HOERA! ${s.name} is geholpen!`;
       document.getElementById('winDesc').textContent = s.winMsg;
       if (s.id === 'custom') {
@@ -2049,7 +2066,7 @@
         document.getElementById('winGiftBox').classList.add('hidden');
         document.getElementById('btnWinBackTown').classList.add('hidden');
       }
-      setTimeout(() => document.getElementById('winModal').classList.remove('hidden'), 650);
+      document.getElementById('winModal').classList.remove('hidden');
     }
     function openWinGift() {
       const s = state.activeStory;
