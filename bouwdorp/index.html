@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="nl">
 <head>
   <meta charset="UTF-8" />
@@ -125,6 +125,20 @@
       100% { transform: translateX(130px); opacity: 0; }
     }
     .wind-streak { animation: windBlow 0.75s linear infinite; }
+
+    /* Portrait-phone overrides (works even when Android Chrome forces a 980px desktop viewport!) */
+    html.is-portrait-phone #floatingHud { flex-wrap: wrap !important; }
+    html.is-portrait-phone #hudSpeechPill {
+      order: 10 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      flex: 0 0 100% !important;
+    }
+    html.is-portrait-phone #hudBuilderName,
+    html.is-portrait-phone #hudPapaLabel { display: none !important; }
+    html.is-portrait-phone .portrait-stage-pad { padding-top: 7.4rem !important; }
+    html.is-portrait-phone .portrait-modal-card { width: 94vw !important; max-width: 94vw !important; max-height: 88dvh; overflow-y: auto; }
+    html.is-portrait-phone #townSvg { height: 100% !important; width: auto !important; min-width: 245vw !important; }
   </style>
 </head>
 <body>
@@ -158,7 +172,7 @@
         <button onclick="toggleSound()" id="btnSound" class="game-pill w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-white/95 text-slate-800 text-base sm:text-lg flex items-center justify-center" title="Geluid aan/uit">🔊</button>
         <button onclick="restartCurrentScreen()" class="game-pill w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-rose-500 text-white text-base sm:text-lg flex items-center justify-center" title="Opnieuw">🔄</button>
         <button onclick="openPapaGate()" class="game-pill h-10 sm:h-11 px-2.5 rounded-xl sm:rounded-2xl bg-slate-700 text-white font-extrabold text-xs sm:text-sm flex items-center gap-1" title="Papa-menu (Ouderslot)">
-          <span>🔒</span><span class="hidden sm:inline">Papa</span>
+          <span>🔒</span><span id="hudPapaLabel" class="hidden sm:inline">Papa</span>
         </button>
       </div>
 
@@ -209,8 +223,8 @@
     <!-- ===================================================================== -->
     <!-- SCREEN 0: MULTI-KID PROFILE PICKER ("WIE GAAT ER BOUWEN?")            -->
     <!-- ===================================================================== -->
-    <div id="viewProfiles" class="hidden absolute inset-0 z-30 flex items-start sm:items-center justify-center p-3 pt-16 pb-6 overflow-y-auto">
-      <div class="bg-white/95 backdrop-blur-md border-4 border-amber-400 rounded-[2rem] max-w-3xl w-full p-6 shadow-2xl text-center space-y-5 pop-in">
+    <div id="viewProfiles" class="hidden absolute inset-0 z-30 flex items-start sm:items-center justify-center p-3 pt-20 pb-6 overflow-y-auto">
+      <div class="portrait-modal-card bg-white/95 backdrop-blur-md border-4 border-amber-400 rounded-[2rem] max-w-3xl w-full p-5 sm:p-6 shadow-2xl text-center space-y-4 pop-in">
         <div>
           <div class="text-5xl">👷‍♀️🧱👷‍♂️</div>
           <h1 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">Wie gaat er bouwen?</h1>
@@ -223,8 +237,8 @@
     <!-- ===================================================================== -->
     <!-- SCREEN 1: AVATAR & VAN STUDIO (FULL-SCREEN PLAYFUL POP-IN!)           -->
     <!-- ===================================================================== -->
-    <div id="viewAvatar" class="hidden absolute inset-0 z-30 flex items-start sm:items-center justify-center p-3 pt-16 pb-6 overflow-y-auto">
-      <div class="bg-white/95 backdrop-blur-md border-4 border-amber-400 rounded-[2rem] max-w-4xl w-full p-5 sm:p-6 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-5 items-center pop-in">
+    <div id="viewAvatar" class="hidden absolute inset-0 z-30 flex items-start sm:items-center justify-center p-3 pt-20 pb-6 overflow-y-auto">
+      <div class="portrait-modal-card bg-white/95 backdrop-blur-md border-4 border-amber-400 rounded-[2rem] max-w-4xl w-full p-4 sm:p-6 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-center pop-in">
         <div class="lg:col-span-6 space-y-3">
           <div class="rounded-3xl overflow-hidden border-4 border-sky-300 shadow-inner bg-sky-200">
             <svg id="avatarPreviewSvg" viewBox="0 0 440 270" class="w-full h-auto block"></svg>
@@ -314,14 +328,14 @@
     <!-- ===================================================================== -->
     <!-- SCREEN 3: FULL-BLEED 3D DOLLHOUSE MISSION (PIEN, BAS, BRAM, OLLIE!)   -->
     <!-- ===================================================================== -->
-    <div id="viewMission" class="hidden absolute inset-0 z-10 flex flex-col justify-between pt-28 md:pt-20 pb-2 px-2 overflow-hidden" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
+    <div id="viewMission" class="portrait-stage-pad hidden absolute inset-0 z-10 flex flex-col justify-between pt-28 md:pt-20 pb-2 px-2 overflow-hidden" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
 
       <!-- Full-bleed Sky/Grass Backdrop behind the 3D House -->
       <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, #0284c7 0%, #38bdf8 46%, #e0f2fe 73%, #22c55e 73%, #15803d 88%, #78350f 88%, #5c3309 100%);"></div>
 
       <!-- 3D HOUSE STAGE (Auto-fits both width & height on any screen!) -->
       <div class="relative z-20 flex-1 min-h-0 w-full flex items-center justify-center">
-      <div id="houseDropContainer" class="stage-3d relative" style="width: min(100%, calc((100dvh - 210px) * 760 / 440)); max-width: 820px; aspect-ratio: 760 / 440;">
+      <div id="houseDropContainer" class="stage-3d relative" style="width: min(96vw, calc((100dvh - 14.5rem) * 760 / 440)); max-width: 54rem; aspect-ratio: 760 / 440;">
 
         <!-- 1. THE 2.5D / 3D PERSPECTIVE INTERIOR & EXTRUDED LEGO HOUSE SVG -->
         <svg id="houseSvg" viewBox="0 0 760 440" class="w-full h-full block drop-shadow-2xl">
@@ -493,7 +507,7 @@
     <!-- ===================================================================== -->
     <!-- SCREEN 4: STORY 6 — DROOMKASTEEL (TEKENING + BALKON-WIPWAP!)          -->
     <!-- ===================================================================== -->
-    <div id="viewCastle" class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center p-2 pt-16 sm:pt-20 pb-3 overflow-y-auto">
+    <div id="viewCastle" class="portrait-stage-pad hidden absolute inset-0 z-20 flex flex-col items-center justify-center p-2 pt-24 sm:pt-20 pb-3 overflow-y-auto">
       <div class="w-full max-w-4xl space-y-2 flex flex-col items-center">
         <div class="flex justify-center gap-2 shrink-0">
           <button id="btnCastlePlan" onclick="switchCastleSub('plan')" class="game-pill px-4 py-2 rounded-2xl text-xs sm:text-sm font-black bg-sky-500 text-white">🗺️ 1. Tekening</button>
@@ -501,7 +515,7 @@
         </div>
 
         <!-- Sub A: Blueprint -->
-        <div id="castleSubPlan" class="rounded-3xl overflow-hidden border-4 border-white shadow-2xl bg-[#0c2340]" style="width: min(100%, calc((100dvh - 155px) * 680 / 390));">
+        <div id="castleSubPlan" class="rounded-3xl overflow-hidden border-4 border-white shadow-2xl bg-[#0c2340]" style="width: min(96vw, calc((100dvh - 12rem) * 680 / 390));">
           <svg viewBox="0 0 680 390" class="w-full h-auto block">
             <defs>
               <pattern id="bpGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1e4976" stroke-width="0.8" /></pattern>
@@ -543,7 +557,7 @@
 
         <!-- Sub B: Balcony Seesaw -->
         <div id="castleSubSchema" class="hidden space-y-2 w-full flex flex-col items-center">
-          <div class="rounded-3xl overflow-hidden border-4 border-white shadow-2xl bg-white" style="width: min(100%, calc((100dvh - 215px) * 680 / 330));">
+          <div class="rounded-3xl overflow-hidden border-4 border-white shadow-2xl bg-white" style="width: min(96vw, calc((100dvh - 15rem) * 680 / 330));">
             <svg viewBox="0 0 680 330" class="w-full h-auto block">
               <defs>
                 <pattern id="gridSmall" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#dbeafe" stroke-width="1" /></pattern>
@@ -572,7 +586,7 @@
     <!-- ===================================================================== -->
     <!-- SCREEN 4B: STORY 5 — HONDJE MAX (SONDEREN & FUNDERING!)               -->
     <!-- ===================================================================== -->
-    <div id="viewFoundation" class="hidden absolute inset-0 z-20 flex flex-col justify-between items-center p-2 pt-28 md:pt-20 pb-2 overflow-hidden" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
+    <div id="viewFoundation" class="portrait-stage-pad hidden absolute inset-0 z-20 flex flex-col justify-between items-center p-2 pt-28 md:pt-20 pb-2 overflow-hidden" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
       <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, #0284c7 0%, #38bdf8 34%, #e0f2fe 46%, #16a34a 46%, #15803d 52%, #78350f 52%, #451a03 100%);"></div>
 
       <!-- Round indicator pills -->
@@ -583,7 +597,7 @@
 
       <!-- Main Underground & Building Stage -->
       <div class="relative z-20 flex-1 min-h-0 w-full flex items-center justify-center py-1">
-      <div class="rounded-3xl overflow-hidden border-4 border-white/90 shadow-2xl" style="width: min(100%, calc((100dvh - 205px) * 760 / 430)); max-width: 820px; aspect-ratio: 760 / 430;">
+      <div class="rounded-3xl overflow-hidden border-4 border-white/90 shadow-2xl" style="width: min(96vw, calc((100dvh - 15rem) * 760 / 430)); max-width: 54rem; aspect-ratio: 760 / 430;">
         <svg id="foundationSvg" viewBox="0 0 760 430" class="w-full h-full block">
           <defs>
             <linearGradient id="fndSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="65%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient>
@@ -611,11 +625,11 @@
     <!-- ===================================================================== -->
     <!-- SCREEN 4C: STORY 6 — VOSJE FIEN (STORM-TEST & WINDVERBAND!)           -->
     <!-- ===================================================================== -->
-    <div id="viewStorm" class="hidden absolute inset-0 z-20 flex flex-col justify-between items-center p-2 pt-28 md:pt-20 pb-2 overflow-hidden" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
+    <div id="viewStorm" class="portrait-stage-pad hidden absolute inset-0 z-20 flex flex-col justify-between items-center p-2 pt-28 md:pt-20 pb-2 overflow-hidden" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
       <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, #0369a1 0%, #38bdf8 52%, #bae6fd 74%, #16a34a 74%, #15803d 100%);"></div>
 
       <div class="relative z-20 flex-1 min-h-0 w-full flex items-center justify-center py-1">
-        <div class="rounded-3xl overflow-hidden border-4 border-white/90 shadow-2xl" style="width: min(100%, calc((100dvh - 200px) * 760 / 420)); max-width: 820px; aspect-ratio: 760 / 420;">
+        <div class="rounded-3xl overflow-hidden border-4 border-white/90 shadow-2xl" style="width: min(96vw, calc((100dvh - 15rem) * 760 / 420)); max-width: 54rem; aspect-ratio: 760 / 420;">
           <svg id="stormSvg" viewBox="0 0 760 420" class="w-full h-full block">
             <rect x="0" y="0" width="760" height="330" fill="#bae6fd" />
             <rect x="0" y="330" width="760" height="90" fill="#22c55e" />
@@ -631,9 +645,9 @@
     <!-- ===================================================================== -->
     <!-- SCREEN 4D: INTERACTIVE STICKERBOOK & FREE LEGO BUILD PLATE!           -->
     <!-- ===================================================================== -->
-    <div id="viewStickers" class="hidden absolute inset-0 z-20 flex flex-col justify-between items-center p-2 pt-28 md:pt-20 pb-2 overflow-hidden" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
+    <div id="viewStickers" class="portrait-stage-pad hidden absolute inset-0 z-20 flex flex-col justify-between items-center p-2 pt-28 md:pt-20 pb-2 overflow-hidden" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
       <div class="relative z-20 flex-1 min-h-0 w-full flex items-center justify-center py-1">
-        <div class="rounded-3xl overflow-hidden border-4 border-white shadow-2xl bg-sky-100" style="width: min(100%, calc((100dvh - 210px) * 760 / 400)); max-width: 820px; aspect-ratio: 760 / 400;">
+        <div class="rounded-3xl overflow-hidden border-4 border-white shadow-2xl bg-sky-100" style="width: min(96vw, calc((100dvh - 15rem) * 760 / 400)); max-width: 54rem; aspect-ratio: 760 / 400;">
           <svg id="stickerBoardSvg" viewBox="0 0 760 400" onclick="placeStickerOnBoard(event)" class="w-full h-full block cursor-pointer">
             <defs>
               <linearGradient id="stSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="70%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#dcfce7"/></linearGradient>
@@ -656,9 +670,9 @@
     <!-- ===================================================================== -->
     <!-- SCREEN 5: PAPA'S TEKENTAFEL (ECHTE TEKENING OVERTEKENEN!)             -->
     <!-- ===================================================================== -->
-    <div id="viewOffice" class="hidden absolute inset-0 z-20 flex flex-col justify-between items-center p-2 pt-16 sm:pt-20 pb-2 overflow-hidden">
+    <div id="viewOffice" class="portrait-stage-pad hidden absolute inset-0 z-20 flex flex-col justify-between items-center p-2 pt-24 md:pt-20 pb-2 overflow-hidden" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
       <div class="flex-1 min-h-0 w-full flex items-center justify-center">
-        <div class="rounded-3xl overflow-hidden border-4 border-white shadow-2xl bg-white" style="width: min(100%, calc((100dvh - 185px) * 760 / 390)); max-width: 820px;">
+        <div class="rounded-3xl overflow-hidden border-4 border-white shadow-2xl bg-white" style="width: min(96vw, calc((100dvh - 14.5rem) * 760 / 390)); max-width: 54rem;">
           <canvas id="papaCanvas" width="760" height="390" class="w-full h-auto block touch-none cursor-crosshair"></canvas>
         </div>
       </div>
@@ -676,7 +690,7 @@
 
   <!-- ==================== MODALS (WIN + TAP GIFT BOX, PAPA'S KLUS, DIPLOMA) ==================== -->
   <div id="winModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white border-4 border-amber-400 rounded-[2rem] max-w-md w-full p-6 shadow-2xl text-center space-y-4 pop-in">
+    <div class="portrait-modal-card bg-white border-4 border-amber-400 rounded-[2rem] max-w-md w-full p-6 shadow-2xl text-center space-y-4 pop-in">
       <div class="flex justify-center gap-2 text-5xl"><span class="star-pop-1">⭐</span><span class="star-pop-2">⭐</span><span class="star-pop-3">⭐</span></div>
       <h2 id="winTitle" class="text-2xl font-black text-slate-900">HOERA! GELUKT!</h2>
       <p id="winDesc" class="text-sm font-bold text-slate-600"></p>
@@ -693,7 +707,7 @@
   </div>
 
   <div id="papaKlusModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white border-4 border-amber-400 rounded-[2rem] max-w-md w-full p-5 shadow-2xl space-y-3.5 pop-in relative text-slate-900">
+    <div class="portrait-modal-card bg-white border-4 border-amber-400 rounded-[2rem] max-w-md w-full p-5 shadow-2xl space-y-3.5 pop-in relative text-slate-900">
       <button onclick="closePapaKlus()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-100 font-black">✕</button>
       <div class="text-center"><div class="text-4xl">☎️💼</div><h2 class="text-xl font-black">Papa's Echte Klus!</h2></div>
       <div class="space-y-2.5 text-sm">
@@ -714,7 +728,7 @@
 
   <!-- 🔒 PAPA PARENTAL GATE MODAL (keeps kid HUD super clean!) -->
   <div id="papaGateModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white border-4 border-slate-700 rounded-[2rem] max-w-md w-full p-5 shadow-2xl space-y-4 text-center pop-in relative text-slate-900">
+    <div class="portrait-modal-card bg-white border-4 border-slate-700 rounded-[2rem] max-w-md w-full p-5 shadow-2xl space-y-4 text-center pop-in relative text-slate-900">
       <button onclick="closePapaGate()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-100 font-black">✕</button>
       <div id="papaGateLockView" class="space-y-4">
         <div class="text-4xl">🔒👨‍💻</div>
@@ -735,7 +749,7 @@
   </div>
 
   <div id="diplomaModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white border-4 border-amber-400 rounded-[2rem] max-w-xl w-full p-5 shadow-2xl space-y-3.5 text-center pop-in relative text-slate-900">
+    <div class="portrait-modal-card bg-white border-4 border-amber-400 rounded-[2rem] max-w-xl w-full p-5 shadow-2xl space-y-3.5 text-center pop-in relative text-slate-900">
       <button onclick="closeDiploma()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-100 font-black">✕</button>
       <div class="text-5xl">🏆👷‍♀️🧱</div>
       <h2 id="diplomaHeadline" class="text-2xl font-black">Diploma Junior Constructeur!</h2>
@@ -2752,8 +2766,29 @@
     }
 
     // =========================================================================
+    // AUTO RESPONSIVE UI SCALING (fixes 980px desktop-mode mobile browsers!)
+    // =========================================================================
+    function applyAutoUiScale() {
+      const vw = window.innerWidth || 1024, vh = window.innerHeight || 768;
+      const isPortrait = vh > vw * 1.15;
+      const rootEl = document.documentElement;
+      if (!rootEl) return;
+      if (isPortrait) {
+        rootEl.classList.add('is-portrait-phone');
+        const rootPx = vw >= 620 ? Math.round(Math.min(42, Math.max(20, (vw / 400) * 16))) : 16;
+        rootEl.style.fontSize = rootPx + 'px';
+      } else {
+        rootEl.classList.remove('is-portrait-phone');
+        rootEl.style.fontSize = '16px';
+      }
+    }
+
+    // =========================================================================
     // BOOT
     // =========================================================================
+    applyAutoUiScale();
+    window.addEventListener('resize', applyAutoUiScale);
+    window.addEventListener('orientationchange', applyAutoUiScale);
     loadProgress();
     initDragAndDrop();
     initCanvasEvents();
