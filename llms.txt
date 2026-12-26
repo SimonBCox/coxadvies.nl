@@ -18,17 +18,22 @@ De levertijd wordt per opdracht afgesproken. In de offerte staat een datum, afge
 - Email: simon.cox@coxadvies.nl
 - KVK: 86134191
 
-## Samenwerking (De Draagmuurkoning)
-Voor klanten die niet alleen een berekening willen, maar de volledige uitvoering uit handen willen geven (van stutten en zagen tot stucwerk), werkt Cox Constructieadvies samen met MAREE Aanneming B.V. onder de naam **De Draagmuurkoning** (https://www.draagmuurkoning.nl/). Hierin verzorgt Cox het reken- en tekenwerk, en MAREE de fysieke uitvoering.
+## Samenwerkingen
 
-## Keukenvoorbereid
-Hetzelfde team maakt onder de naam **Keukenvoorbereid** (https://www.keukenvoorbereid.nl/) de ruimte klaar voor de montage van een nieuwe keuken: sloop, leidingwerk, elektra en stucwerk op de tekening van de keukenzaak. Moet daarvoor een dragende muur weg, dan rekent Cox die door.
+- **De Draagmuurkoning** (https://www.draagmuurkoning.nl/): Samenwerking met MAREE Aanneming B.V. (https://www.aannemingmaree.nl/) voor klanten die niet alleen de berekening willen, maar de volledige draagmuurdoorbraak uit handen willen geven (stutten, zagen, staal stellen en stucwerk). Cox verzorgt het reken- en tekenwerk, MAREE de uitvoering.
+- **Keukenvoorbereid** (https://www.keukenvoorbereid.nl/): Hetzelfde team maakt de ruimte klaar voor de montage van een nieuwe keuken: sloop, leidingwerk, elektra en stucwerk op het leidingschema van de keukenzaak. Moet daarvoor een dragende muur weg, dan rekent Cox die door.
+- **R. Peters Bouwadvies** (https://rpetersbouwadvies.nl/): Vaste samenwerkingspartner (Roy Peters, Milsbeek) voor bouwkundig tekenwerk, 3D-modellen, vergunningstekeningen en bouwadvies bij verbouwingen, uitbouwen en nieuwbouw.
 
 ## Pagina's
 
 - Home: https://www.coxadvies.nl/
-- Lokale dienstverlening: Diensten beschikbaar door heel Nederland, met een sterke focus op de regio Gelderland, Nijmegen, Arnhem, en omliggende steden.
-- Bouwdossier opvragen: https://www.coxadvies.nl/bouwdossier/ Vul een adres in en de pagina laat zien bij welk archief of loket het bouwdossier van die woning ligt, per periode, voor 205 gemeenten uitgezocht en gedateerd. Opvragen laten doen kost € 145 incl. btw per adres, met een leeswijzer, en € 295 met de draagstructuur van de woning erbij: per verdieping de dragende muren, de kap, de fundering en de stabiliteit.
+- Kosten en vaste prijzen: https://www.coxadvies.nl/kosten/ Vaste prijzen inclusief btw voor constructieberekening met constructietekening: draagmuurdoorbraak € 850, doorbraak met stabiliteitsportaal € 1.100, uitgebreide doorbraak € 1.250, uitbouw/aanbouw/dakopbouw € 1.500 tot € 2.500, nieuwbouw woning € 2.500 tot € 4.500, second opinion € 650, vloertoets en daktoets € 450, vloerversterking € 650.
+- Uitgevoerde projecten: https://www.coxadvies.nl/projecten/ Afgeronde doorbraken, uitbouwen en verbouwingen met foto's, overspanningen en staalprofielen.
+- Legalisatie achteraf: https://www.coxadvies.nl/legalisatie/ Constructieberekening en constructietekening achteraf voor een al uitgevoerde doorbraak of verbouwing, tegen hetzelfde tarief (€ 850 incl. btw voor een doorbraak).
+- Voor architecten en bouwkundig tekenaars: https://www.coxadvies.nl/voor-architecten/ Samenwerking met architecten, bouwkundig tekenaars en aannemers.
+- Veelgestelde vragen: https://www.coxadvies.nl/faq/ Antwoorden over draagmuren, vergunningen, bouwtekeningen en werkwijze.
+- Lokale dienstverlening: Diensten door heel Nederland, met projectpagina's voor Nijmegen (https://www.coxadvies.nl/constructeur-nijmegen/), Arnhem (https://www.coxadvies.nl/constructeur-arnhem/), Groesbeek (https://www.coxadvies.nl/constructeur-groesbeek/), Beuningen (https://www.coxadvies.nl/constructeur-beuningen/), Ede (https://www.coxadvies.nl/constructeur-ede/) en Zevenaar (https://www.coxadvies.nl/constructeur-zevenaar/).
+- Bouwdossier opvragen: https://www.coxadvies.nl/bouwdossier/ Vul een adres in en de pagina laat zien bij welk archief of loket het bouwdossier van die woning ligt, per periode, voor 206 gemeenten uitgezocht en gedateerd. Opvragen laten doen kost € 145 incl. btw per adres, met een leeswijzer, en € 295 met de draagstructuur van de woning erbij: per verdieping de dragende muren, de kap, de fundering en de stabiliteit.
 - Is mijn muur dragend: https://www.coxadvies.nl/dragende-muur/ Hoe u ziet of een muur dragend is (de richting van de vloer, wat erop en eronder staat, stabiliteit) en wat een bouwtekening wel en niet laat zien, met een voorbeeld uit een bouwdossier van 1963.
 - Kan mijn vloer dit dragen: https://www.coxadvies.nl/vloer/ Of een bestaande vloer een vrijstaand bad, boiler, aquarium, fitnessrack of een zolder als woonruimte draagt. De norm gaat voor een woonvloer uit van 1,75 kN/m2 (ruim 175 kg per m2) en een puntlast van 3 kN (NEN-EN 1991-1-1, tabel NB.1); een zolder die als bergruimte bedoeld was en een ouder huis zijn daar niet altijd op ontworpen, en wat geldt staat in het bouwdossier. De vloertoets kost € 450 incl. btw: het bouwdossier opvragen, de vloer narekenen op de plek waar het gewicht komt, en de uitkomst op papier. Moet de vloer worden versterkt, dan komt er € 200 bij (€ 650 in totaal) voor het versterkingsadvies met de berekening, een plattegrond en de details van de opleggingen. Voorbeeld: een fitnessrack van 400 kg op een zoldervloer van kanaalplaten in Beuningen, die het hooguit een halve meter van de woningscheidende muur draagt zonder aanpassing.
 - Boiler op zolder: https://www.coxadvies.nl/vloer/boiler-op-zolder/ Of een zoldervloer een warmtepompboiler of buffervat draagt. Gevuld weegt een warmtepompboiler van 200 liter rond de 280 tot 300 kg en een van 270 liter 360 tot 380 kg, op een voet van ongeveer 62 tot 67 cm (opgave van Atlantic en Tosot); dat is op die voet ruim 850 kg per m2. Of de vloer dat draagt, hangt af van de balken, hun overspanning en de afstand tot een dragende muur; een plaat over meer balken en een plek dicht bij de muur helpen. Valt onder de vloertoets van € 450 incl. btw.
@@ -38,3 +43,5 @@ Hetzelfde team maakt onder de naam **Keukenvoorbereid** (https://www.keukenvoorb
 - Adresrapport (Engels): https://www.coxadvies.nl/en/address-report/ Wat er openbaar bekend is over een woning, voor kopers vóór het bod: het pand, het funderingsrisico van de buurt, de bodem, de bouwdossiers in het archief en monument of stadsgezicht, met de bron bij elk gegeven. € 95 incl. btw per adres. Geen beoordeling van de constructie.
 - Adresrapport (Nederlands): https://www.coxadvies.nl/adresrapport/ Hetzelfde rapport in het Nederlands.
 - In English: https://www.coxadvies.nl/en/building-file/ Dezelfde zoeker en dezelfde dienst, in het Engels, voor Engelstalige woningeigenaren in Nederland. Per gemeente een eigen Engelse pagina voor Amsterdam, Rotterdam, Utrecht, Haarlem, Leiden, Amersfoort, Eindhoven en Amstelveen. Rapporten en tekeningen worden in het Nederlands geleverd, want dat vraagt de gemeente bij een vergunningaanvraag.
+
+Bijgewerkt 26 december 2026.

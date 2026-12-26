@@ -353,64 +353,115 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": ["LocalBusiness", "ProfessionalService"],
-  "name": "Cox Constructieadvies",
-  "url": "https://www.coxadvies.nl/",
-  "logo": "https://www.coxadvies.nl/img/logo.png",
-  "image": "https://www.coxadvies.nl/img/simon.jpg",
-  "telephone": "+31615902335",
-  "email": "simon.cox@coxadvies.nl",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Rijksweg 44",
-    "postalCode": "6581 EN",
-    "addressLocality": "Malden",
-    "addressRegion": "Gelderland",
-    "addressCountry": "NL"
-  },
-  "areaServed": [
-    {"@type": "Country", "name": "NL"},
-    {"@type": "City", "name": "Nijmegen"},
-    {"@type": "City", "name": "Arnhem"},
-    {"@type": "City", "name": "Groesbeek"},
-    {"@type": "City", "name": "Beuningen"},
-    {"@type": "City", "name": "Ede"},
-    {"@type": "City", "name": "Zevenaar"},
-    {"@type": "City", "name": "Huissen"},
-    {"@type": "City", "name": "Bemmel"},
-    {"@type": "City", "name": "Milsbeek"},
-    {"@type": "City", "name": "Lent"},
-    {"@type": "City", "name": "Malden"},
-    {"@type": "City", "name": "Renkum"}
-  ],
-  "geo": {"@type": "GeoCoordinates", "latitude": 51.7924489, "longitude": 5.8492236},
-  "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJx7kJujVppIURS6HJN8BDa8k",
-  "sameAs": ["https://www.google.com/maps/place/?q=place_id:ChIJx7kJujVppIURS6HJN8BDa8k", "https://www.linkedin.com/in/simonbcox/", "https://www.werkspot.nl/profiel/cox-constructieadvies"],
-  "openingHoursSpecification": [
-    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00"},
-    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "13:00"},
-    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "00:00", "closes": "00:00"}
-  ],
-  "founder": {
-    "@type": "Person",
-    "name": "Simon Cox",
-    "alumniOf": {"@type": "CollegeOrUniversity", "name": "Technische Universiteit Eindhoven"},
-    "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "Master", "educationalLevel": "WO", "name": "Master Constructief Ontwerpen"},
-    "hasOccupation": {"@type": "Occupation", "name": "Constructeur", "occupationLocation": {"@type": "Country", "name": "NL"}}
-  },
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Constructieve diensten",
-    "itemListElement": [
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Constructieberekening draagmuurdoorbraak"}, "price": "850.00", "priceCurrency": "EUR", "valueAddedTaxIncluded": true, "url": "https://www.coxadvies.nl/kosten/"},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Constructieberekening uitbouw"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Constructieberekening opbouw"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Legalisatie van een uitgevoerde doorbraak of verbouwing"}, "price": "850.00", "priceCurrency": "EUR", "valueAddedTaxIncluded": true, "url": "https://www.coxadvies.nl/legalisatie/"}
-    ]
-  },
-  "description": "Constructieberekeningen en constructietekeningen voor draagmuurdoorbraken, uitbouwen en opbouwen. Vaste prijs vooraf, opleverdatum in overleg. Heel Nederland.",
-  "priceRange": "€€",
-  "knowsAbout": ["Eurocode", "NEN-normen", "Bouwbesluit 2012", "Omgevingsvergunning", "Wet kwaliteitsborging", "Staalbouw", "Funderingstechnieken"]
+  "@graph": [
+    {
+      "@type": ["LocalBusiness", "ProfessionalService"],
+      "@id": "https://www.coxadvies.nl/#bedrijf",
+      "name": "Cox Constructieadvies",
+      "url": "https://www.coxadvies.nl/",
+      "logo": "https://www.coxadvies.nl/img/logo.png",
+      "image": "https://www.coxadvies.nl/img/simon.jpg",
+      "telephone": "+31615902335",
+      "email": "simon.cox@coxadvies.nl",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rijksweg 44",
+        "postalCode": "6581 EN",
+        "addressLocality": "Malden",
+        "addressRegion": "Gelderland",
+        "addressCountry": "NL"
+      },
+      "areaServed": [
+        {"@type": "Country", "name": "NL"},
+        {"@type": "City", "name": "Nijmegen"},
+        {"@type": "City", "name": "Arnhem"},
+        {"@type": "City", "name": "Groesbeek"},
+        {"@type": "City", "name": "Beuningen"},
+        {"@type": "City", "name": "Ede"},
+        {"@type": "City", "name": "Zevenaar"},
+        {"@type": "City", "name": "Huissen"},
+        {"@type": "City", "name": "Bemmel"},
+        {"@type": "City", "name": "Milsbeek"},
+        {"@type": "City", "name": "Lent"},
+        {"@type": "City", "name": "Malden"},
+        {"@type": "City", "name": "Renkum"}
+      ],
+      "geo": {"@type": "GeoCoordinates", "latitude": 51.7924489, "longitude": 5.8492236},
+      "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJx7kJujVppIURS6HJN8BDa8k",
+      "sameAs": [
+        "https://www.google.com/maps/place/?q=place_id:ChIJx7kJujVppIURS6HJN8BDa8k",
+        "https://www.linkedin.com/in/simonbcox/",
+        "https://www.werkspot.nl/profiel/cox-constructieadvies"
+      ],
+      "openingHoursSpecification": [
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "13:00"}
+      ],
+      "founder": {
+        "@type": "Person",
+        "@id": "https://www.coxadvies.nl/#simon-cox",
+        "name": "Simon Cox",
+        "honorificPrefix": "ir.",
+        "sameAs": ["https://www.linkedin.com/in/simonbcox/"],
+        "alumniOf": {"@type": "CollegeOrUniversity", "name": "Technische Universiteit Eindhoven"},
+        "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "Master", "educationalLevel": "WO", "name": "Master Constructief Ontwerpen"},
+        "hasOccupation": {"@type": "Occupation", "name": "Constructeur", "occupationLocation": {"@type": "Country", "name": "NL"}},
+        "knows": [
+          {"@type": "Person", "name": "Jordy Maree", "jobTitle": "Aannemer", "worksFor": {"@type": "Organization", "name": "MAREE Aanneming", "url": "https://www.aannemingmaree.nl/"}},
+          {"@type": "Person", "name": "Roy Peters", "jobTitle": "Bouwkundig adviseur en tekenaar", "worksFor": {"@type": "Organization", "name": "R. Peters Bouwadvies", "url": "https://rpetersbouwadvies.nl/"}}
+        ]
+      },
+      "brand": [
+        {"@type": "Brand", "name": "De Draagmuurkoning", "url": "https://www.draagmuurkoning.nl/"},
+        {"@type": "Brand", "name": "Keukenvoorbereid", "url": "https://www.keukenvoorbereid.nl/"}
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Constructieve diensten",
+        "itemListElement": [
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Constructieberekening draagmuurdoorbraak"}, "price": "850.00", "priceCurrency": "EUR", "valueAddedTaxIncluded": true, "url": "https://www.coxadvies.nl/kosten/"},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Doorbraak met stabiliteitsportaal"}, "price": "1100.00", "priceCurrency": "EUR", "valueAddedTaxIncluded": true, "url": "https://www.coxadvies.nl/kosten/"},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Doorbraak, uitgebreid"}, "price": "1250.00", "priceCurrency": "EUR", "valueAddedTaxIncluded": true, "url": "https://www.coxadvies.nl/kosten/"},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Constructieberekening uitbouw, aanbouw of dakopbouw"}, "url": "https://www.coxadvies.nl/kosten/"},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Legalisatie van een uitgevoerde doorbraak of verbouwing"}, "price": "850.00", "priceCurrency": "EUR", "valueAddedTaxIncluded": true, "url": "https://www.coxadvies.nl/legalisatie/"},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Vloertoets met bouwdossier"}, "price": "450.00", "priceCurrency": "EUR", "valueAddedTaxIncluded": true, "url": "https://www.coxadvies.nl/vloer/"},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Vloerversterking met berekening en details"}, "price": "650.00", "priceCurrency": "EUR", "valueAddedTaxIncluded": true, "url": "https://www.coxadvies.nl/vloer/"},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Daktoets plat dak met bouwdossier"}, "price": "450.00", "priceCurrency": "EUR", "valueAddedTaxIncluded": true, "url": "https://www.coxadvies.nl/dak/"},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Second opinion constructie"}, "price": "650.00", "priceCurrency": "EUR", "valueAddedTaxIncluded": true, "url": "https://www.coxadvies.nl/kosten/"},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Bouwdossier opvragen met leeswijzer"}, "price": "145.00", "priceCurrency": "EUR", "valueAddedTaxIncluded": true, "url": "https://www.coxadvies.nl/bouwdossier/"},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Bouwdossier met draagstructuur"}, "price": "295.00", "priceCurrency": "EUR", "valueAddedTaxIncluded": true, "url": "https://www.coxadvies.nl/bouwdossier/"},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Adresrapport woning"}, "price": "95.00", "priceCurrency": "EUR", "valueAddedTaxIncluded": true, "url": "https://www.coxadvies.nl/adresrapport/"}
+        ]
+      },
+      "description": "Constructieberekeningen en constructietekeningen voor draagmuurdoorbraken, uitbouwen en opbouwen. Vaste prijs vooraf, opleverdatum in overleg. Heel Nederland.",
+      "priceRange": "€€",
+      "knowsAbout": ["Eurocode", "NEN-normen", "Besluit bouwwerken leefomgeving (Bbl)", "Omgevingswet", "Omgevingsvergunning", "Wet kwaliteitsborging", "Staalbouw", "Funderingstechnieken", "Vloerbelasting", "Dakbelasting", "Bouwdossier"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.coxadvies.nl/#website",
+      "name": "Cox Constructieadvies",
+      "url": "https://www.coxadvies.nl/",
+      "inLanguage": "nl-NL",
+      "publisher": {"@id": "https://www.coxadvies.nl/#bedrijf"}
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.coxadvies.nl/#pagina",
+      "url": "https://www.coxadvies.nl/",
+      "name": "Constructeur voor draagmuur & uitbouw | Cox Constructieadvies",
+      "inLanguage": "nl-NL",
+      "dateModified": "2026-12-26",
+      "isPartOf": {"@id": "https://www.coxadvies.nl/#website"},
+      "about": {"@id": "https://www.coxadvies.nl/#bedrijf"},
+      "mentions": [
+        {"@type": "Organization", "@id": "https://www.draagmuurkoning.nl/#bedrijf", "name": "De Draagmuurkoning", "url": "https://www.draagmuurkoning.nl/"},
+        {"@type": "Organization", "@id": "https://www.keukenvoorbereid.nl/#bedrijf", "name": "Keukenvoorbereid", "url": "https://www.keukenvoorbereid.nl/"},
+        {"@type": "Organization", "name": "MAREE Aanneming", "url": "https://www.aannemingmaree.nl/"},
+        {"@type": "Organization", "name": "R. Peters Bouwadvies", "url": "https://rpetersbouwadvies.nl/"}
+      ]
+    }
+  ]
 }
 </script>
 </head>
@@ -622,7 +673,8 @@
           <button class="lb-knop lb-volgende" aria-label="Volgende foto">&#8594;</button></div>
       </dialog>
 
-      <p class="reveal" style="margin-top:26px"><a class="card-link" href="/projecten/">Bekijk uitgevoerde projecten stap voor stap &rarr;</a></p>
+      <p class="reveal" style="margin-top:26px;color:var(--muted);max-width:62ch">Veel van mijn opdrachten liggen rond Malden, onder meer in <a href="/constructeur-nijmegen/">Nijmegen</a>, <a href="/constructeur-arnhem/">Arnhem</a>, <a href="/constructeur-groesbeek/">Groesbeek</a>, <a href="/constructeur-beuningen/">Beuningen</a>, <a href="/constructeur-ede/">Ede</a> en <a href="/constructeur-zevenaar/">Zevenaar</a>.</p>
+      <p class="reveal" style="margin-top:12px"><a class="card-link" href="/projecten/">Bekijk uitgevoerde projecten stap voor stap &rarr;</a></p>
     </div>
   </section>
 
