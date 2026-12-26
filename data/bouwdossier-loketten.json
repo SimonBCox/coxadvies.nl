@@ -1,7 +1,7 @@
 {
  "bron": "documentatie/kennis/bestaande_bouw/gebouwendossiers.md",
  "let_op": "Gegenereerd door tools/website/genereer_loketten.py. Niet met de hand wijzigen.",
- "aantal": 206,
+ "aantal": 207,
  "gemeenten": [
   {
    "gemeente": "'s-Hertogenbosch",
@@ -655,7 +655,7 @@
     "Uddel",
     "Wenum-Wiesel"
    ],
-   "gecheckt": "2026-09-06",
+   "gecheckt": "2026-12-26",
    "route": "wij-mail",
    "wij": true,
    "voorbehoud": "",
@@ -711,7 +711,7 @@
      "loket": "",
      "route": "wij-mail",
      "wij": true,
-     "html": "<p>Bron: <a href=\"https://www.coda-apeldoorn.nl/nl/archief/bouwvergunningen\" target=\"_blank\" rel=\"noopener\">https://www.coda-apeldoorn.nl/nl/archief/bouwvergunningen</a>, tel. 055 526 85 68 (dinsdag t/m donderdag).</p>",
+     "html": "<p>Bron: <a href=\"https://www.coda-apeldoorn.nl/pagina/9/Bouwvergunningen\" target=\"_blank\" rel=\"noopener\">https://www.coda-apeldoorn.nl/pagina/9/Bouwvergunningen</a>, tel. 055 526 85 68 (dinsdag t/m donderdag).</p>",
      "en_html": ""
     }
    ]
@@ -1232,7 +1232,7 @@
     "Well",
     "Wellerlooi"
    ],
-   "gecheckt": "2026-09-06",
+   "gecheckt": "2026-12-11",
    "route": "wij-mail",
    "wij": true,
    "voorbehoud": "",
@@ -3152,9 +3152,9 @@
     "Hooge Zwaluwe",
     "Drimmelen"
    ],
-   "gecheckt": "2026-09-06",
-   "route": "onbekend",
-   "wij": false,
+   "gecheckt": "2026-12-26",
+   "route": "wij-mail",
+   "wij": true,
    "voorbehoud": "",
    "intro_html": "",
    "en_html": "",
@@ -3167,9 +3167,9 @@
      "tot": null,
      "geldt_voor": "",
      "loket": "gemeente Drimmelen",
-     "route": "onbekend",
-     "wij": false,
-     "html": "<p><strong>gemeente Drimmelen</strong>, gemeentehuis in Made. Het Regionaal Archief Tilburg noemt Drimmelen wel als deelnemer, maar meldt dat de stukken vanaf 1934 bij de gemeente liggen.</p>",
+     "route": "wij-mail",
+     "wij": true,
+     "html": "<p><strong>gemeente Drimmelen</strong>, gemeentehuis in Made. Het Regionaal Archief Tilburg noemt Drimmelen wel als deelnemer, maar meldt dat de stukken vanaf 1934 bij de gemeente liggen. U vraagt het bouwdossier per mail aan bij <strong><a href=\"mailto:gemeente@drimmelen.nl\">gemeente@drimmelen.nl</a></strong>; de gemeente zoekt de stukken op in het digitale archief en stuurt ze digitaal toe.</p>",
      "en_html": ""
     },
     {
@@ -3180,9 +3180,9 @@
      "tot": null,
      "geldt_voor": "",
      "loket": "",
-     "route": "onbekend",
-     "wij": false,
-     "html": "<p>Bron: <a href=\"https://www.regionaalarchieftilburg.nl/omgevingsvergunningen/\" target=\"_blank\" rel=\"noopener\">https://www.regionaalarchieftilburg.nl/omgevingsvergunningen/</a>.</p>",
+     "route": "wij-mail",
+     "wij": true,
+     "html": "<p>Bron: <a href=\"https://www.regionaalarchieftilburg.nl/omgevingsvergunningen/\" target=\"_blank\" rel=\"noopener\">https://www.regionaalarchieftilburg.nl/omgevingsvergunningen/</a> en drimmelen.nl.</p>",
      "en_html": ""
     }
    ]
@@ -3404,7 +3404,7 @@
     "Ederveen",
     "Deelen"
    ],
-   "gecheckt": "2026-08-27",
+   "gecheckt": "2026-12-12",
    "route": "wij-zelfzoeken",
    "wij": true,
    "voorbehoud": "",
@@ -3999,7 +3999,7 @@
      "loket": "gemeente Geertruidenberg",
      "route": "wij-mail",
      "wij": true,
-     "html": "<p><strong>gemeente Geertruidenberg</strong>, per mail bij <strong><a href=\"mailto:info@geertruidenberg.nl\">info@geertruidenberg.nl</a></strong>. Wat het kost staat niet op de site. Zie <a href=\"https://www.geertruidenberg.nl/bouwtekeningen-en-vastgoedinformatie\" target=\"_blank\" rel=\"noopener\">https://www.geertruidenberg.nl/bouwtekeningen-en-vastgoedinformatie</a>.</p>",
+     "html": "<p><strong>gemeente Geertruidenberg</strong>, per mail bij <strong><a href=\"mailto:info@geertruidenberg.nl\">info@geertruidenberg.nl</a></strong>. Wat het kost staat niet op de site. Zie <a href=\"https://www.geertruidenberg.nl/alle-onderwerpen/bouwen-verbouwen-en-wonen/bouwtekeningen-en-vastgoedinformatie/\" target=\"_blank\" rel=\"noopener\">https://www.geertruidenberg.nl/alle-onderwerpen/bouwen-verbouwen-en-wonen/bouwtekeningen-en-vastgoedinformatie/</a>.</p>",
      "en_html": ""
     },
     {
@@ -4130,24 +4130,37 @@
     "Ven-Zelderheide",
     "Heijen"
    ],
-   "gecheckt": "2026-07-04",
+   "gecheckt": "2026-12-09",
    "route": "wij-mail",
    "wij": true,
    "voorbehoud": "",
-   "intro_html": "",
+   "intro_html": "<p>Periodegrens ligt op <strong>2000</strong>. Uitleg: <a href=\"https://www.gennep.nl/archiefstukken-bouwzaken\" target=\"_blank\" rel=\"noopener\">https://www.gennep.nl/archiefstukken-bouwzaken</a> (de oude pagina bouwtekeningen-opvragen geeft \"Geen toegang\").</p>",
    "en_html": "",
    "perioden": [
     {
      "bedrag": null,
-     "kop": "",
-     "kop_en": "",
+     "kop": "Tot en met 1999",
+     "kop_en": "Up to 1999",
      "van": null,
+     "tot": 1999,
+     "geldt_voor": "",
+     "loket": "",
+     "route": "wij-mail",
+     "wij": true,
+     "html": "<p>in het gemeentearchief. De inventaris staat in het Erfgoedportaal, <a href=\"https://erfgoedmaasenniers.gennep.nl/\" target=\"_blank\" rel=\"noopener\">https://erfgoedmaasenniers.gennep.nl/</a> (collectie Bouwdossier), met dossiers tot en met december 1992 online. Zoeken kan op straat en plaats, niet op de naam van de aanvrager. Zelf zoeken en inzien is gratis.</p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "Vanaf 2000",
+     "kop_en": "From 2000",
+     "van": 2000,
      "tot": null,
      "geldt_voor": "",
      "loket": "",
      "route": "wij-mail",
      "wij": true,
-     "html": "<p>Alleen de <strong>inventaris</strong> is gedigitaliseerd, via Erfgoed Maas en Niers. De dossiers zelf inziet u op afspraak op het gemeentekantoor, of u vraagt ze per mail aan bij <strong><a href=\"mailto:archief@gennep.nl\">archief@gennep.nl</a></strong>. Zie <a href=\"https://www.gennep.nl/bouwtekeningen-opvragen\" target=\"_blank\" rel=\"noopener\">https://www.gennep.nl/bouwtekeningen-opvragen</a>.</p>",
+     "html": "<p>nog niet in het gemeentearchief, aanvragen bij de gemeente, met kosten.</p>",
      "en_html": ""
     },
     {
@@ -4160,7 +4173,46 @@
      "loket": "",
      "route": "wij-mail",
      "wij": true,
-     "html": "<p>Kosteloos als u zelf de inventaris doorzoekt en een medewerker de stukken klaarlegt.</p>",
+     "html": "<p>Aanvragen gaat via het e-formulier <strong>Aanvraag archiefstukken</strong>, <a href=\"https://eloket.gennep.nl/f/2198\" target=\"_blank\" rel=\"noopener\">https://eloket.gennep.nl/f/2198</a>, met DigiD, eHerkenning of eigen contactgegevens; één aanvraag per adres. Mail en telefoon kunnen ook: <strong><a href=\"mailto:archief@gennep.nl\">archief@gennep.nl</a></strong>, (0485) 49 41 41.</p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "",
+     "kop_en": "",
+     "van": null,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "",
+     "route": "wij-mail",
+     "wij": true,
+     "html": "<p>Kosten vanaf 2026: een medewerker zoekt een vergunning of tekening op voor € 20,85 per stuk, ander onderzoek € 22,35 per kwartier, een kopie van een tekening € 9,20 (A4) tot € 18,40 (A0). Veel stukken komen digitaal.</p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "",
+     "kop_en": "",
+     "van": null,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "",
+     "route": "wij-mail",
+     "wij": true,
+     "html": "<p>Inzien op afspraak, Ellen Hoffmannplein 1, ma t/m do 9.00 tot 16.00, vr tot 12.00.</p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "",
+     "kop_en": "",
+     "van": null,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "",
+     "route": "wij-mail",
+     "wij": true,
+     "html": "<p>Het Gemeenteblad heeft de Gennepse vergunningen sinds 2014; daarvoor stonden ze in de huis-aan-huiskrant. Milieustukken lopen sinds 1 april 2026 via de ODNML (Omgevingsdienst Noord- en Midden-Limburg), niet de ODRN.</p>",
      "en_html": ""
     },
     {
@@ -4563,9 +4615,22 @@
      "tot": null,
      "geldt_voor": "",
      "loket": "gemeente Halderberge",
-     "route": "onbekend",
-     "wij": false,
-     "html": "<p><strong>gemeente Halderberge</strong>, via het aanvraagformulier op <a href=\"https://www.halderberge.nl/aanvragen-bouwtekening\" target=\"_blank\" rel=\"noopener\">https://www.halderberge.nl/aanvragen-bouwtekening</a>.</p>",
+     "route": "wij-mail",
+     "wij": true,
+     "html": "<p><strong>gemeente Halderberge</strong>, per mail aan <a href=\"mailto:gemeente@halderberge.nl\">gemeente@halderberge.nl</a> (telefoon 0165 390 500), volgens <a href=\"https://www.halderberge.nl/aanvragen-bouwtekening\" target=\"_blank\" rel=\"noopener\">https://www.halderberge.nl/aanvragen-bouwtekening</a>.</p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "",
+     "kop_en": "",
+     "van": null,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "",
+     "route": "wij-zelfzoeken",
+     "wij": true,
+     "html": "<p>Let op bij een zoekopdracht op het huisnummer: het e-loket zoekt het nummer ook bij andere straten, zodat Bovenstraat 48 ook Bovenstraat-Erf 48 geeft (2026DB72, Hoeven). Controleer het adres in de BAG voordat u een dossier aanvraagt.</p>",
      "en_html": ""
     },
     {
@@ -6095,7 +6160,7 @@
      "loket": "",
      "route": "wij-zelfzoeken",
      "wij": true,
-     "html": "<p>Bronnen: <a href=\"https://www.gemeentelandvancuijk.nl/bouwtekeningen-uit-het-archief\" target=\"_blank\" rel=\"noopener\">https://www.gemeentelandvancuijk.nl/bouwtekeningen-uit-het-archief</a> en <a href=\"https://www.bhic.nl/onderzoeken/bouwvergunningen\" target=\"_blank\" rel=\"noopener\">https://www.bhic.nl/onderzoeken/bouwvergunningen</a>.</p>",
+     "html": "<p>Bronnen: <a href=\"https://www.gemeentelandvancuijk.nl/verzoek-om-informatie-uit-het-archief\" target=\"_blank\" rel=\"noopener\">https://www.gemeentelandvancuijk.nl/verzoek-om-informatie-uit-het-archief</a> en <a href=\"https://www.bhic.nl/onderzoeken/bouwvergunningen\" target=\"_blank\" rel=\"noopener\">https://www.bhic.nl/onderzoeken/bouwvergunningen</a>.</p>",
      "en_html": ""
     }
    ]
@@ -6412,7 +6477,7 @@
      "loket": "gemeente Leusden",
      "route": "duur",
      "wij": false,
-     "html": "<p><strong>gemeente Leusden</strong>, via het aanvraagformulier op <a href=\"https://www.leusden.nl/bouwen-en-wonen/aanvragen-bouwdossier\" target=\"_blank\" rel=\"noopener\">https://www.leusden.nl/bouwen-en-wonen/aanvragen-bouwdossier</a>. Opvragen kost <strong>€ 18,50 per kwartier</strong>, en digitaal toesturen <strong>€ 23,85</strong> (€ 18,50 opvragen plus € 5,35 digitaliseren). Een kopie kost extra, naar formaat.</p>",
+     "html": "<p><strong>gemeente Leusden</strong>, via het aanvraagformulier op <a href=\"https://www.leusden.nl/bouwen-en-verbouwen/aanvragen-bouwdossier\" target=\"_blank\" rel=\"noopener\">https://www.leusden.nl/bouwen-en-verbouwen/aanvragen-bouwdossier</a>. Opvragen kost <strong>€ 18,50 per kwartier</strong>, en digitaal toesturen <strong>€ 23,85</strong> (€ 18,50 opvragen plus € 5,35 digitaliseren). Een kopie kost extra, naar formaat.</p>",
      "en_html": ""
     },
     {
@@ -6425,7 +6490,7 @@
      "loket": "",
      "route": "duur",
      "wij": false,
-     "html": "<p>Bron: <a href=\"https://www.leusden.nl/bouwen-en-wonen/aanvragen-bouwdossier\" target=\"_blank\" rel=\"noopener\">https://www.leusden.nl/bouwen-en-wonen/aanvragen-bouwdossier</a>.</p>",
+     "html": "<p>Bron: <a href=\"https://www.leusden.nl/bouwen-en-verbouwen/aanvragen-bouwdossier\" target=\"_blank\" rel=\"noopener\">https://www.leusden.nl/bouwen-en-verbouwen/aanvragen-bouwdossier</a>.</p>",
      "en_html": ""
     }
    ]
@@ -6547,7 +6612,7 @@
      "loket": "",
      "route": "wij-zelfzoeken",
      "wij": true,
-     "html": "<p>Bron: <a href=\"https://www.lochem.nl/wonen-bouw-en-verbouw/stukken-inzien/inzien-bouwarchief-en-milieuarchief\" target=\"_blank\" rel=\"noopener\">https://www.lochem.nl/wonen-bouw-en-verbouw/stukken-inzien/inzien-bouwarchief-en-milieuarchief</a>.</p>",
+     "html": "<p>Bron: <a href=\"https://www.lochem.nl/vergunningen-meldingen-en-ontheffingen/inzien-bouwarchief-en-milieuarchief\" target=\"_blank\" rel=\"noopener\">https://www.lochem.nl/vergunningen-meldingen-en-ontheffingen/inzien-bouwarchief-en-milieuarchief</a>.</p>",
      "en_html": ""
     }
    ]
@@ -6741,7 +6806,7 @@
     "Zeeland",
     "Reek"
    ],
-   "gecheckt": "2026-09-06",
+   "gecheckt": "2026-12-14",
    "route": "wij-zelfzoeken",
    "wij": true,
    "voorbehoud": "",
@@ -6750,15 +6815,15 @@
    "perioden": [
     {
      "bedrag": null,
-     "kop": "vanaf 1901, de archiefjaren",
-     "kop_en": "From 1901, the archived years",
-     "van": 1901,
+     "kop": "",
+     "kop_en": "",
+     "van": null,
      "tot": null,
      "geldt_voor": "",
-     "loket": "Brabants Historisch Informatie Centrum",
+     "loket": "",
      "route": "wij-zelfzoeken",
      "wij": true,
-     "html": "<p><strong>Brabants Historisch Informatie Centrum</strong> (BHIC), vestigingen Den Bosch en Uden. Zoeken op plaats, straat en huisnummer; scanning on request is kosteloos. <a href=\"https://www.bhic.nl/onderzoeken/hulp-bij-onderzoek/bouwtekeningen-maashorst\" target=\"_blank\" rel=\"noopener\">https://www.bhic.nl/onderzoeken/hulp-bij-onderzoek/bouwtekeningen-maashorst</a>.</p>",
+     "html": "<p><strong>de archiefjaren</strong>: <strong>Brabants Historisch Informatie Centrum</strong> (BHIC), vestigingen Den Bosch en Uden. Volgens de BHIC-pagina: Uden 1903 tot 1937 en 1938 tot 2000, Landerd 1994 tot 2010, Schaijk 1908 tot 1993, Zeeland 1908 tot 1993, Reek 1923 tot 1941. Het zoeken gaat voor Uden in het <strong>digitaal depot</strong>, <code>digitaaldepot.bhic.nl</code> (reeks \"Bouwvergunningen gemeente Uden\"). Zoek op straat en huisnummer zonder aanhalingstekens. Per dossier en per stuk staat een knop \"Dossier aanvragen\" of \"Document aanvragen\": gratis, de downloadlink komt per e-mail. Het digitaal depot bevat voor Uden ook stukken van na 2000.</p><p><a href=\"https://www.bhic.nl/onderzoeken/hulp-bij-onderzoek/bouwtekeningen-maashorst\" target=\"_blank\" rel=\"noopener\">https://www.bhic.nl/onderzoeken/hulp-bij-onderzoek/bouwtekeningen-maashorst</a>.</p>",
      "en_html": ""
     },
     {
@@ -6771,7 +6836,7 @@
      "loket": "",
      "route": "digid",
      "wij": false,
-     "html": "<p><strong>de recentere vergunningen</strong>: <strong>gemeente Maashorst</strong>, via een digitaal formulier met DigiD of eHerkenning. Dat kunnen wij dus niet namens de eigenaar doen. <a href=\"https://www.gemeentemaashorst.nl/inwoners/bouwen-en-wonen/bouwtekeningen-opvragen/\" target=\"_blank\" rel=\"noopener\">https://www.gemeentemaashorst.nl/inwoners/bouwen-en-wonen/bouwtekeningen-opvragen/</a>.</p>",
+     "html": "<p><strong>de recentere vergunningen</strong>: <strong>gemeente Maashorst</strong>, via een digitaal formulier met DigiD of eHerkenning. Dat kunnen wij dus niet namens de eigenaar doen. De BHIC-pagina noemt voor de gemeente Uden 1991 tot 2021, Landerd 2011 tot 2021 en Maashorst vanaf 2022; de gemeentepagina zelf noemt Uden vanaf 2001. Alleen gebouwen met een verleende vergunning staan in het archief. Telefoon 0413 281911, <code><a href=\"mailto:info@gemeentemaashorst.nl\">info@gemeentemaashorst.nl</a></code>. <a href=\"https://www.gemeentemaashorst.nl/inwoners/bouwen-en-wonen/bouwtekeningen-opvragen/\" target=\"_blank\" rel=\"noopener\">https://www.gemeentemaashorst.nl/inwoners/bouwen-en-wonen/bouwtekeningen-opvragen/</a>.</p>",
      "en_html": ""
     },
     {
@@ -7204,7 +7269,7 @@
     "Molenhoek",
     "Plasmolen"
    ],
-   "gecheckt": "2026-09-06",
+   "gecheckt": "2026-11-29",
    "route": "wij-mail",
    "wij": true,
    "voorbehoud": "",
@@ -7213,10 +7278,10 @@
    "perioden": [
     {
      "bedrag": null,
-     "kop": "1937 t/m 2005",
-     "kop_en": "1937 to 2005",
+     "kop": "1937 t/m 2010",
+     "kop_en": "1937 to 2010",
      "van": 1937,
-     "tot": 2005,
+     "tot": 2010,
      "geldt_voor": "",
      "loket": "Regionaal Archief Nijmegen",
      "route": "wij-zelfzoeken",
@@ -7226,9 +7291,9 @@
     },
     {
      "bedrag": null,
-     "kop": "vanaf 2006",
-     "kop_en": "From 2006",
-     "van": 2006,
+     "kop": "vanaf 2011",
+     "kop_en": "From 2011",
+     "van": 2011,
      "tot": null,
      "geldt_voor": "",
      "loket": "gemeente Mook en Middelaar",
@@ -7521,7 +7586,7 @@
      "loket": "gemeente Nijmegen",
      "route": "wij-formulier",
      "wij": true,
-     "html": "<p><strong>gemeente Nijmegen</strong> zelf, tel. 14 024, contactformulier <a href=\"https://formulier.nijmegen.nl/contactformulier/startpagina/\" target=\"_blank\" rel=\"noopener\">https://formulier.nijmegen.nl/contactformulier/startpagina/</a>. Zie <a href=\"https://www.nijmegen.nl/diensten/bouwen/opvragen-bouw-of-sloopplan/\" target=\"_blank\" rel=\"noopener\">https://www.nijmegen.nl/diensten/bouwen/opvragen-bouw-of-sloopplan/</a>.</p>",
+     "html": "<p><strong>gemeente Nijmegen</strong> zelf, tel. 14 024, contactformulier <a href=\"https://formulier.nijmegen.nl/contactformulier/startpagina/\" target=\"_blank\" rel=\"noopener\">https://formulier.nijmegen.nl/contactformulier/startpagina/</a>. Zie <a href=\"https://www.nijmegen.nl/verbouwen/opvragen-bouw-of-sloopplan/\" target=\"_blank\" rel=\"noopener\">https://www.nijmegen.nl/verbouwen/opvragen-bouw-of-sloopplan/</a>.</p>",
      "en_html": "<p>From 1 January 2024 the municipality of Nijmegen itself handles it, by phone on 14 024 or through its contact form.</p>"
     }
    ]
@@ -8833,7 +8898,7 @@
      "loket": "",
      "route": "wij-zelfzoeken",
      "wij": true,
-     "html": "<p>Bron: <a href=\"https://www.rheden.nl/Inwoners/Bouwen_verbouwen/Bouwtekening_inzien\" target=\"_blank\" rel=\"noopener\">https://www.rheden.nl/Inwoners/Bouwen_verbouwen/Bouwtekening_inzien</a>.</p>",
+     "html": "<p>Bron: <a href=\"https://www.rheden.nl/product/lopende-aanvragen-en-recent-verleende-vergunningen/\" target=\"_blank\" rel=\"noopener\">https://www.rheden.nl/product/lopende-aanvragen-en-recent-verleende-vergunningen/</a>.</p>",
      "en_html": ""
     }
    ]
@@ -9254,7 +9319,7 @@
    "kernen": [
     "Scherpenzeel"
    ],
-   "gecheckt": "2026-09-06",
+   "gecheckt": "2026-12-08",
    "route": "duur",
    "wij": false,
    "voorbehoud": "",
@@ -9284,7 +9349,59 @@
      "loket": "",
      "route": "duur",
      "wij": false,
-     "html": "<p>Bron: <a href=\"https://www.scherpenzeel.nl/bouwplannen-en-bouwtekeningen-bekijken\" target=\"_blank\" rel=\"noopener\">https://www.scherpenzeel.nl/bouwplannen-en-bouwtekeningen-bekijken</a>.</p>",
+     "html": "<p><strong>Cultuurhistorisch gemeentearchief</strong>: beheerd door de gemeente Ede (dienstverleningsovereenkomst van 2004), studiezaal Bergstraat 4 in Ede, di en do 9.00 tot 12.00, wo en vr 13.00 tot 16.00.</p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "Sinds ± 2010 in het Gemeenteblad",
+     "kop_en": "Since ± 2010 in het Gemeenteblad",
+     "van": 2010,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "",
+     "route": "duur",
+     "wij": false,
+     "html": "<p>vergunningen en aanvragen staan op <a href=\"https://repository.overheid.nl\" target=\"_blank\" rel=\"noopener\">https://repository.overheid.nl</a> (SRU, zoeken op straat en huisnummer).</p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "",
+     "kop_en": "",
+     "van": null,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "",
+     "route": "duur",
+     "wij": false,
+     "html": "<p><strong>Woo-verzoek</strong> als terugvaloptie: <a href=\"mailto:wooverzoeken@scherpenzeel.nl\">wooverzoeken@scherpenzeel.nl</a>, antwoord binnen 4 weken (te verlengen met 2 weken).</p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "",
+     "kop_en": "",
+     "van": null,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "",
+     "route": "duur",
+     "wij": false,
+     "html": "<p>Algemeen: <a href=\"mailto:informatiebeheer@scherpenzeel.nl\">informatiebeheer@scherpenzeel.nl</a>, Postbus 100, 3925 ZJ Scherpenzeel.</p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "",
+     "kop_en": "",
+     "van": null,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "",
+     "route": "duur",
+     "wij": false,
+     "html": "<p>Bron: <a href=\"https://www.scherpenzeel.nl/bouwplannen-en-bouwtekeningen-bekijken\" target=\"_blank\" rel=\"noopener\">https://www.scherpenzeel.nl/bouwplannen-en-bouwtekeningen-bekijken</a>, <a href=\"https://www.scherpenzeel.nl/gemeentearchief\" target=\"_blank\" rel=\"noopener\">https://www.scherpenzeel.nl/gemeentearchief</a>, <a href=\"https://gemeentearchief.ede.nl/onderzoek-panden-en-percelen\" target=\"_blank\" rel=\"noopener\">https://gemeentearchief.ede.nl/onderzoek-panden-en-percelen</a>.</p>",
      "en_html": ""
     }
    ]
@@ -9730,7 +9847,7 @@
      "loket": "",
      "route": "wij-mail",
      "wij": true,
-     "html": "<p>Bron: <a href=\"https://stichtsevecht.nl/onderwerp/1821/bouwdossier-bekijken/\" target=\"_blank\" rel=\"noopener\">https://stichtsevecht.nl/onderwerp/1821/bouwdossier-bekijken/</a>.</p>",
+     "html": "<p>Bron: <a href=\"https://www.stichtsevecht.nl/wonen-en-leefomgeving/bouwen-verbouwen-en-slopen/bouwdossier-bekijken\" target=\"_blank\" rel=\"noopener\">https://www.stichtsevecht.nl/wonen-en-leefomgeving/bouwen-verbouwen-en-slopen/bouwdossier-bekijken</a>.</p>",
      "en_html": ""
     }
    ]
@@ -9959,7 +10076,7 @@
      "loket": "Het Utrechts Archief",
      "route": "wij-zelfzoeken",
      "wij": true,
-     "html": "<p><strong>Het Utrechts Archief</strong>. Alle bouwdossiers staan online; van vóór 1910 kunt u ze direct bekijken en downloaden. Jongere tekeningen zijn om auteursrecht afgeschermd, maar u kunt een digitale kopie voor eigen gebruik aanvragen via de knop bij het dossier. <a href=\"https://hetutrechtsarchief.nl/onderzoek/bouwdossiers\" target=\"_blank\" rel=\"noopener\">https://hetutrechtsarchief.nl/onderzoek/bouwdossiers</a>. Vastgelopen: <a href=\"mailto:inlichtingen@hetutrechtsarchief.nl\">inlichtingen@hetutrechtsarchief.nl</a>, 030 - 286 66 11.</p>",
+     "html": "<p><strong>Het Utrechts Archief</strong>. Alle bouwdossiers staan online; van vóór 1910 kunt u ze direct bekijken en downloaden. Jongere tekeningen zijn om auteursrecht afgeschermd, maar u kunt een digitale kopie voor eigen gebruik aanvragen via de knop bij het dossier. <a href=\"https://hetutrechtsarchief.nl/onderzoek/bouwdossiers\" target=\"_blank\" rel=\"noopener\">https://hetutrechtsarchief.nl/onderzoek/bouwdossiers</a>. Vastgelopen: <a href=\"mailto:inlichtingen@hetutrechtsarchief.nl\">inlichtingen@hetutrechtsarchief.nl</a>, 030 - 286 66 11.</p><p>Zuilen was tot 1954 een eigen gemeente. De Zuilense bouwdossiers staan in serie 4007 (inventarisnummers 12001 t/m 12898), latere jaren in serie 4008. Gecheckt 2026-11-04.</p>",
      "en_html": "<p>All building files are online. Anything from before 1910 you can view and download straight away. Younger drawings are screened off for copyright, but a digital copy for your own use can be requested with the button next to the file.</p>"
     },
     {
@@ -10341,7 +10458,7 @@
      "loket": "",
      "route": "wij-formulier",
      "wij": true,
-     "html": "<p>Bronnen: <a href=\"https://www.venray.nl/bouwplan-bouwtekening-inzien\" target=\"_blank\" rel=\"noopener\">https://www.venray.nl/bouwplan-bouwtekening-inzien</a> en <a href=\"https://www.venray.nl/dossiers-vergunningverlening-toezicht-en-handhaving-inzien\" target=\"_blank\" rel=\"noopener\">https://www.venray.nl/dossiers-vergunningverlening-toezicht-en-handhaving-inzien</a>.</p>",
+     "html": "<p>Bronnen: <a href=\"https://www.venray.nl/dossiers-vergunningverlening-toezicht-en-handhaving-inzien\" target=\"_blank\" rel=\"noopener\">https://www.venray.nl/dossiers-vergunningverlening-toezicht-en-handhaving-inzien</a> en <a href=\"https://www.venray.nl/dossiers-vergunningverlening-toezicht-en-handhaving-inzien\" target=\"_blank\" rel=\"noopener\">https://www.venray.nl/dossiers-vergunningverlening-toezicht-en-handhaving-inzien</a>.</p>",
      "en_html": ""
     }
    ]
@@ -10503,7 +10620,7 @@
      "loket": "",
      "route": "onbekend",
      "wij": false,
-     "html": "<p><strong>de recente jaren</strong>: <strong>gemeente Vught</strong>, <a href=\"https://vught.nl/bouwtekening\" target=\"_blank\" rel=\"noopener\">https://vught.nl/bouwtekening</a>.</p>",
+     "html": "<p><strong>de recente jaren</strong>: <strong>gemeente Vught</strong>, <a href=\"https://vught.nl/bouwtekening-opvragen\" target=\"_blank\" rel=\"noopener\">https://vught.nl/bouwtekening-opvragen</a>.</p>",
      "en_html": ""
     },
     {
@@ -10670,7 +10787,7 @@
      "loket": "gemeente Waddinxveen",
      "route": "onbekend",
      "wij": false,
-     "html": "<p><strong>gemeente Waddinxveen</strong>, via de omgevingsvergunningpagina. <a href=\"https://www.waddinxveen.nl/omgevingsvergunning/\" target=\"_blank\" rel=\"noopener\">https://www.waddinxveen.nl/omgevingsvergunning/</a></p>",
+     "html": "<p><strong>gemeente Waddinxveen</strong>, via de omgevingsvergunningpagina. <a href=\"https://www.waddinxveen.nl/omgevingswet/omgevingsvergunning/\" target=\"_blank\" rel=\"noopener\">https://www.waddinxveen.nl/omgevingswet/omgevingsvergunning/</a></p>",
      "en_html": ""
     }
    ]
@@ -11320,50 +11437,37 @@
     "Kamerik",
     "Zegveld"
    ],
-   "gecheckt": "2026-09-07",
+   "gecheckt": "2026-12-26",
    "route": "duur",
    "wij": false,
    "voorbehoud": "",
-   "intro_html": "<p>Voor Woerden, Oudewater, Montfoort, Lopik en IJsselstein is er één streekarchief: het <strong>Regionaal Historisch Centrum Rijnstreek en Lopikerwaard</strong>, Blekerijlaan 14 in Woerden, <a href=\"mailto:rhc@woerden.nl\">rhc@woerden.nl</a>, 0348 - 42 88 46, elke werkdag 9.00-16.30. Zij melden dat alle bestaande bouwvergunningen uit hun werkgebied <strong>tot 2000 compleet en geïndexeerd</strong> zijn.</p>",
+   "intro_html": "<p>Voor Woerden, Oudewater, Montfoort, Lopik en IJsselstein is er één streekarchief: het <strong>Regionaal Historisch Centrum Rijnstreek en Lopikerwaard</strong>, Blekerijlaan 14 in Woerden, <a href=\"mailto:rhc@woerden.nl\">rhc@woerden.nl</a>, 0348 - 42 88 46, elke werkdag 9.00-16.30. Zij melden dat alle bestaande bouwvergunningen uit hun werkgebied <strong>tot 2000 compleet en geïndexeerd</strong> zijn. De gemeente Woerden zelf houdt als grens 2014 aan tussen het streekarchief en het omgevingsloket.</p>",
    "en_html": "",
    "perioden": [
     {
      "bedrag": 32.3,
-     "kop": "ongeveer 1903 t/m 1999",
-     "kop_en": "About 1903 to 1999",
-     "van": 1903,
+     "kop": "vóór 2014 (geïndexeerd t/m 1999)",
+     "kop_en": "Before 2014 (geïndexeerd up to 1999)",
+     "van": 2014,
      "tot": 1999,
      "geldt_voor": "",
      "loket": "RHC Rijnstreek en Lopikerwaard",
      "route": "duur",
      "wij": false,
-     "html": "<p><strong>RHC Rijnstreek en Lopikerwaard</strong>. De reeksen beginnen rond 1903 tot 1905; van daarvóór is het meeste in de loop der tijd verloren gegaan. Voor het opzoeken wordt <strong>€ 32,30</strong> in rekening gebracht (prijspeil 2026). U kunt ook een afspraak maken bij het omgevingsloket van de gemeente, tel. 14 0348.</p>",
+     "html": "<p><strong>RHC Rijnstreek en Lopikerwaard</strong>. De reeksen beginnen rond 1903 tot 1905; van daarvóór is het meeste in de loop der tijd verloren gegaan. Inzien in de studiezaal is gratis; voor het laten opzoeken rekent het RHC <strong>€ 32,30</strong> (prijspeil 2026).</p>",
      "en_html": ""
     },
     {
      "bedrag": null,
-     "kop": "vanaf 2000",
-     "kop_en": "From 2000",
-     "van": 2000,
+     "kop": "vanaf 2014",
+     "kop_en": "From 2014",
+     "van": 2014,
      "tot": null,
      "geldt_voor": "",
      "loket": "gemeente Woerden",
      "route": "onbekend",
      "wij": false,
-     "html": "<p><strong>gemeente Woerden</strong>, omgevingsloket, tel. 14 0348.</p>",
-     "en_html": ""
-    },
-    {
-     "bedrag": null,
-     "kop": "vanaf 2013",
-     "kop_en": "From 2013",
-     "van": 2013,
-     "tot": null,
-     "geldt_voor": "",
-     "loket": "Omgevingsdienst Midden-Holland",
-     "route": "onbekend",
-     "wij": false,
-     "html": "<p>een deel van de informatie zit bij de <strong>Omgevingsdienst Midden-Holland</strong> in Gouda.</p>",
+     "html": "<p><strong>gemeente Woerden</strong>, omgevingsloket op afspraak via tel. 14 0348 (of <a href=\"mailto:gemeente@woerden.nl\">gemeente@woerden.nl</a>). Inzien is gratis; fotokopieën vanaf € 0,85 per A4 zwart-wit. Een deel van de dossiers vanaf 2013 loopt via de <strong>Omgevingsdienst Midden-Holland</strong> in Gouda.</p>",
      "en_html": ""
     },
     {
@@ -11494,7 +11598,7 @@
     "Westzaan",
     "Nauerna"
    ],
-   "gecheckt": "2026-09-14",
+   "gecheckt": "2026-12-26",
    "route": "wij-zelfzoeken",
    "wij": true,
    "voorbehoud": "",
@@ -11541,16 +11645,16 @@
      "en_html": ""
     },
     {
-     "bedrag": null,
+     "bedrag": 21.1,
      "kop": "vanaf 1998",
      "kop_en": "From 1998",
      "van": 1998,
      "tot": null,
      "geldt_voor": "",
      "loket": "gemeente Zaanstad",
-     "route": "onbekend",
+     "route": "duur",
      "wij": false,
-     "html": "<p><strong>gemeente Zaanstad</strong>, online op te vragen via zaanstad.nl, zoeken op \"bouwtekening\".</p>",
+     "html": "<p><strong>gemeente Zaanstad</strong>, digitaal op te vragen via zaanstad.nl (zoek op \"bouwtekening\" of \"afgegeven vergunning inzien\"). De kosten bedragen <strong>€ 21,10 per dossier</strong>; binnen vijf werkdagen krijgt u bericht of de stukken er zijn en hoe u ze kunt inzien.</p>",
      "en_html": ""
     },
     {
@@ -12008,6 +12112,74 @@
      "route": "wij-zelfzoeken",
      "wij": true,
      "html": "<p>Bron: <a href=\"https://zutphen.nl/bouwen-en-verbouwen/bouwdossiers-inzien\" target=\"_blank\" rel=\"noopener\">https://zutphen.nl/bouwen-en-verbouwen/bouwdossiers-inzien</a>.</p>",
+     "en_html": ""
+    }
+   ]
+  },
+  {
+   "gemeente": "Zwolle",
+   "pdok": [],
+   "kernen": [
+    "Zwolle",
+    "voormalig Zwollerkerspel"
+   ],
+   "gecheckt": "2026-12-12",
+   "route": "wij-formulier",
+   "wij": true,
+   "voorbehoud": "",
+   "intro_html": "",
+   "en_html": "",
+   "perioden": [
+    {
+     "bedrag": null,
+     "kop": "t/m 2010",
+     "kop_en": "Up to 2010",
+     "van": null,
+     "tot": 2010,
+     "geldt_voor": "",
+     "loket": "bouwdossierloket van Collectie Overijssel",
+     "route": "wij-formulier",
+     "wij": true,
+     "html": "<p><strong>bouwdossierloket van Collectie Overijssel</strong> (Historisch Centrum Overijssel), <a href=\"https://bouwdossiers.historischcentrumoverijssel.nl/\" target=\"_blank\" rel=\"noopener\">https://bouwdossiers.historischcentrumoverijssel.nl/</a>. Zoeken op straatnaam, per dossier \"Bekijk details\" en onderaan \"Aanvragen\", met voornaam, achternaam en e-mail. Na goedkeuring komt er een mail met een downloadlink. Je krijgt alleen de tekeningen, niet de vergunning (AVG). Meerdere dossiers mogen in één keer.</p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "",
+     "kop_en": "",
+     "van": null,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "",
+     "route": "wij-formulier",
+     "wij": true,
+     "html": "<p>Staat het dossier niet in het loket, dan is er een toegang op adres met dossiers die nog niet zijn gescand: <a href=\"https://collecties.collectieoverijssel.nl/zoeken/groep=Bouwvergunningen/aantalpp=20/?nav_id=1-0\" target=\"_blank\" rel=\"noopener\">https://collecties.collectieoverijssel.nl/zoeken/groep=Bouwvergunningen/aantalpp=20/?nav_id=1-0</a>. Scans daarvan vraag je aan met het dossiernummer per bericht, of je bekijkt ze in de studiezaal.</p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "",
+     "kop_en": "",
+     "van": null,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "",
+     "route": "onbekend",
+     "wij": false,
+     "html": "<p><strong>na 2010</strong>: <strong>gemeente Zwolle</strong>, 14 038 of 038-498 31 38.</p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "",
+     "kop_en": "",
+     "van": null,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "",
+     "route": "wij-formulier",
+     "wij": true,
+     "html": "<p>Bron: <a href=\"https://collectieoverijssel.nl/veelgestelde-vraag/hoe-kan-ik-bouwdossiers-inzien/\" target=\"_blank\" rel=\"noopener\">https://collectieoverijssel.nl/veelgestelde-vraag/hoe-kan-ik-bouwdossiers-inzien/</a>.</p>",
      "en_html": ""
     }
    ]
