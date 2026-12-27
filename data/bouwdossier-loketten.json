@@ -84,8 +84,8 @@
     "Kudelstaart",
     "Oosteinde"
    ],
-   "gecheckt": "2026-09-14",
-   "route": "onbekend",
+   "gecheckt": "2026-12-26",
+   "route": "digid",
    "wij": false,
    "voorbehoud": "",
    "intro_html": "",
@@ -99,9 +99,22 @@
      "tot": 2010,
      "geldt_voor": "",
      "loket": "Noord-Hollands Archief",
-     "route": "onbekend",
+     "route": "digid",
      "wij": false,
-     "html": "<p><strong>Noord-Hollands Archief</strong>, toegang 1178. <strong>Dit bestand is in bewerking en beperkt beschikbaar.</strong> Het archief verwijst voor het raadplegen naar de <strong>gemeente Aalsmeer</strong> zelf. <a href=\"https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/aalsmeer\" target=\"_blank\" rel=\"noopener\">https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/aalsmeer</a></p>",
+     "html": "<p><strong>Noord-Hollands Archief</strong>, toegang 1178. <strong>Dit bestand is in bewerking en beperkt beschikbaar.</strong> Het archief verwijst naar de <strong>gemeente Aalsmeer</strong> zelf, waar bouwplannen online zijn aan te vragen via het loket Bouwen en Vergunningen (richtlijn levering binnen tien werkdagen). <a href=\"https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/aalsmeer\" target=\"_blank\" rel=\"noopener\">https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/aalsmeer</a></p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "vanaf 2011",
+     "kop_en": "From 2011",
+     "van": 2011,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "gemeente Aalsmeer",
+     "route": "digid",
+     "wij": false,
+     "html": "<p><strong>gemeente Aalsmeer</strong>, loket Bouwen en Vergunningen op aalsmeer.nl.</p>",
      "en_html": ""
     }
    ]
@@ -173,24 +186,24 @@
     "Alblasserdam",
     "Kinderdijk"
    ],
-   "gecheckt": "2026-09-14",
-   "route": "onbekend",
+   "gecheckt": "2026-12-26",
+   "route": "duur",
    "wij": false,
    "voorbehoud": "",
    "intro_html": "",
    "en_html": "",
    "perioden": [
     {
-     "bedrag": null,
+     "bedrag": 34.25,
      "kop": "1940 t/m 1990",
      "kop_en": "1940 to 1990",
      "van": 1940,
      "tot": 1990,
      "geldt_voor": "",
      "loket": "Regionaal Archief Dordrecht",
-     "route": "onbekend",
+     "route": "duur",
      "wij": false,
-     "html": "<p><strong>Regionaal Archief Dordrecht</strong> (archief 1246). Daarnaast registers van bouwaanvragen 1940-1978 en een index op adres 1932-1975, wat handig is als het dossier zelf niet te vinden is. <a href=\"https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/\" target=\"_blank\" rel=\"noopener\">https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/</a></p>",
+     "html": "<p><strong>Regionaal Archief Dordrecht</strong> (archief 1246). Daarnaast registers van bouwaanvragen 1940 t/m 1978 en een index op adres 1932 t/m 1975. Inzien in de studiezaal is gratis; laten scannen gaat op offerte via <strong><a href=\"mailto:studiezaal@dordrecht.nl\">studiezaal@dordrecht.nl</a></strong> (onderzoekstarief € 34,25 per kwartier). <a href=\"https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/\" target=\"_blank\" rel=\"noopener\">https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/</a></p>",
      "en_html": ""
     },
     {
@@ -203,7 +216,7 @@
      "loket": "gemeente Alblasserdam",
      "route": "onbekend",
      "wij": false,
-     "html": "<p><strong>gemeente Alblasserdam</strong>.</p>",
+     "html": "<p><strong>gemeente Alblasserdam</strong> (of Omgevingsdienst Zuid-Holland Zuid).</p>",
      "en_html": ""
     }
    ]
@@ -399,7 +412,7 @@
     "Uitwijk",
     "Oudendijk"
    ],
-   "gecheckt": "2026-09-06",
+   "gecheckt": "2026-12-26",
    "route": "wij-zelfzoeken",
    "wij": true,
    "voorbehoud": "",
@@ -408,15 +421,28 @@
    "perioden": [
     {
      "bedrag": null,
-     "kop": "",
-     "kop_en": "",
-     "van": null,
-     "tot": null,
+     "kop": "1918 t/m 2018",
+     "kop_en": "1918 to 2018",
+     "van": 1918,
+     "tot": 2018,
      "geldt_voor": "",
-     "loket": "",
+     "loket": "Streekarchief Langstraat Heusden Altena",
      "route": "wij-zelfzoeken",
      "wij": true,
-     "html": "<p><strong>de archiefjaren</strong>: <strong>Streekarchief Langstraat Heusden Altena</strong> (SALHA) in Heusden, gezamenlijk archief van Altena, Heusden, Waalwijk en Waterschap Rivierenland. Zoeken op adres via <a href=\"https://salha.nl/bronnen/bouwtekeningen/overzicht-beschikbare-bouwvergunningen\" target=\"_blank\" rel=\"noopener\">https://salha.nl/bronnen/bouwtekeningen/overzicht-beschikbare-bouwvergunningen</a>. Stukken zijn online te reserveren; de studiezaal zit in het oude raadhuis van Heusden.</p>",
+     "html": "<p><strong>Streekarchief Langstraat Heusden Altena</strong> (SALHA) in Heusden, gezamenlijk archief van Altena, Heusden, Waalwijk en Waterschap Rivierenland. De dossiers uit deze periode zijn gedigitaliseerd en kosteloos online op adres te zoeken via <a href=\"https://salha.nl/bronnen/bouwtekeningen/overzicht-beschikbare-bouwvergunningen\" target=\"_blank\" rel=\"noopener\">https://salha.nl/bronnen/bouwtekeningen/overzicht-beschikbare-bouwvergunningen</a>.</p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "vanaf 2019",
+     "kop_en": "From 2019",
+     "van": 2019,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "gemeente Altena",
+     "route": "wij-formulier",
+     "wij": true,
+     "html": "<p>(en Werkendam 2013 t/m 2018): <strong>gemeente Altena</strong>, via het formulier Informatieverzoek leefomgeving op gemeentealtena.nl.</p>",
      "en_html": ""
     },
     {
@@ -427,22 +453,9 @@
      "tot": null,
      "geldt_voor": "",
      "loket": "",
-     "route": "onbekend",
-     "wij": false,
-     "html": "<p><strong>de recente jaren</strong>: <strong>gemeente Altena</strong>.</p>",
-     "en_html": ""
-    },
-    {
-     "bedrag": null,
-     "kop": "",
-     "kop_en": "",
-     "van": null,
-     "tot": null,
-     "geldt_voor": "",
-     "loket": "",
      "route": "wij-zelfzoeken",
      "wij": true,
-     "html": "<p>Bron: <a href=\"https://salha.nl/bezoekersinformatie/hulp-bij-onderzoek/bouwtekeningen\" target=\"_blank\" rel=\"noopener\">https://salha.nl/bezoekersinformatie/hulp-bij-onderzoek/bouwtekeningen</a>.</p>",
+     "html": "<p>Bron: <a href=\"https://salha.nl/bezoekersinformatie/hulp-bij-onderzoek/bouwtekeningen\" target=\"_blank\" rel=\"noopener\">https://salha.nl/bezoekersinformatie/hulp-bij-onderzoek/bouwtekeningen</a> en gemeentealtena.nl.</p>",
      "en_html": ""
     }
    ]
@@ -1397,7 +1410,7 @@
     "Vorstenbosch",
     "Loosbroek"
    ],
-   "gecheckt": "2026-09-06",
+   "gecheckt": "2026-12-26",
    "route": "wij-zelfzoeken",
    "wij": true,
    "voorbehoud": "",
@@ -1406,28 +1419,28 @@
    "perioden": [
     {
      "bedrag": null,
-     "kop": "",
-     "kop_en": "",
+     "kop": "t/m 2010",
+     "kop_en": "Up to 2010",
      "van": null,
-     "tot": null,
+     "tot": 2010,
      "geldt_voor": "",
-     "loket": "",
+     "loket": "Brabants Historisch Informatie Centrum",
      "route": "wij-zelfzoeken",
      "wij": true,
-     "html": "<p><strong>de archiefjaren</strong>: <strong>Brabants Historisch Informatie Centrum</strong> (BHIC), dat de bouwtekeningen van Bernheze beheert. Zoeken op plaats, straat en huisnummer; scanning on request is kosteloos. <a href=\"https://www.bhic.nl/onderzoeken/hulp-bij-onderzoek/bouwtekeningen-bernheze\" target=\"_blank\" rel=\"noopener\">https://www.bhic.nl/onderzoeken/hulp-bij-onderzoek/bouwtekeningen-bernheze</a>.</p>",
+     "html": "<p><strong>Brabants Historisch Informatie Centrum</strong> (BHIC), dat de bouwtekeningen van Bernheze beheert. Zoeken op plaats, straat en huisnummer; scanning on request is kosteloos. <a href=\"https://www.bhic.nl/onderzoeken/hulp-bij-onderzoek/bouwtekeningen-bernheze\" target=\"_blank\" rel=\"noopener\">https://www.bhic.nl/onderzoeken/hulp-bij-onderzoek/bouwtekeningen-bernheze</a>.</p>",
      "en_html": ""
     },
     {
      "bedrag": null,
-     "kop": "",
-     "kop_en": "",
-     "van": null,
+     "kop": "vanaf 2011",
+     "kop_en": "From 2011",
+     "van": 2011,
      "tot": null,
      "geldt_voor": "",
-     "loket": "",
-     "route": "onbekend",
-     "wij": false,
-     "html": "<p><strong>de recente jaren</strong>: <strong>gemeente Bernheze</strong>, formulier \"Bouwtekening opvragen uit archief\" op <a href=\"https://www.bernheze.org/inwoners-en-ondernemers/bouwen-en-verbouwen/bouwtekening-opvragen-uit-archief/\" target=\"_blank\" rel=\"noopener\">https://www.bernheze.org/inwoners-en-ondernemers/bouwen-en-verbouwen/bouwtekening-opvragen-uit-archief/</a>.</p>",
+     "loket": "gemeente Bernheze",
+     "route": "wij-mail",
+     "wij": true,
+     "html": "<p><strong>gemeente Bernheze</strong>, per mail via <strong><a href=\"mailto:bouwenenwonen@bernheze.org\">bouwenenwonen@bernheze.org</a></strong> of het formulier \"Bouwtekening opvragen uit archief\" op <a href=\"https://www.bernheze.org/inwoners-en-ondernemers/bouwen-en-verbouwen/bouwtekening-opvragen-uit-archief/\" target=\"_blank\" rel=\"noopener\">https://www.bernheze.org/inwoners-en-ondernemers/bouwen-en-verbouwen/bouwtekening-opvragen-uit-archief/</a>.</p>",
      "en_html": ""
     },
     {
@@ -1563,24 +1576,37 @@
     "Beverwijk",
     "Wijk aan Zee"
    ],
-   "gecheckt": "2026-09-14",
-   "route": "onbekend",
+   "gecheckt": "2026-12-26",
+   "route": "duur",
    "wij": false,
    "voorbehoud": "",
    "intro_html": "",
    "en_html": "",
    "perioden": [
     {
-     "bedrag": null,
+     "bedrag": 21.25,
      "kop": "1900 t/m 2010",
      "kop_en": "1900 to 2010",
      "van": 1900,
      "tot": 2010,
      "geldt_voor": "",
      "loket": "gemeente Beverwijk",
-     "route": "onbekend",
+     "route": "duur",
      "wij": false,
-     "html": "<p>de dossiers zijn van de <strong>gemeente Beverwijk</strong> digitaal te krijgen via het digitaal loket \"bouwen en verbouwen\", <strong>tegen legeskosten</strong>. Het papieren dossier ligt bij het <strong>Noord-Hollands Archief</strong> en is daar op afspraak in te zien via <strong><a href=\"mailto:inlichtingen@noord-hollandsarchief.nl\">inlichtingen@noord-hollandsarchief.nl</a></strong> (toegang 1371 voor 1900-1988, 1375 voor 1989-2003, 1582 voor 2004-2010). <a href=\"https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/beverwijk\" target=\"_blank\" rel=\"noopener\">https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/beverwijk</a></p>",
+     "html": "<p>de dossiers zijn bij de <strong>gemeente Beverwijk</strong> digitaal aan te vragen via het digitaal loket \"bouwen en verbouwen\" (met DigiD of eHerkenning), tegen <strong>€ 21,25 per adres</strong>. Het papieren dossier ligt bij het <strong>Noord-Hollands Archief</strong> en is daar op afspraak in te zien via <strong><a href=\"mailto:inlichtingen@noord-hollandsarchief.nl\">inlichtingen@noord-hollandsarchief.nl</a></strong> (toegang 1371 voor 1900 t/m 1988, 1375 voor 1989 t/m 2003, 1582 voor 2004 t/m 2010). <a href=\"https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/beverwijk\" target=\"_blank\" rel=\"noopener\">https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/beverwijk</a></p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": 21.25,
+     "kop": "vanaf 2011",
+     "kop_en": "From 2011",
+     "van": 2011,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "gemeente Beverwijk",
+     "route": "duur",
+     "wij": false,
+     "html": "<p><strong>gemeente Beverwijk</strong>, digitaal loket bouwen en verbouwen (€ 21,25 per adres).</p>",
      "en_html": ""
     }
    ]
@@ -1664,24 +1690,24 @@
     "Bijvanck",
     "Blaricummermeent"
    ],
-   "gecheckt": "2026-09-14",
-   "route": "onbekend",
-   "wij": false,
+   "gecheckt": "2026-12-26",
+   "route": "wij-formulier",
+   "wij": true,
    "voorbehoud": "",
    "intro_html": "",
    "en_html": "",
    "perioden": [
     {
      "bedrag": null,
-     "kop": "",
-     "kop_en": "",
-     "van": null,
+     "kop": "vanaf 1901",
+     "kop_en": "From 1901",
+     "van": 1901,
      "tot": null,
      "geldt_voor": "",
-     "loket": "",
-     "route": "onbekend",
-     "wij": false,
-     "html": "<p><strong>alle jaren</strong>: <strong>gemeente Blaricum</strong>. Net als bij Laren verwijst Archief Gooi en Vechtstreek voor het opvragen naar de gemeente zelf. <a href=\"https://archiefgooienvechtstreek.nl/onderzoek/hoe-zoek-ik-naar-bouwvergunningen/\" target=\"_blank\" rel=\"noopener\">https://archiefgooienvechtstreek.nl/onderzoek/hoe-zoek-ik-naar-bouwvergunningen/</a></p>",
+     "loket": "gemeente Blaricum",
+     "route": "wij-formulier",
+     "wij": true,
+     "html": "<p><strong>gemeente Blaricum</strong> (BEL-combinatie). Net als bij Laren verwijst Archief Gooi en Vechtstreek naar de gemeente zelf. De meeste bouwdossiers zijn digitaal aanwezig en worden op verzoek per mail toegestuurd; aanvragen gaat via het contactformulier op blaricum.nl of telefonisch via <strong>14 035</strong>. <a href=\"https://archiefgooienvechtstreek.nl/onderzoek/hoe-zoek-ik-naar-bouwvergunningen/\" target=\"_blank\" rel=\"noopener\">https://archiefgooienvechtstreek.nl/onderzoek/hoe-zoek-ik-naar-bouwvergunningen/</a></p>",
      "en_html": ""
     }
    ]
@@ -1739,7 +1765,7 @@
     "Venhorst",
     "Huize Padua"
    ],
-   "gecheckt": "2026-09-06",
+   "gecheckt": "2026-12-26",
    "route": "wij-zelfzoeken",
    "wij": true,
    "voorbehoud": "",
@@ -1748,28 +1774,28 @@
    "perioden": [
     {
      "bedrag": null,
-     "kop": "",
-     "kop_en": "",
-     "van": null,
-     "tot": null,
+     "kop": "1904 t/m 2007",
+     "kop_en": "1904 to 2007",
+     "van": 1904,
+     "tot": 2007,
      "geldt_voor": "",
-     "loket": "",
+     "loket": "Brabants Historisch Informatie Centrum",
      "route": "wij-zelfzoeken",
      "wij": true,
-     "html": "<p><strong>de archiefjaren</strong>: <strong>Brabants Historisch Informatie Centrum</strong> (BHIC), dat de bouwtekeningen van Boekel beheert. Scanning on request is kosteloos. <a href=\"https://www.bhic.nl/onderzoeken/bouwvergunningen\" target=\"_blank\" rel=\"noopener\">https://www.bhic.nl/onderzoeken/bouwvergunningen</a>.</p>",
+     "html": "<p><strong>Brabants Historisch Informatie Centrum</strong> (BHIC), dat de bouwtekeningen van Boekel beheert. Scanning on request is kosteloos. <a href=\"https://www.bhic.nl/onderzoeken/bouwvergunningen\" target=\"_blank\" rel=\"noopener\">https://www.bhic.nl/onderzoeken/bouwvergunningen</a>.</p>",
      "en_html": ""
     },
     {
      "bedrag": null,
-     "kop": "",
-     "kop_en": "",
-     "van": null,
+     "kop": "vanaf 2008",
+     "kop_en": "From 2008",
+     "van": 2008,
      "tot": null,
      "geldt_voor": "",
-     "loket": "",
+     "loket": "gemeente Boekel",
      "route": "onbekend",
      "wij": false,
-     "html": "<p><strong>de recente jaren</strong>: <strong>gemeente Boekel</strong>.</p>",
+     "html": "<p><strong>gemeente Boekel</strong>, via <strong><a href=\"mailto:info@boekel.nl\">info@boekel.nl</a></strong>.</p>",
      "en_html": ""
     },
     {
@@ -4085,24 +4111,37 @@
     "De Rips",
     "Elsendorp"
    ],
-   "gecheckt": "2026-09-06",
-   "route": "onbekend",
-   "wij": false,
+   "gecheckt": "2026-12-26",
+   "route": "wij-mail",
+   "wij": true,
    "voorbehoud": "",
    "intro_html": "",
    "en_html": "",
    "perioden": [
     {
      "bedrag": null,
-     "kop": "vanaf 1901",
-     "kop_en": "From 1901",
-     "van": 1901,
-     "tot": null,
+     "kop": "1903 t/m 1996",
+     "kop_en": "1903 to 1996",
+     "van": 1903,
+     "tot": 1996,
      "geldt_voor": "",
      "loket": "gemeentearchief Gemert-Bakel",
-     "route": "onbekend",
+     "route": "balie",
      "wij": false,
-     "html": "<p><strong>gemeentearchief Gemert-Bakel</strong>. Het BHIC meldt uitdrukkelijk dat de bouwtekeningen van deze gemeente niet bij hen liggen maar bij de eigen archiefdienst.</p>",
+     "html": "<p><strong>gemeentearchief Gemert-Bakel</strong>. Het BHIC beheert deze tekeningen niet; de online index staat op Erfgoed Gemert-Bakel. De stukken zijn in de studiezaal in te zien of op verzoek te digitaliseren.</p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "vanaf 1997",
+     "kop_en": "From 1997",
+     "van": 1997,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "gemeente Gemert-Bakel",
+     "route": "wij-mail",
+     "wij": true,
+     "html": "<p><strong>gemeente Gemert-Bakel</strong>, per mail aanvragen bij <strong><a href=\"mailto:gemeente@gemert-bakel.nl\">gemeente@gemert-bakel.nl</a></strong>. Dossiers van 1997 t/m 2007 liggen nog op papier bij de gemeente, vanaf 2008 digitaal.</p>",
      "en_html": ""
     },
     {
@@ -4113,9 +4152,9 @@
      "tot": null,
      "geldt_voor": "",
      "loket": "",
-     "route": "onbekend",
-     "wij": false,
-     "html": "<p>Bron: <a href=\"https://www.bhic.nl/onderzoeken/hulp-bij-onderzoek/bouwtekeningen\" target=\"_blank\" rel=\"noopener\">https://www.bhic.nl/onderzoeken/hulp-bij-onderzoek/bouwtekeningen</a>.</p>",
+     "route": "wij-mail",
+     "wij": true,
+     "html": "<p>Bron: <a href=\"https://www.bhic.nl/onderzoeken/hulp-bij-onderzoek/bouwtekeningen\" target=\"_blank\" rel=\"noopener\">https://www.bhic.nl/onderzoeken/hulp-bij-onderzoek/bouwtekeningen</a> en gemert-bakel.nl.</p>",
      "en_html": ""
     }
    ]
@@ -4712,8 +4751,8 @@
     "Boven-Hardinxveld",
     "Neder-Hardinxveld"
    ],
-   "gecheckt": "2026-09-14",
-   "route": "onbekend",
+   "gecheckt": "2026-12-26",
+   "route": "duur",
    "wij": false,
    "voorbehoud": "",
    "intro_html": "<p>De twee dorpen waren tot 1957 aparte gemeenten en hebben daardoor elk hun eigen reeks. Zoek dus eerst uit aan welke kant van de Giessen het pand staat.</p>",
@@ -4727,9 +4766,9 @@
      "tot": 1956,
      "geldt_voor": "",
      "loket": "",
-     "route": "onbekend",
+     "route": "duur",
      "wij": false,
-     "html": "<p>(archief 649) en het register van bouwaanvragen <strong>1899-1919</strong> (archief 648).</p>",
+     "html": "<p>(archief 649) en het register van bouwaanvragen <strong>1899 t/m 1919</strong> (archief 648): <strong>Regionaal Archief Dordrecht</strong>.</p>",
      "en_html": ""
     },
     {
@@ -4739,23 +4778,23 @@
      "van": 1907,
      "tot": 1956,
      "geldt_voor": "",
-     "loket": "",
-     "route": "onbekend",
+     "loket": "Regionaal Archief Dordrecht",
+     "route": "duur",
      "wij": false,
-     "html": "<p>(archief 647), met registers vanaf 1904.</p>",
+     "html": "<p>(archief 647), met registers vanaf 1904: <strong>Regionaal Archief Dordrecht</strong>.</p>",
      "en_html": ""
     },
     {
-     "bedrag": null,
+     "bedrag": 34.25,
      "kop": "Hardinxveld-Giessendam 1957 t/m 1999",
      "kop_en": "Hardinxveld-Giessendam 1957 to 1999",
      "van": 1957,
      "tot": 1999,
      "geldt_voor": "",
-     "loket": "",
-     "route": "onbekend",
+     "loket": "Regionaal Archief Dordrecht",
+     "route": "duur",
      "wij": false,
-     "html": "<p>(archief 1287). <a href=\"https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/\" target=\"_blank\" rel=\"noopener\">https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/</a></p>",
+     "html": "<p>(archief 1287): <strong>Regionaal Archief Dordrecht</strong>. Inzien in de studiezaal is gratis; scans op verzoek gaan op offerte via <strong><a href=\"mailto:studiezaal@dordrecht.nl\">studiezaal@dordrecht.nl</a></strong> (€ 34,25 per kwartier). <a href=\"https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/\" target=\"_blank\" rel=\"noopener\">https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/</a></p>",
      "en_html": ""
     },
     {
@@ -4833,24 +4872,37 @@
    "kernen": [
     "Heemskerk"
    ],
-   "gecheckt": "2026-09-14",
-   "route": "onbekend",
-   "wij": false,
+   "gecheckt": "2026-12-26",
+   "route": "wij-zelfzoeken",
+   "wij": true,
    "voorbehoud": "",
    "intro_html": "",
    "en_html": "",
    "perioden": [
     {
      "bedrag": null,
-     "kop": "1909 t/m 2010",
-     "kop_en": "1909 to 2010",
+     "kop": "1909 t/m september 2010",
+     "kop_en": "1909 to September 2010",
      "van": 1909,
      "tot": 2010,
      "geldt_voor": "",
-     "loket": "Noord-Hollands Archief",
-     "route": "onbekend",
-     "wij": false,
-     "html": "<p><strong>Noord-Hollands Archief</strong>, toegangen 2443 en 3007. Papier op afspraak in de studiezaal via <strong><a href=\"mailto:inlichtingen@noord-hollandsarchief.nl\">inlichtingen@noord-hollandsarchief.nl</a></strong>. Dezelfde dossiers zijn digitaal te raadplegen bij de <strong>gemeente Heemskerk</strong>. <a href=\"https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/heemskerk\" target=\"_blank\" rel=\"noopener\">https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/heemskerk</a></p>",
+     "loket": "gemeente Heemskerk",
+     "route": "wij-zelfzoeken",
+     "wij": true,
+     "html": "<p><strong>gemeente Heemskerk</strong> (online bouwvergunningarchief, gratis digitaal in te zien op heemskerk.nl). De papieren dossiers liggen bij het <strong>Noord-Hollands Archief</strong> (toegangen 2443 en 3007) en zijn op afspraak in de studiezaal in te zien via <strong><a href=\"mailto:inlichtingen@noord-hollandsarchief.nl\">inlichtingen@noord-hollandsarchief.nl</a></strong>. <a href=\"https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/heemskerk\" target=\"_blank\" rel=\"noopener\">https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/heemskerk</a></p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "vanaf oktober 2010",
+     "kop_en": "From October 2010",
+     "van": 2010,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "gemeente Heemskerk",
+     "route": "wij-mail",
+     "wij": true,
+     "html": "<p><strong>gemeente Heemskerk</strong>, per mail aanvragen via <strong><a href=\"mailto:omgevingsloket@heemskerk.nl\">omgevingsloket@heemskerk.nl</a></strong>.</p>",
      "en_html": ""
     }
    ]
@@ -4861,8 +4913,8 @@
    "kernen": [
     "Heemstede"
    ],
-   "gecheckt": "2026-09-14",
-   "route": "onbekend",
+   "gecheckt": "2026-12-26",
+   "route": "balie",
    "wij": false,
    "voorbehoud": "",
    "intro_html": "",
@@ -4870,15 +4922,28 @@
    "perioden": [
     {
      "bedrag": null,
-     "kop": "1901 t/m 2012",
-     "kop_en": "1901 to 2012",
+     "kop": "1901 t/m 2010",
+     "kop_en": "1901 to 2010",
      "van": 1901,
-     "tot": 2012,
+     "tot": 2010,
+     "geldt_voor": "",
+     "loket": "Noord-Hollands Archief",
+     "route": "balie",
+     "wij": false,
+     "html": "<p>de papieren dossiers liggen bij het <strong>Noord-Hollands Archief</strong> en hebben daar geen scans; inzage gaat op afspraak via <strong><a href=\"mailto:inlichtingen@noord-hollandsarchief.nl\">inlichtingen@noord-hollandsarchief.nl</a></strong>. Een deel van de dossiers van 1901 t/m 2012 is daarnaast bij de <strong>gemeente Heemstede</strong> in te zien of op te vragen. <a href=\"https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/heemstede\" target=\"_blank\" rel=\"noopener\">https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/heemstede</a></p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "vanaf 2011",
+     "kop_en": "From 2011",
+     "van": 2011,
+     "tot": null,
      "geldt_voor": "",
      "loket": "gemeente Heemstede",
-     "route": "onbekend",
-     "wij": false,
-     "html": "<p>een groot deel is online in te zien via de <strong>gemeente Heemstede</strong>. Dossiers die als \"Historisch\" zijn aangemerkt staan daar niet bij; die liggen op papier bij het <strong>Noord-Hollands Archief</strong> en zijn op afspraak in te zien via <strong><a href=\"mailto:inlichtingen@noord-hollandsarchief.nl\">inlichtingen@noord-hollandsarchief.nl</a></strong>. <a href=\"https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/heemstede\" target=\"_blank\" rel=\"noopener\">https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/heemstede</a></p>",
+     "route": "wij-mail",
+     "wij": true,
+     "html": "<p><strong>gemeente Heemstede</strong>, per mail bij de afdeling Bouw- en Woningtoezicht.</p>",
      "en_html": ""
     }
    ]
@@ -5105,24 +5170,24 @@
     "Hendrik-Ido-Ambacht",
     "De Volgerlanden"
    ],
-   "gecheckt": "2026-09-14",
-   "route": "onbekend",
+   "gecheckt": "2026-12-26",
+   "route": "duur",
    "wij": false,
    "voorbehoud": "",
    "intro_html": "",
    "en_html": "",
    "perioden": [
     {
-     "bedrag": null,
+     "bedrag": 34.25,
      "kop": "1910 t/m 1937",
      "kop_en": "1910 to 1937",
      "van": 1910,
      "tot": 1937,
      "geldt_voor": "",
      "loket": "",
-     "route": "onbekend",
+     "route": "duur",
      "wij": false,
-     "html": "<p>(archief 1036) en <strong>1938 t/m 1990</strong> (archief 1230): <strong>Regionaal Archief Dordrecht</strong>. <a href=\"https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/\" target=\"_blank\" rel=\"noopener\">https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/</a></p>",
+     "html": "<p>(archief 1036) en <strong>1938 t/m 1990</strong> (archief 1230): <strong>Regionaal Archief Dordrecht</strong>. Inzien en zelf fotograferen in de studiezaal is gratis; scans op verzoek gaan op offerte via <strong><a href=\"mailto:studiezaal@dordrecht.nl\">studiezaal@dordrecht.nl</a></strong> (€ 34,25 per kwartier). <a href=\"https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/\" target=\"_blank\" rel=\"noopener\">https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/</a></p>",
      "en_html": ""
     },
     {
@@ -5135,7 +5200,7 @@
      "loket": "gemeente Hendrik-Ido-Ambacht",
      "route": "onbekend",
      "wij": false,
-     "html": "<p><strong>gemeente Hendrik-Ido-Ambacht</strong>.</p>",
+     "html": "<p><strong>gemeente Hendrik-Ido-Ambacht</strong>, via <strong><a href=\"mailto:gemeente@h-i-ambacht.nl\">gemeente@h-i-ambacht.nl</a></strong> of tel. 14 078 (voor digitale levering kunnen leges gelden).</p>",
      "en_html": ""
     }
    ]
@@ -5450,37 +5515,37 @@
     "Binnenmaas",
     "Korendijk"
    ],
-   "gecheckt": "2026-09-14",
-   "route": "onbekend",
+   "gecheckt": "2026-12-26",
+   "route": "duur",
    "wij": false,
    "voorbehoud": "",
    "intro_html": "<p>De gemeente is in 2019 ontstaan uit vijf gemeenten die zelf weer uit dorpen zijn samengesteld, en het archief is nog per oud dorp geordend. Zoek dus op de naam van de kern en niet op Hoeksche Waard.</p>",
    "en_html": "",
    "perioden": [
     {
-     "bedrag": null,
-     "kop": "",
-     "kop_en": "",
-     "van": null,
-     "tot": null,
+     "bedrag": 34.25,
+     "kop": "1902 t/m 1990",
+     "kop_en": "1902 to 1990",
+     "van": 1902,
+     "tot": 1990,
      "geldt_voor": "",
-     "loket": "",
-     "route": "onbekend",
+     "loket": "Regionaal Archief Dordrecht",
+     "route": "duur",
      "wij": false,
-     "html": "<p><strong>Regionaal Archief Dordrecht</strong> heeft per kern een eigen reeks. De meeste lopen tot <strong>1983</strong> of <strong>1990</strong>; Oud-Beijerland tot 1990, Strijen tot 1990, Cromstrijen 1994-2008. Van <strong>Binnenmaas</strong> en <strong>'s-Gravendeel</strong> heeft het archief niets. <a href=\"https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/\" target=\"_blank\" rel=\"noopener\">https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/</a></p>",
+     "html": "<p>(per kern verschillend; Cromstrijen 1994 t/m 2008): <strong>Regionaal Archief Dordrecht</strong>. De meeste kernen lopen tot <strong>1983</strong> of <strong>1990</strong> (Oud-Beijerland en Strijen t/m 1990, Korendijk 1984 t/m 1990). Van <strong>Binnenmaas</strong> en <strong>'s-Gravendeel</strong> heeft het archief niets. Inzien in de studiezaal is gratis; scans op verzoek gaan op offerte via <strong><a href=\"mailto:studiezaal@dordrecht.nl\">studiezaal@dordrecht.nl</a></strong> (€ 34,25 per kwartier). <a href=\"https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/\" target=\"_blank\" rel=\"noopener\">https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/</a></p>",
      "en_html": ""
     },
     {
      "bedrag": null,
-     "kop": "",
-     "kop_en": "",
-     "van": null,
+     "kop": "vanaf 1991",
+     "kop_en": "From 1991",
+     "van": 1991,
      "tot": null,
      "geldt_voor": "",
-     "loket": "",
+     "loket": "Maasdam",
      "route": "onbekend",
      "wij": false,
-     "html": "<p><strong>nieuwere vergunningen</strong>: het gemeentehuis in <strong>Maasdam</strong>.</p>",
+     "html": "<p>(per kern afwijkend; voor Binnenmaas en 's-Gravendeel alle jaren): het gemeentehuis in <strong>Maasdam</strong> (voor Oud-Beijerland gemeentehuis Oud-Beijerland).</p>",
      "en_html": ""
     }
    ]
@@ -6229,24 +6294,24 @@
    "kernen": [
     "Laren"
    ],
-   "gecheckt": "2026-09-14",
-   "route": "onbekend",
-   "wij": false,
+   "gecheckt": "2026-12-26",
+   "route": "wij-formulier",
+   "wij": true,
    "voorbehoud": "",
    "intro_html": "",
    "en_html": "",
    "perioden": [
     {
      "bedrag": null,
-     "kop": "",
-     "kop_en": "",
-     "van": null,
+     "kop": "vanaf 1901",
+     "kop_en": "From 1901",
+     "van": 1901,
      "tot": null,
      "geldt_voor": "",
-     "loket": "",
-     "route": "onbekend",
-     "wij": false,
-     "html": "<p><strong>alle jaren</strong>: <strong>gemeente Laren</strong>. Archief Gooi en Vechtstreek bewaart de bouwvergunningen wel, maar stelt er niets van digitaal beschikbaar en verwijst voor het opvragen naar de gemeente. <a href=\"https://archiefgooienvechtstreek.nl/onderzoek/hoe-zoek-ik-naar-bouwvergunningen/\" target=\"_blank\" rel=\"noopener\">https://archiefgooienvechtstreek.nl/onderzoek/hoe-zoek-ik-naar-bouwvergunningen/</a></p>",
+     "loket": "gemeente Laren",
+     "route": "wij-formulier",
+     "wij": true,
+     "html": "<p><strong>gemeente Laren</strong> (BEL-combinatie). Archief Gooi en Vechtstreek stelt geen bouwvergunningen van Laren digitaal beschikbaar en verwijst naar de gemeente zelf. De meeste bouwdossiers zijn digitaal aanwezig en kunnen per mail worden toegestuurd; aanvragen gaat via het contactformulier op laren.nl of telefonisch via <strong>14 035</strong>. <a href=\"https://archiefgooienvechtstreek.nl/onderzoek/hoe-zoek-ik-naar-bouwvergunningen/\" target=\"_blank\" rel=\"noopener\">https://archiefgooienvechtstreek.nl/onderzoek/hoe-zoek-ik-naar-bouwvergunningen/</a></p>",
      "en_html": ""
     }
    ]
@@ -6815,28 +6880,28 @@
    "perioden": [
     {
      "bedrag": null,
-     "kop": "",
-     "kop_en": "",
-     "van": null,
-     "tot": null,
+     "kop": "1903 t/m 2000",
+     "kop_en": "1903 to 2000",
+     "van": 1903,
+     "tot": 2000,
      "geldt_voor": "",
-     "loket": "",
+     "loket": "Brabants Historisch Informatie Centrum",
      "route": "wij-zelfzoeken",
      "wij": true,
-     "html": "<p><strong>de archiefjaren</strong>: <strong>Brabants Historisch Informatie Centrum</strong> (BHIC), vestigingen Den Bosch en Uden. Volgens de BHIC-pagina: Uden 1903 tot 1937 en 1938 tot 2000, Landerd 1994 tot 2010, Schaijk 1908 tot 1993, Zeeland 1908 tot 1993, Reek 1923 tot 1941. Het zoeken gaat voor Uden in het <strong>digitaal depot</strong>, <code>digitaaldepot.bhic.nl</code> (reeks \"Bouwvergunningen gemeente Uden\"). Zoek op straat en huisnummer zonder aanhalingstekens. Per dossier en per stuk staat een knop \"Dossier aanvragen\" of \"Document aanvragen\": gratis, de downloadlink komt per e-mail. Het digitaal depot bevat voor Uden ook stukken van na 2000.</p><p><a href=\"https://www.bhic.nl/onderzoeken/hulp-bij-onderzoek/bouwtekeningen-maashorst\" target=\"_blank\" rel=\"noopener\">https://www.bhic.nl/onderzoeken/hulp-bij-onderzoek/bouwtekeningen-maashorst</a>.</p>",
+     "html": "<p>(Uden; Landerd 1994 t/m 2010, Schaijk en Zeeland 1908 t/m 1993, Reek 1923 t/m 1941): <strong>Brabants Historisch Informatie Centrum</strong> (BHIC), vestigingen Den Bosch en Uden. Het zoeken gaat voor Uden in het <strong>digitaal depot</strong>, <code>digitaaldepot.bhic.nl</code> (reeks \"Bouwvergunningen gemeente Uden\"). Zoek op straat en huisnummer zonder aanhalingstekens. Per dossier en per stuk staat een knop \"Dossier aanvragen\" of \"Document aanvragen\": gratis, de downloadlink komt per e-mail. Het digitaal depot bevat voor Uden ook stukken van na 2000.</p><p><a href=\"https://www.bhic.nl/onderzoeken/hulp-bij-onderzoek/bouwtekeningen-maashorst\" target=\"_blank\" rel=\"noopener\">https://www.bhic.nl/onderzoeken/hulp-bij-onderzoek/bouwtekeningen-maashorst</a>.</p>",
      "en_html": ""
     },
     {
      "bedrag": null,
-     "kop": "",
-     "kop_en": "",
-     "van": null,
+     "kop": "vanaf 2001",
+     "kop_en": "From 2001",
+     "van": 2001,
      "tot": null,
      "geldt_voor": "",
-     "loket": "",
+     "loket": "gemeente Maashorst",
      "route": "digid",
      "wij": false,
-     "html": "<p><strong>de recentere vergunningen</strong>: <strong>gemeente Maashorst</strong>, via een digitaal formulier met DigiD of eHerkenning. Dat kunnen wij dus niet namens de eigenaar doen. De BHIC-pagina noemt voor de gemeente Uden 1991 tot 2021, Landerd 2011 tot 2021 en Maashorst vanaf 2022; de gemeentepagina zelf noemt Uden vanaf 2001. Alleen gebouwen met een verleende vergunning staan in het archief. Telefoon 0413 281911, <code><a href=\"mailto:info@gemeentemaashorst.nl\">info@gemeentemaashorst.nl</a></code>. <a href=\"https://www.gemeentemaashorst.nl/inwoners/bouwen-en-wonen/bouwtekeningen-opvragen/\" target=\"_blank\" rel=\"noopener\">https://www.gemeentemaashorst.nl/inwoners/bouwen-en-wonen/bouwtekeningen-opvragen/</a>.</p>",
+     "html": "<p>(Uden; Landerd vanaf 2011, Maashorst vanaf 2022): <strong>gemeente Maashorst</strong>, via een digitaal formulier met DigiD of eHerkenning. Dat kunnen wij dus niet namens de eigenaar doen. Alleen gebouwen met een verleende vergunning staan in het archief. Telefoon 0413 281911, <code><a href=\"mailto:info@gemeentemaashorst.nl\">info@gemeentemaashorst.nl</a></code>. <a href=\"https://www.gemeentemaashorst.nl/inwoners/bouwen-en-wonen/bouwtekeningen-opvragen/\" target=\"_blank\" rel=\"noopener\">https://www.gemeentemaashorst.nl/inwoners/bouwen-en-wonen/bouwtekeningen-opvragen/</a>.</p>",
      "en_html": ""
     },
     {
@@ -7104,8 +7169,8 @@
     "Noordeloos",
     "Meerkerk"
    ],
-   "gecheckt": "2026-09-14",
-   "route": "onbekend",
+   "gecheckt": "2026-12-26",
+   "route": "duur",
    "wij": false,
    "voorbehoud": "",
    "intro_html": "<p>Ook hier is het archief per oud dorp geordend, en het Regionaal Archief heeft vooral de vroegste jaren. Alles wat nieuwer is ligt op het gemeentehuis in Bleskensgraaf.</p>",
@@ -7113,28 +7178,28 @@
    "perioden": [
     {
      "bedrag": null,
-     "kop": "",
-     "kop_en": "",
-     "van": null,
-     "tot": null,
+     "kop": "1903 t/m 1936",
+     "kop_en": "1903 to 1936",
+     "van": 1903,
+     "tot": 1936,
      "geldt_voor": "",
-     "loket": "",
-     "route": "onbekend",
+     "loket": "Regionaal Archief Dordrecht",
+     "route": "duur",
      "wij": false,
-     "html": "<p><strong>Regionaal Archief Dordrecht</strong>, per kern en meestal alleen tot de jaren dertig: Groot-Ammers 1903-1935, Langerak 1904-1936, Nieuw-Lekkerland 1903-1924, Nieuwpoort 1915-1935, Streefkerk 1903-1930, plus registers van bouwaanvragen voor Brandwijk, Molenaarsgraaf en Ottoland. Van <strong>Bleskensgraaf, Goudriaan, Oud-Alblas en Wijngaarden</strong> heeft het archief niets. <a href=\"https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/\" target=\"_blank\" rel=\"noopener\">https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/</a></p>",
+     "html": "<p>(enkele kernen): <strong>Regionaal Archief Dordrecht</strong>, per kern: Groot-Ammers 1903 t/m 1935, Langerak 1904 t/m 1936, Nieuw-Lekkerland 1903 t/m 1924, Nieuwpoort 1915 t/m 1935, Streefkerk 1903 t/m 1930, plus registers van bouwaanvragen voor Brandwijk, Molenaarsgraaf en Ottoland. Van <strong>Bleskensgraaf, Goudriaan, Oud-Alblas en Wijngaarden</strong> heeft het archief niets. Inzien in de studiezaal is gratis; scans op verzoek gaan op offerte via <strong><a href=\"mailto:studiezaal@dordrecht.nl\">studiezaal@dordrecht.nl</a></strong>. <a href=\"https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/\" target=\"_blank\" rel=\"noopener\">https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/</a></p>",
      "en_html": ""
     },
     {
      "bedrag": null,
-     "kop": "",
-     "kop_en": "",
-     "van": null,
+     "kop": "vanaf 1937",
+     "kop_en": "From 1937",
+     "van": 1937,
      "tot": null,
      "geldt_voor": "",
-     "loket": "",
+     "loket": "Bleskensgraaf",
      "route": "onbekend",
      "wij": false,
-     "html": "<p><strong>al het nieuwere</strong>: het gemeentehuis in <strong>Bleskensgraaf</strong>.</p>",
+     "html": "<p>(en voor Bleskensgraaf, Goudriaan, Oud-Alblas en Wijngaarden alle jaren): het gemeentehuis in <strong>Bleskensgraaf</strong>.</p>",
      "en_html": ""
     }
    ]
@@ -8424,37 +8489,37 @@
    "kernen": [
     "Papendrecht"
    ],
-   "gecheckt": "2026-09-14",
-   "route": "onbekend",
+   "gecheckt": "2026-12-26",
+   "route": "duur",
    "wij": false,
    "voorbehoud": "",
    "intro_html": "",
    "en_html": "",
    "perioden": [
     {
-     "bedrag": null,
+     "bedrag": 34.25,
      "kop": "1930 t/m 1990",
      "kop_en": "1930 to 1990",
      "van": 1930,
      "tot": 1990,
      "geldt_voor": "",
      "loket": "Regionaal Archief Dordrecht",
-     "route": "onbekend",
+     "route": "duur",
      "wij": false,
-     "html": "<p><strong>Regionaal Archief Dordrecht</strong> (archief 1244). Wat op de site staat is gratis te downloaden; de rest gaat via een offerte voor scanwerk (<strong><a href=\"mailto:studiezaal@dordrecht.nl\">studiezaal@dordrecht.nl</a></strong>), levering binnen drie weken. <a href=\"https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/\" target=\"_blank\" rel=\"noopener\">https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/</a></p>",
+     "html": "<p><strong>Regionaal Archief Dordrecht</strong> (archief 1244). Inzien en zelf fotograferen in de studiezaal is gratis; niet-gedigitaliseerde stukken laten scannen gaat op offerte via <strong><a href=\"mailto:studiezaal@dordrecht.nl\">studiezaal@dordrecht.nl</a></strong> (onderzoekstarief € 34,25 per kwartier, levering binnen drie weken). <a href=\"https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/\" target=\"_blank\" rel=\"noopener\">https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/</a></p>",
      "en_html": ""
     },
     {
-     "bedrag": null,
+     "bedrag": 32.95,
      "kop": "vanaf 1991",
      "kop_en": "From 1991",
      "van": 1991,
      "tot": null,
      "geldt_voor": "",
      "loket": "gemeente Papendrecht",
-     "route": "onbekend",
+     "route": "duur",
      "wij": false,
-     "html": "<p><strong>gemeente Papendrecht</strong>.</p>",
+     "html": "<p><strong>gemeente Papendrecht</strong>, via het contactformulier op papendrecht.nl. Fysiek inzien op het gemeentehuis is gratis; opzoeken door de gemeente kost rond € 32,95 per kwartier plus kopieer- of scankosten per blad.</p>",
      "en_html": ""
     }
    ]
@@ -9471,37 +9536,37 @@
    "kernen": [
     "Sliedrecht"
    ],
-   "gecheckt": "2026-09-14",
-   "route": "onbekend",
+   "gecheckt": "2026-12-26",
+   "route": "duur",
    "wij": false,
-   "voorbehoud": "de verificatie is onvolledig",
+   "voorbehoud": "",
    "intro_html": "",
    "en_html": "",
    "perioden": [
     {
-     "bedrag": null,
-     "kop": "vanaf 1902",
-     "kop_en": "From 1902",
+     "bedrag": 34.25,
+     "kop": "1902 t/m 1915",
+     "kop_en": "1902 to 1915",
      "van": 1902,
-     "tot": null,
+     "tot": 1915,
      "geldt_voor": "",
-     "loket": "Regionaal Archief Dordrecht",
-     "route": "onbekend",
+     "loket": "",
+     "route": "duur",
      "wij": false,
-     "html": "<p><strong>Regionaal Archief Dordrecht</strong> (archief 708 en verder), met registers van bouwaanvragen 1902-1917. <a href=\"https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/\" target=\"_blank\" rel=\"noopener\">https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/</a></p>",
+     "html": "<p>(archief 708, plus registers 1902 t/m 1917) en <strong>1932 t/m 1990</strong> (archief 1250): <strong>Regionaal Archief Dordrecht</strong>. Inzien in de studiezaal is gratis; scans op verzoek gaan op offerte via <strong><a href=\"mailto:studiezaal@dordrecht.nl\">studiezaal@dordrecht.nl</a></strong> (€ 34,25 per kwartier). <a href=\"https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/\" target=\"_blank\" rel=\"noopener\">https://www.regionaalarchiefdordrecht.nl/bouwvergunningen-uit-de-regiogemeenten/</a></p>",
      "en_html": ""
     },
     {
      "bedrag": null,
-     "kop": "",
-     "kop_en": "",
-     "van": null,
+     "kop": "vanaf 1991",
+     "kop_en": "From 1991",
+     "van": 1991,
      "tot": null,
      "geldt_voor": "",
-     "loket": "",
+     "loket": "gemeente Sliedrecht",
      "route": "onbekend",
      "wij": false,
-     "html": "<p><strong>nieuwere vergunningen</strong>: <strong>gemeente Sliedrecht</strong>.</p>",
+     "html": "<p><strong>gemeente Sliedrecht</strong> (gemeentehuis Sliedrecht).</p>",
      "en_html": ""
     }
    ]
@@ -9804,7 +9869,7 @@
     "Nieuwersluis",
     "Loenersloot"
    ],
-   "gecheckt": "2026-09-06",
+   "gecheckt": "2026-12-26",
    "route": "wij-mail",
    "wij": true,
    "voorbehoud": "",
@@ -9813,28 +9878,28 @@
    "perioden": [
     {
      "bedrag": null,
-     "kop": "",
-     "kop_en": "",
-     "van": null,
-     "tot": null,
+     "kop": "1935 t/m 1988",
+     "kop_en": "1935 to 1988",
+     "van": 1935,
+     "tot": 1988,
      "geldt_voor": "",
-     "loket": "",
+     "loket": "Regionaal Archief Noordwest Utrecht",
      "route": "wij-mail",
      "wij": true,
-     "html": "<p><strong>de archiefjaren</strong>: <strong>Regionaal Archief Noordwest Utrecht</strong> in Breukelen. De dossiers van Stichtse Vecht zijn grotendeels gedigitaliseerd: Breukelen 1949-1988, Kockengen 1935-1988 en Nigtevecht 1943-1988 zijn in april overgedragen en gescand; voor Maarssen, Oud-Zuilen en Tienhoven is alleen juli 1957 t/m 1969 digitaal. Scans per mail aanvragen bij <a href=\"mailto:info@regionaalarchiefnoordwestutrecht.nl\">info@regionaalarchiefnoordwestutrecht.nl</a>, levering via WeTransfer. Tel. 0346 - 25 94 25.</p>",
+     "html": "<p>(per kern afwijkend): <strong>Regionaal Archief Noordwest Utrecht</strong> in Breukelen. De dossiers zijn grotendeels gedigitaliseerd: Breukelen 1949 t/m 1988, Kockengen 1935 t/m 1988 en Nigtevecht 1943 t/m 1988; voor Maarssen, Oud-Zuilen en Tienhoven is juli 1957 t/m 1969 digitaal. Scans per mail aanvragen bij <a href=\"mailto:info@regionaalarchiefnoordwestutrecht.nl\">info@regionaalarchiefnoordwestutrecht.nl</a>, levering via WeTransfer. Tel. 0346 - 25 94 25.</p>",
      "en_html": ""
     },
     {
-     "bedrag": null,
-     "kop": "",
-     "kop_en": "",
-     "van": null,
+     "bedrag": 21.43,
+     "kop": "vanaf 1989",
+     "kop_en": "From 1989",
+     "van": 1989,
      "tot": null,
      "geldt_voor": "",
-     "loket": "",
-     "route": "onbekend",
+     "loket": "gemeente Stichtse Vecht",
+     "route": "duur",
      "wij": false,
-     "html": "<p><strong>de recente jaren</strong>: <strong>gemeente Stichtse Vecht</strong>, gemeentearchief.</p>",
+     "html": "<p>(Maarssen vanaf 1970, Loenen vanaf 2000, Stichtse Vecht vanaf 2011): <strong>gemeente Stichtse Vecht</strong>, online aanvraagformulier via <a href=\"https://www.stichtsevecht.nl/wonen-en-leefomgeving/bouwen-verbouwen-en-slopen/bouwdossier-bekijken\" target=\"_blank\" rel=\"noopener\">https://www.stichtsevecht.nl/wonen-en-leefomgeving/bouwen-verbouwen-en-slopen/bouwdossier-bekijken</a>. Het inzien van een dossier kost € 21,43 voor het eerste adres (en € 10,41 per volgend adres), ook als er niets gevonden wordt; kopieën groter dan A3 kosten € 19,84.</p>",
      "en_html": ""
     },
     {
@@ -9985,9 +10050,9 @@
    "kernen": [
     "Uitgeest"
    ],
-   "gecheckt": "2026-09-14",
-   "route": "onbekend",
-   "wij": false,
+   "gecheckt": "2026-12-26",
+   "route": "wij-formulier",
+   "wij": true,
    "voorbehoud": "",
    "intro_html": "",
    "en_html": "",
@@ -9999,10 +10064,23 @@
      "van": 1902,
      "tot": 2016,
      "geldt_voor": "",
-     "loket": "Noord-Hollands Archief",
-     "route": "onbekend",
-     "wij": false,
-     "html": "<p><strong>Noord-Hollands Archief</strong>, toegangen 1090, 1755 en 1756. Papier op afspraak in de studiezaal via <strong><a href=\"mailto:inlichtingen@noord-hollandsarchief.nl\">inlichtingen@noord-hollandsarchief.nl</a></strong>. De informatie is ook digitaal aan te vragen bij de <strong>gemeente Uitgeest</strong>. <a href=\"https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/uitgeest\" target=\"_blank\" rel=\"noopener\">https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/uitgeest</a></p>",
+     "loket": "gemeente Uitgeest",
+     "route": "wij-formulier",
+     "wij": true,
+     "html": "<p>digitaal aan te vragen via het aanvraagformulier van de <strong>gemeente Uitgeest</strong> op uitgeest.nl (bevestiging per sms-code, voor standaardaanvragen zonder kosten). De papieren dossiers liggen bij het <strong>Noord-Hollands Archief</strong> (toegangen 1090, 1755 en 1756) en zijn op afspraak in te zien via <strong><a href=\"mailto:inlichtingen@noord-hollandsarchief.nl\">inlichtingen@noord-hollandsarchief.nl</a></strong>. <a href=\"https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/uitgeest\" target=\"_blank\" rel=\"noopener\">https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/uitgeest</a></p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "vanaf 2017",
+     "kop_en": "From 2017",
+     "van": 2017,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "gemeente Uitgeest",
+     "route": "wij-formulier",
+     "wij": true,
+     "html": "<p><strong>gemeente Uitgeest</strong>, digitaal aanvragen op uitgeest.nl.</p>",
      "en_html": ""
     }
    ]
@@ -10014,8 +10092,8 @@
     "Uithoorn",
     "De Kwakel"
    ],
-   "gecheckt": "2026-09-14",
-   "route": "onbekend",
+   "gecheckt": "2026-12-26",
+   "route": "digid",
    "wij": false,
    "voorbehoud": "",
    "intro_html": "",
@@ -10029,9 +10107,9 @@
      "tot": 1990,
      "geldt_voor": "",
      "loket": "Noord-Hollands Archief",
-     "route": "onbekend",
+     "route": "digid",
      "wij": false,
-     "html": "<p><strong>Noord-Hollands Archief</strong>, toegang 1591. <strong>Dit bestand is in bewerking en beperkt beschikbaar.</strong> Het archief verwijst naar de <strong>gemeente Uithoorn</strong>. <a href=\"https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/uithoorn\" target=\"_blank\" rel=\"noopener\">https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/uithoorn</a></p><ul><li>Woningen die met overheidssteun door de gemeente zijn gebouwd zitten in een apart bestand, in het archief van het gemeentebestuur: 1906-1965 toegang 1913, 1966-1975 toegang 1914, 1976-1990 toegang 2298.</li></ul>",
+     "html": "<p><strong>Noord-Hollands Archief</strong>, toegang 1591. <strong>Dit bestand is in bewerking en beperkt beschikbaar.</strong> Het archief verwijst naar de <strong>gemeente Uithoorn</strong>, waar u het bouwarchief aanvraagt via een digitaal formulier met DigiD of eHerkenning tegen legeskosten. <a href=\"https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/uithoorn\" target=\"_blank\" rel=\"noopener\">https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/uithoorn</a></p><ul><li>Woningen die met overheidssteun door de gemeente zijn gebouwd zitten in een apart bestand, in het archief van het gemeentebestuur: 1906-1965 toegang 1913, 1966-1975 toegang 1914, 1976-1990 toegang 2298.</li></ul>",
      "en_html": ""
     },
     {
@@ -10042,9 +10120,9 @@
      "tot": null,
      "geldt_voor": "",
      "loket": "gemeente Uithoorn",
-     "route": "onbekend",
+     "route": "digid",
      "wij": false,
-     "html": "<p><strong>gemeente Uithoorn</strong>.</p>",
+     "html": "<p><strong>gemeente Uithoorn</strong>, digitaal formulier op uithoorn.nl met DigiD of eHerkenning tegen leges.</p>",
      "en_html": ""
     }
    ]
@@ -10374,8 +10452,8 @@
     "Driehuis",
     "Velserbroek"
    ],
-   "gecheckt": "2026-09-14",
-   "route": "onbekend",
+   "gecheckt": "2026-12-26",
+   "route": "duur",
    "wij": false,
    "voorbehoud": "",
    "intro_html": "",
@@ -10389,9 +10467,9 @@
      "tot": 1991,
      "geldt_voor": "",
      "loket": "Noord-Hollands Archief",
-     "route": "onbekend",
+     "route": "duur",
      "wij": false,
-     "html": "<p><strong>Noord-Hollands Archief</strong>, toegang 1436. Het papieren dossier is op afspraak in te zien aan de Jansstraat 40 via <strong><a href=\"mailto:inlichtingen@noord-hollandsarchief.nl\">inlichtingen@noord-hollandsarchief.nl</a></strong>. Dezelfde informatie is digitaal aan te vragen bij de <strong>gemeente Velsen</strong>, <strong>tegen legeskosten</strong>. <a href=\"https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/velsen\" target=\"_blank\" rel=\"noopener\">https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/velsen</a></p>",
+     "html": "<p><strong>Noord-Hollands Archief</strong>, toegang 1436. Het papieren dossier is op afspraak in te zien aan de Jansstraat 40 via <strong><a href=\"mailto:inlichtingen@noord-hollandsarchief.nl\">inlichtingen@noord-hollandsarchief.nl</a></strong>. Dezelfde informatie is digitaal aan te vragen bij de <strong>gemeente Velsen</strong>, tegen legeskosten (rond € 32 tot € 33 per adres, exclusief eventuele kopieerkosten). <a href=\"https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/velsen\" target=\"_blank\" rel=\"noopener\">https://noord-hollandsarchief.nl/studiezaal/broninformatie/bouwdossiers-zoeken/velsen</a></p>",
      "en_html": ""
     },
     {
@@ -10402,9 +10480,9 @@
      "tot": null,
      "geldt_voor": "",
      "loket": "gemeente Velsen",
-     "route": "onbekend",
+     "route": "duur",
      "wij": false,
-     "html": "<p><strong>gemeente Velsen</strong>.</p>",
+     "html": "<p><strong>gemeente Velsen</strong>, digitaal aanvragen tegen legeskosten (rond € 32 tot € 33 per adres).</p>",
      "en_html": ""
     }
    ]
@@ -10590,13 +10668,39 @@
     "Cromvoirt",
     "Helvoirt"
    ],
-   "gecheckt": "2026-09-06",
-   "route": "onbekend",
-   "wij": false,
+   "gecheckt": "2026-12-26",
+   "route": "wij-zelfzoeken",
+   "wij": true,
    "voorbehoud": "",
    "intro_html": "",
    "en_html": "",
    "perioden": [
+    {
+     "bedrag": null,
+     "kop": "vóór 2001",
+     "kop_en": "Before 2001",
+     "van": null,
+     "tot": 2000,
+     "geldt_voor": "",
+     "loket": "Brabants Historisch Informatie Centrum",
+     "route": "wij-zelfzoeken",
+     "wij": true,
+     "html": "<p><strong>Brabants Historisch Informatie Centrum</strong> (BHIC) in Den Bosch, dat de bouwarchieven van vrijwel het hele noordoosten van Brabant bewaart. Scanning on request is kosteloos. <a href=\"https://www.bhic.nl/onderzoeken/bouwvergunningen\" target=\"_blank\" rel=\"noopener\">https://www.bhic.nl/onderzoeken/bouwvergunningen</a>.</p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "vanaf 2001",
+     "kop_en": "From 2001",
+     "van": 2001,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "gemeente Vught",
+     "route": "onbekend",
+     "wij": false,
+     "html": "<p><strong>gemeente Vught</strong>, <a href=\"https://vught.nl/bouwtekening-opvragen\" target=\"_blank\" rel=\"noopener\">https://vught.nl/bouwtekening-opvragen</a>.</p>",
+     "en_html": ""
+    },
     {
      "bedrag": null,
      "kop": "",
@@ -10607,32 +10711,6 @@
      "loket": "",
      "route": "wij-zelfzoeken",
      "wij": true,
-     "html": "<p><strong>de archiefjaren</strong>: <strong>Brabants Historisch Informatie Centrum</strong> (BHIC) in Den Bosch, dat de bouwarchieven van vrijwel het hele noordoosten van Brabant bewaart. Scanning on request is kosteloos. <a href=\"https://www.bhic.nl/onderzoeken/bouwvergunningen\" target=\"_blank\" rel=\"noopener\">https://www.bhic.nl/onderzoeken/bouwvergunningen</a>.</p>",
-     "en_html": ""
-    },
-    {
-     "bedrag": null,
-     "kop": "",
-     "kop_en": "",
-     "van": null,
-     "tot": null,
-     "geldt_voor": "",
-     "loket": "",
-     "route": "onbekend",
-     "wij": false,
-     "html": "<p><strong>de recente jaren</strong>: <strong>gemeente Vught</strong>, <a href=\"https://vught.nl/bouwtekening-opvragen\" target=\"_blank\" rel=\"noopener\">https://vught.nl/bouwtekening-opvragen</a>.</p>",
-     "en_html": ""
-    },
-    {
-     "bedrag": null,
-     "kop": "",
-     "kop_en": "",
-     "van": null,
-     "tot": null,
-     "geldt_voor": "",
-     "loket": "",
-     "route": "onbekend",
-     "wij": false,
      "html": "<p>Bron: <a href=\"https://www.bhic.nl/onderzoeken/hulp-bij-onderzoek/bouwtekeningen\" target=\"_blank\" rel=\"noopener\">https://www.bhic.nl/onderzoeken/hulp-bij-onderzoek/bouwtekeningen</a>.</p>",
      "en_html": ""
     }
@@ -12013,37 +12091,37 @@
     "Achtmaal",
     "Klein Zundert"
    ],
-   "gecheckt": "2026-09-07",
+   "gecheckt": "2026-12-26",
    "route": "wij-mail",
    "wij": true,
    "voorbehoud": "",
-   "intro_html": "<p>Zundert staat evenmin in het e-loket. Dat is de zwakste van de negen West-Brabantse gemeenten: u weet pas na een mail waar u aan toe bent.</p>",
+   "intro_html": "<p>Zundert staat niet in het e-loket van het West-Brabants Archief, maar het archief stuurt digitaal beschikbare tekeningen wel kosteloos per mail toe.</p>",
    "en_html": "",
    "perioden": [
     {
      "bedrag": null,
-     "kop": "",
-     "kop_en": "",
+     "kop": "t/m 2010",
+     "kop_en": "Up to 2010",
      "van": null,
-     "tot": null,
+     "tot": 2010,
      "geldt_voor": "",
-     "loket": "",
+     "loket": "West-Brabants Archief",
      "route": "wij-mail",
      "wij": true,
-     "html": "<p><strong>de archiefjaren</strong>: <strong>West-Brabants Archief</strong>, <a href=\"mailto:studiezaal@westbrabantsarchief.nl\">studiezaal@westbrabantsarchief.nl</a>. Vraag per mail of het dossier van dit adres digitaal beschikbaar is of alleen in de studiezaal te bekijken.</p>",
+     "html": "<p><strong>West-Brabants Archief</strong>, per mail aanvragen bij <strong><a href=\"mailto:studiezaal@westbrabantsarchief.nl\">studiezaal@westbrabantsarchief.nl</a></strong> met het volledige adres. Digitaal beschikbare tekeningen worden gratis per mail gestuurd; papieren stukken zijn op afspraak in de studiezaal in te zien.</p>",
      "en_html": ""
     },
     {
      "bedrag": null,
-     "kop": "",
-     "kop_en": "",
-     "van": null,
+     "kop": "vanaf 2011",
+     "kop_en": "From 2011",
+     "van": 2011,
      "tot": null,
      "geldt_voor": "",
-     "loket": "",
-     "route": "onbekend",
+     "loket": "gemeente Zundert",
+     "route": "balie",
      "wij": false,
-     "html": "<p><strong>de recente jaren</strong>: <strong>gemeente Zundert</strong>.</p>",
+     "html": "<p><strong>gemeente Zundert</strong>, op afspraak via het vergunningenloket op zundert.nl.</p>",
      "en_html": ""
     },
     {
