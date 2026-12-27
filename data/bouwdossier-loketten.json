@@ -1,7 +1,7 @@
 {
  "bron": "documentatie/kennis/bestaande_bouw/gebouwendossiers.md",
  "let_op": "Gegenereerd door tools/website/genereer_loketten.py. Niet met de hand wijzigen.",
- "aantal": 207,
+ "aantal": 217,
  "gemeenten": [
   {
    "gemeente": "'s-Hertogenbosch",
@@ -311,6 +311,54 @@
      "route": "duur",
      "wij": false,
      "html": "<p>(digitaal): gemeente Almere, afdeling Vergunningen, Toezicht &amp; Handhaving: digitaal formulier met DigiD, afhandeling ± 25 werkdagen. U hoeft geen eigenaar van het pand te zijn om het bouwarchief op te vragen. Kosten <strong>€ 26,65</strong> per adres (zoekopdracht). <a href=\"https://www.almere.nl/vergunningen-toezicht-handhaving/inzage-bouwarchief\" target=\"_blank\" rel=\"noopener\">https://www.almere.nl/vergunningen-toezicht-handhaving/inzage-bouwarchief</a> Tel. 14 036, <a href=\"mailto:info@almere.nl\">info@almere.nl</a>.</p>",
+     "en_html": ""
+    }
+   ]
+  },
+  {
+   "gemeente": "Alphen aan den Rijn",
+   "pdok": [],
+   "kernen": [
+    "Alphen aan den Rijn",
+    "Boskoop",
+    "Hazerswoude-Dorp",
+    "Hazerswoude-Rijndijk",
+    "Koudekerk aan den Rijn",
+    "Benthuizen",
+    "Aarlanderveen",
+    "Zwammerdam"
+   ],
+   "gecheckt": "2026-12-27",
+   "route": "balie",
+   "wij": false,
+   "voorbehoud": "",
+   "intro_html": "",
+   "en_html": "",
+   "perioden": [
+    {
+     "bedrag": null,
+     "kop": "vóór 2015",
+     "kop_en": "Before 2015",
+     "van": null,
+     "tot": 2014,
+     "geldt_voor": "",
+     "loket": "Gemeentearchief Alphen aan den Rijn",
+     "route": "balie",
+     "wij": false,
+     "html": "<p><strong>Gemeentearchief Alphen aan den Rijn</strong> (Aarkade 10, voorheen Streekarchief Rijnlands Midden). Inzien en zelf fotograferen zonder flits is <strong>gratis</strong> op afspraak. Volledige dossiers worden wegens de omvang niet ongezien gemaild; na inzage laat u losse tekeningen scannen tegen € 4,00 opdrachtkosten plus € 0,65 (A4), € 1,35 (A3) of € 4,60 per grote bouwtekening (A2 t/m A0). Onderzoek door het archief kost € 16,90 per kwartier. <a href=\"https://www.alphenaandenrijn.nl/Bouwen_en_verbouwen/Bouwtekeningen_en_bouwdossier_inzien\" target=\"_blank\" rel=\"noopener\">https://www.alphenaandenrijn.nl/Bouwen_en_verbouwen/Bouwtekeningen_en_bouwdossier_inzien</a></p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "vanaf 2015",
+     "kop_en": "From 2015",
+     "van": 2015,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "gemeente Alphen aan den Rijn",
+     "route": "onbekend",
+     "wij": false,
+     "html": "<p><strong>gemeente Alphen aan den Rijn</strong>, afdeling Vergunningen via tel. <strong>14 0172</strong>.</p>",
      "en_html": ""
     }
    ]
@@ -2782,6 +2830,67 @@
    ]
   },
   {
+   "gemeente": "Deventer",
+   "pdok": [],
+   "kernen": [
+    "Deventer",
+    "Schalkhaar",
+    "Bathmen",
+    "Diepenveen",
+    "Colmschate",
+    "Okkenbroek",
+    "Lettele",
+    "Oude Molen"
+   ],
+   "gecheckt": "2026-12-27",
+   "route": "wij-formulier",
+   "wij": true,
+   "voorbehoud": "",
+   "intro_html": "",
+   "en_html": "",
+   "perioden": [
+    {
+     "bedrag": null,
+     "kop": "t/m 1990",
+     "kop_en": "Up to 1990",
+     "van": null,
+     "tot": 1990,
+     "geldt_voor": "",
+     "loket": "Collectie Overijssel",
+     "route": "wij-formulier",
+     "wij": true,
+     "html": "<p>(incl. voormalige gemeenten Bathmen en Diepenveen; constructietekeningen ook 1971 t/m 2010): <strong>Collectie Overijssel</strong> (Stadsarchief Deventer). Zoeken op straatnaam in het online bouwdossierloket <a href=\"https://bouwdossiers.historischcentrumoverijssel.nl/\" target=\"_blank\" rel=\"noopener\">https://bouwdossiers.historischcentrumoverijssel.nl/</a> en aanvragen per e-mail; na goedkeuring volgt gratis een downloadlink van de tekeningen. Zoek op straatnaam zonder huisnummer, want meerdere huizen zitten vaak in één dossier.</p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "vanaf 1991",
+     "kop_en": "From 1991",
+     "van": 1991,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "gemeente Deventer",
+     "route": "wij-mail",
+     "wij": true,
+     "html": "<p><strong>gemeente Deventer</strong>, per mail op te vragen via <strong><a href=\"mailto:vergunningen@deventer.nl\">vergunningen@deventer.nl</a></strong> (digitale levering per mail, richtlijn tot vijftien werkdagen).</p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "",
+     "kop_en": "",
+     "van": null,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "",
+     "route": "wij-formulier",
+     "wij": true,
+     "html": "<p>Bron: <a href=\"https://collectieoverijssel.nl/veelgestelde-vraag/hoe-kan-ik-bouwdossiers-inzien/\" target=\"_blank\" rel=\"noopener\">https://collectieoverijssel.nl/veelgestelde-vraag/hoe-kan-ik-bouwdossiers-inzien/</a>.</p>",
+     "en_html": ""
+    }
+   ]
+  },
+  {
    "gemeente": "Dijk en Waard",
    "pdok": [],
    "kernen": [
@@ -3774,6 +3883,43 @@
    ]
   },
   {
+   "gemeente": "Emmen",
+   "pdok": [],
+   "kernen": [
+    "Emmen",
+    "Klazienaveen",
+    "Emmer-Compascuum",
+    "Schoonebeek",
+    "Erica",
+    "Nieuw-Amsterdam",
+    "Veenoord",
+    "Nieuw-Weerdinge",
+    "Zwartemeer",
+    "Barger-Compascuum"
+   ],
+   "gecheckt": "2026-12-27",
+   "route": "digid",
+   "wij": false,
+   "voorbehoud": "",
+   "intro_html": "",
+   "en_html": "",
+   "perioden": [
+    {
+     "bedrag": null,
+     "kop": "vanaf 1901",
+     "kop_en": "From 1901",
+     "van": 1901,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "gemeente Emmen",
+     "route": "digid",
+     "wij": false,
+     "html": "<p>(incl. voormalig Schoonebeek): <strong>gemeente Emmen</strong>, digitaal aan te vragen via het online aanvraagformulier op <a href=\"https://gemeente.emmen.nl/bouwplannen-en-bouwtekeningen\" target=\"_blank\" rel=\"noopener\">https://gemeente.emmen.nl/bouwplannen-en-bouwtekeningen</a> met DigiD of eHerkenning. Beschikbare bouwtekeningen worden als scan per e-mail gestuurd.</p>",
+     "en_html": ""
+    }
+   ]
+  },
+  {
    "gemeente": "Enkhuizen",
    "pdok": [],
    "kernen": [
@@ -3812,6 +3958,64 @@
      "route": "onbekend",
      "wij": false,
      "html": "<p><strong>de laatste twintig jaar</strong>: <strong>gemeente Enkhuizen</strong>.</p>",
+     "en_html": ""
+    }
+   ]
+  },
+  {
+   "gemeente": "Enschede",
+   "pdok": [],
+   "kernen": [
+    "Enschede",
+    "Glanerbrug",
+    "Boekelo",
+    "Lonneker",
+    "Usselo"
+   ],
+   "gecheckt": "2026-12-27",
+   "route": "duur",
+   "wij": false,
+   "voorbehoud": "",
+   "intro_html": "",
+   "en_html": "<p>In Enschede files up to 1995 sit at the Stadsarchief (Erfgoed Enschede). Viewing in the reading room is free, while ordering drawings by email costs € 14 per address and covers drawings only; structural calculations require a reading room visit.</p>",
+   "perioden": [
+    {
+     "bedrag": 14.0,
+     "kop": "1862 t/m 1995",
+     "kop_en": "1862 to 1995",
+     "van": 1862,
+     "tot": 1995,
+     "geldt_voor": "",
+     "loket": "Stadsarchief Enschede",
+     "route": "duur",
+     "wij": false,
+     "html": "<p>(Enschede; voormalig Lonneker 1862 t/m 1934): <strong>Stadsarchief Enschede</strong> (Erfgoed Enschede). Digitaal opvragen van bouwtekeningen via het aanvraagformulier kost <strong>€ 14,00 per adres</strong>; constructieberekeningen worden niet digitaal verstrekt en zijn alleen op afspraak in de leeszaal (Langestraat 24) gratis in te zien. <a href=\"https://www.erfgoedenschede.nl/collecties/bouwstukken/afspraak-maken-bouwdossier/\" target=\"_blank\" rel=\"noopener\">https://www.erfgoedenschede.nl/collecties/bouwstukken/afspraak-maken-bouwdossier/</a></p>",
+     "en_html": "<p>Managed by Stadsarchief Enschede (Erfgoed Enschede). Digital requests cost € 14.00 per address and include drawings only; structural calculations must be viewed in person at Langestraat 24 by appointment (free of charge).</p>"
+    },
+    {
+     "bedrag": null,
+     "kop": "vanaf 1996",
+     "kop_en": "From 1996",
+     "van": 1996,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "gemeente Enschede",
+     "route": "onbekend",
+     "wij": false,
+     "html": "<p><strong>gemeente Enschede</strong>, via een aanvraag omgevingsdossier bij de gemeente.</p>",
+     "en_html": "<p>Files from 1996 onwards are held by the municipality of Enschede.</p>"
+    },
+    {
+     "bedrag": null,
+     "kop": "",
+     "kop_en": "",
+     "van": null,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "",
+     "route": "duur",
+     "wij": false,
+     "html": "<p>Bron: <a href=\"https://www.erfgoedenschede.nl/2026/01/06/kosten-digitale-aanvraag-bouwdossier/\" target=\"_blank\" rel=\"noopener\">https://www.erfgoedenschede.nl/2026/01/06/kosten-digitale-aanvraag-bouwdossier/</a>.</p>",
      "en_html": ""
     }
    ]
@@ -4479,6 +4683,67 @@
      "wij": false,
      "html": "<p><strong>gemeente Gouda</strong>, via het Omgevingsloket.</p>",
      "en_html": ""
+    }
+   ]
+  },
+  {
+   "gemeente": "Groningen",
+   "pdok": [],
+   "kernen": [
+    "Groningen",
+    "Haren",
+    "Ten Boer",
+    "Hoogkerk",
+    "Glimmen",
+    "Noordlaren",
+    "Onnen",
+    "Meerstad"
+   ],
+   "gecheckt": "2026-12-27",
+   "route": "wij-mail",
+   "wij": true,
+   "voorbehoud": "",
+   "intro_html": "",
+   "en_html": "<p>In Groningen the boundary is October 2010. Older files for the former municipality of Groningen sit at the Groninger Archieven, where digitised files from 1985 to October 2010 and the scan service for older central districts are free of charge by email. Newer files and Haren sit with the municipality.</p>",
+   "perioden": [
+    {
+     "bedrag": null,
+     "kop": "1985 t/m september 2010",
+     "kop_en": "1985 to September 2010",
+     "van": 1985,
+     "tot": 2010,
+     "geldt_voor": "",
+     "loket": "Groninger Archieven",
+     "route": "wij-mail",
+     "wij": true,
+     "html": "<p>(voormalige gemeente Groningen): <strong>Groninger Archieven</strong>. Deze dossiers zijn grotendeels gedigitaliseerd en kosteloos per mail op te vragen via <strong><a href=\"mailto:studiezaal@groningerarchieven.nl\">studiezaal@groningerarchieven.nl</a></strong>. Constructiegegevens die buiten het dossier vallen zijn soms alleen in de studiezaal in te zien. <a href=\"https://www.groningerarchieven.nl/onderzoek/bouwdossiers\" target=\"_blank\" rel=\"noopener\">https://www.groningerarchieven.nl/onderzoek/bouwdossiers</a></p>",
+     "en_html": "<p>Largely digitised at the Groninger Archieven and supplied free of charge by email via <a href=\"mailto:studiezaal@groningerarchieven.nl\">studiezaal@groningerarchieven.nl</a>. Structural calculations kept outside the main file can sometimes only be viewed in the reading room.</p>"
+    },
+    {
+     "bedrag": null,
+     "kop": "vóór 1985",
+     "kop_en": "Before 1985",
+     "van": null,
+     "tot": 1984,
+     "geldt_voor": "",
+     "loket": "Groninger Archieven",
+     "route": "wij-mail",
+     "wij": true,
+     "html": "<p>(voormalige gemeente Groningen; Ten Boer t/m 1989): <strong>Groninger Archieven</strong>. Voor het Centrum, de Oude Wijken en een deel van Zuid biedt het archief een gratis scanservice via <strong><a href=\"mailto:bouwdossiers@groningerarchieven.nl\">bouwdossiers@groningerarchieven.nl</a></strong>. Voor overige wijken en dorpen (Noorddijk, Hoogkerk en Ten Boer t/m 1989) is inzage gratis in de studiezaal, waar u zelf foto's mag maken.</p>",
+     "en_html": "<p>For the city centre, Oude Wijken and part of Zuid, the archive offers a free scan service via <a href=\"mailto:bouwdossiers@groningerarchieven.nl\">bouwdossiers@groningerarchieven.nl</a>. Other districts and villages are viewed free in the reading room.</p>"
+    },
+    {
+     "bedrag": null,
+     "kop": "vanaf oktober 2010",
+     "kop_en": "From October 2010",
+     "van": 2010,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "gemeente Groningen",
+     "route": "balie",
+     "wij": false,
+     "html": "<p>(en Haren, Ten Boer vanaf 1990): <strong>gemeente Groningen</strong>, Loket Bouwen en Wonen, op afspraak in te zien (gratis; voor kopieën of scans kunnen leges gelden). <a href=\"https://gemeente.groningen.nl/bouwdossier-of-wijziging-omgevingsplan-inzien\" target=\"_blank\" rel=\"noopener\">https://gemeente.groningen.nl/bouwdossier-of-wijziging-omgevingsplan-inzien</a></p>",
+     "en_html": "<p>From October 2010 onwards, and for Haren, files are held by the municipality of Groningen and viewed by appointment at the Loket Bouwen en Wonen.</p>"
     }
    ]
   },
@@ -6317,6 +6582,55 @@
    ]
   },
   {
+   "gemeente": "Leeuwarden",
+   "pdok": [],
+   "kernen": [
+    "Leeuwarden",
+    "Grou",
+    "Stiens",
+    "Goutum",
+    "Wirdum",
+    "Wergea",
+    "Jirnsum",
+    "Mantgum",
+    "Reduzum"
+   ],
+   "gecheckt": "2026-12-27",
+   "route": "wij-zelfzoeken",
+   "wij": true,
+   "voorbehoud": "",
+   "intro_html": "",
+   "en_html": "",
+   "perioden": [
+    {
+     "bedrag": null,
+     "kop": "vóór 2024",
+     "kop_en": "Before 2024",
+     "van": null,
+     "tot": 2023,
+     "geldt_voor": "",
+     "loket": "Historisch Centrum Leeuwarden",
+     "route": "wij-zelfzoeken",
+     "wij": true,
+     "html": "<p><strong>Historisch Centrum Leeuwarden</strong> (HCL). Via het E-loket locatiedossiers op <a href=\"https://historischcentrumleeuwarden.nl/\" target=\"_blank\" rel=\"noopener\">https://historischcentrumleeuwarden.nl/</a> zoekt u op adres en vraagt u beschikbare dossiers <strong>gratis</strong> aan; de downloadlink komt binnen zeven werkdagen per e-mail. Wat nog niet digitaal staat is op afspraak gratis in te zien en te fotograferen in de studiezaal.</p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "vanaf 2024",
+     "kop_en": "From 2024",
+     "van": 2024,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "gemeente Leeuwarden",
+     "route": "wij-formulier",
+     "wij": true,
+     "html": "<p><strong>gemeente Leeuwarden</strong>, digitaal op te vragen bij de gemeente (gratis downloadlink per mail). <a href=\"https://www.leeuwarden.nl/andere-vergunningen-en-ontheffingen/vergunning-of-bouwdossier-inzien/\" target=\"_blank\" rel=\"noopener\">https://www.leeuwarden.nl/andere-vergunningen-en-ontheffingen/vergunning-of-bouwdossier-inzien/</a></p>",
+     "en_html": ""
+    }
+   ]
+  },
+  {
    "gemeente": "Leiden",
    "pdok": [],
    "kernen": [],
@@ -6916,6 +7230,53 @@
      "wij": true,
      "html": "<p>Bron: <a href=\"https://www.bhic.nl/onderzoeken/hulp-bij-onderzoek/bouwtekeningen-maashorst\" target=\"_blank\" rel=\"noopener\">https://www.bhic.nl/onderzoeken/hulp-bij-onderzoek/bouwtekeningen-maashorst</a>.</p>",
      "en_html": ""
+    }
+   ]
+  },
+  {
+   "gemeente": "Maastricht",
+   "pdok": [],
+   "kernen": [
+    "Maastricht",
+    "Heer",
+    "Amby",
+    "Borgharen",
+    "Itteren",
+    "Sint Pieter",
+    "Wyck"
+   ],
+   "gecheckt": "2026-12-27",
+   "route": "wij-formulier",
+   "wij": true,
+   "voorbehoud": "",
+   "intro_html": "",
+   "en_html": "<p>In Maastricht the boundary is 2007. Building files from 2007 onwards are requested digitally from the municipality free of charge. Older files up to 2006 sit at the Historisch Centrum Limburg (HCL), where viewing and self-scanning to a USB stick in the reading room are free.</p>",
+   "perioden": [
+    {
+     "bedrag": null,
+     "kop": "vóór 2007",
+     "kop_en": "Before 2007",
+     "van": null,
+     "tot": 2006,
+     "geldt_voor": "",
+     "loket": "Historisch Centrum Limburg",
+     "route": "balie",
+     "wij": false,
+     "html": "<p>(incl. voormalige gemeenten Heer, Amby, Borgharen en Itteren): <strong>Historisch Centrum Limburg</strong> (HCL), <a href=\"https://historischcentrumlimburg.nl/\" target=\"_blank\" rel=\"noopener\">https://historischcentrumlimburg.nl/</a>. Bouwtekeningen tot ongeveer 1985 zijn vooraf online op adres te zoeken in de index; dossiers van 1985 t/m 1995 staan op een papieren adressenlijst in de studiezaal. Inzien is gratis en veel tekeningen op microfiche of vensterponskaart scant u gratis zelf op een USB-stick.</p>",
+     "en_html": "<p>Held by the Historisch Centrum Limburg (HCL). Drawings up to roughly 1985 are indexed online by address; 1985 to 1995 require the paper index in the reading room. Viewing and self-scanning from microfiche to a USB stick are free of charge.</p>"
+    },
+    {
+     "bedrag": null,
+     "kop": "vanaf 2007",
+     "kop_en": "From 2007",
+     "van": 2007,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "gemeente Maastricht",
+     "route": "wij-formulier",
+     "wij": true,
+     "html": "<p><strong>gemeente Maastricht</strong>, digitaal en kosteloos aan te vragen via <a href=\"https://www.gemeentemaastricht.nl/bouwen-en-verbouwen/inzage-bouwdossier\" target=\"_blank\" rel=\"noopener\">https://www.gemeentemaastricht.nl/bouwen-en-verbouwen/inzage-bouwdossier</a>. De gemeente streeft naar levering per mail binnen vier weken voor 2007 t/m 2014 en binnen twee weken voor dossiers vanaf 2015.</p>",
+     "en_html": "<p>Requested digitally from the municipality of Maastricht, free of charge. Delivery by email takes up to four weeks for 2007 to 2014 and up to two weeks from 2015 onwards.</p>"
     }
    ]
   },
@@ -10488,6 +10849,43 @@
    ]
   },
   {
+   "gemeente": "Venlo",
+   "pdok": [],
+   "kernen": [
+    "Venlo",
+    "Blerick",
+    "Tegelen",
+    "Belfeld",
+    "Arcen",
+    "Velden",
+    "Lomm",
+    "Steyl",
+    "Boekend",
+    "Hout-Blerick"
+   ],
+   "gecheckt": "2026-12-27",
+   "route": "duur",
+   "wij": false,
+   "voorbehoud": "",
+   "intro_html": "",
+   "en_html": "",
+   "perioden": [
+    {
+     "bedrag": 97.0,
+     "kop": "vanaf 1901",
+     "kop_en": "From 1901",
+     "van": 1901,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "gemeente Venlo",
+     "route": "duur",
+     "wij": false,
+     "html": "<p><strong>gemeente Venlo</strong> (het hele bouwarchief is gedigitaliseerd en ligt bij de gemeente zelf, niet bij het gemeentearchief). Online aan te vragen met DigiD of eHerkenning via <a href=\"https://www.venlo.nl/informatie-over-panden-en-percelen\" target=\"_blank\" rel=\"noopener\">https://www.venlo.nl/informatie-over-panden-en-percelen</a>, met keuze voor digitale levering of inzage op afspraak (gemiddelde levertijd vier weken).</p><ul><li><strong>Let op de kosten:</strong> een enkelvoudige aanvraag kost <strong>€ 48,50</strong> en een meervoudige aanvraag <strong>€ 97,00</strong>. Die kosten betaalt u ook als er van het adres geen dossier in het archief aanwezig blijkt.</li></ul>",
+     "en_html": ""
+    }
+   ]
+  },
+  {
    "gemeente": "Venray",
    "pdok": [],
    "kernen": [
@@ -11216,6 +11614,70 @@
      "route": "onbekend",
      "wij": false,
      "html": "<p>Bronnen: <a href=\"https://www.westervoort.nl/omgevingsvergunning\" target=\"_blank\" rel=\"noopener\">https://www.westervoort.nl/omgevingsvergunning</a> en <a href=\"https://www.liemersarchief.nl/\" target=\"_blank\" rel=\"noopener\">https://www.liemersarchief.nl/</a>.</p>",
+     "en_html": ""
+    }
+   ]
+  },
+  {
+   "gemeente": "Westland",
+   "pdok": [],
+   "kernen": [
+    "Naaldwijk",
+    "'s-Gravenzande",
+    "Monster",
+    "Wateringen",
+    "De Lier",
+    "Poeldijk",
+    "Honselersdijk",
+    "Kwintsheul",
+    "Maasdijk",
+    "Heenweg",
+    "Ter Heijde"
+   ],
+   "gecheckt": "2026-12-27",
+   "route": "wij-zelfzoeken",
+   "wij": true,
+   "voorbehoud": "",
+   "intro_html": "",
+   "en_html": "",
+   "perioden": [
+    {
+     "bedrag": null,
+     "kop": "vóór 1930",
+     "kop_en": "Before 1930",
+     "van": null,
+     "tot": 1929,
+     "geldt_voor": "",
+     "loket": "Historisch Archief Westland",
+     "route": "wij-mail",
+     "wij": true,
+     "html": "<p><strong>Historisch Archief Westland</strong>, aanvragen via <strong><a href=\"mailto:historischarchiefwestland@gemeentewestland.nl\">historischarchiefwestland@gemeentewestland.nl</a></strong> of gratis op afspraak inzien in de studiezaal in het gemeentehuis in Naaldwijk.</p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "1930 t/m 2010",
+     "kop_en": "1930 to 2010",
+     "van": 1930,
+     "tot": 2010,
+     "geldt_voor": "",
+     "loket": "digitaal bouwarchief gemeente Westland",
+     "route": "wij-zelfzoeken",
+     "wij": true,
+     "html": "<p><strong>digitaal bouwarchief gemeente Westland</strong>, gratis zelf online te doorzoeken op woonplaats, straat en huisnummer (inclusief bouwtekeningen, constructietekeningen en berekeningen). <a href=\"https://www.gemeentewestland.nl/aanvragen-en-regelen/wonen-verbouwen-en-groen/bouwen-en-verbouwen/bouwarchief-bekijken\" target=\"_blank\" rel=\"noopener\">https://www.gemeentewestland.nl/aanvragen-en-regelen/wonen-verbouwen-en-groen/bouwen-en-verbouwen/bouwarchief-bekijken</a></p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "vanaf 2011",
+     "kop_en": "From 2011",
+     "van": 2011,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "gemeente Westland",
+     "route": "wij-mail",
+     "wij": true,
+     "html": "<p><strong>gemeente Westland</strong>, per mail aanvragen via <strong><a href=\"mailto:bouwarchief@gemeentewestland.nl\">bouwarchief@gemeentewestland.nl</a></strong>. <a href=\"https://www.gemeentewestland.nl/aanvragen-en-regelen/wonen-verbouwen-en-groen/bouwen-en-verbouwen/bouwdossiers\" target=\"_blank\" rel=\"noopener\">https://www.gemeentewestland.nl/aanvragen-en-regelen/wonen-verbouwen-en-groen/bouwen-en-verbouwen/bouwdossiers</a></p>",
      "en_html": ""
     }
    ]
@@ -11990,6 +12452,61 @@
      "route": "onbekend",
      "wij": false,
      "html": "<p><strong>historisch (Liemers)</strong>: regionaal archief = <strong>Erfgoedcentrum Achterhoek en Liemers (ECAL)</strong>, Doetinchem, voor oudere bouwdossiers van de Liemersgemeenten. (Domein/zoeklink nog te verifiëren.)</p>",
+     "en_html": ""
+    }
+   ]
+  },
+  {
+   "gemeente": "Zoetermeer",
+   "pdok": [],
+   "kernen": [
+    "Zoetermeer",
+    "Zegwaart"
+   ],
+   "gecheckt": "2026-12-27",
+   "route": "balie",
+   "wij": false,
+   "voorbehoud": "",
+   "intro_html": "",
+   "en_html": "",
+   "perioden": [
+    {
+     "bedrag": null,
+     "kop": "1903 t/m 1939",
+     "kop_en": "1903 to 1939",
+     "van": 1903,
+     "tot": 1939,
+     "geldt_voor": "",
+     "loket": "Geheugen van Zoetermeer",
+     "route": "wij-zelfzoeken",
+     "wij": true,
+     "html": "<p>(incl. voormalig Zegwaart): <strong>Geheugen van Zoetermeer</strong>, deels gedigitaliseerd en online doorzoekbaar op <a href=\"https://www.geheugenvanzoetermeer.nl/\" target=\"_blank\" rel=\"noopener\">https://www.geheugenvanzoetermeer.nl/</a> onder bouw- en hinderwetdossiers.</p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "1940 t/m 2011",
+     "kop_en": "1940 to 2011",
+     "van": 1940,
+     "tot": 2011,
+     "geldt_voor": "",
+     "loket": "gemeente Zoetermeer",
+     "route": "balie",
+     "wij": false,
+     "html": "<p><strong>gemeente Zoetermeer</strong>, papieren archief, alleen op afspraak in te zien bij de Omgevingsbalie in het stadhuis (Engelandlaan 502). Het dossier ligt na aanvraag binnen vijf werkdagen klaar; voor kopieën of scans gelden gemeentelijke leges. <a href=\"https://www.zoetermeer.nl/bouwplannen-en-bouwtekeningen-bekijken\" target=\"_blank\" rel=\"noopener\">https://www.zoetermeer.nl/bouwplannen-en-bouwtekeningen-bekijken</a></p>",
+     "en_html": ""
+    },
+    {
+     "bedrag": null,
+     "kop": "vanaf 2012",
+     "kop_en": "From 2012",
+     "van": 2012,
+     "tot": null,
+     "geldt_voor": "",
+     "loket": "gemeente Zoetermeer",
+     "route": "onbekend",
+     "wij": false,
+     "html": "<p><strong>gemeente Zoetermeer</strong>, digitaal op te vragen of in te zien via de gemeente.</p>",
      "en_html": ""
     }
    ]
